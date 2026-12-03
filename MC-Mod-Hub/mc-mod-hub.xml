@@ -59,7 +59,11 @@ installed and re-checking that source directly.
   <Category>Tools:Utilities</Category>
   <ExtraSearchTerms>minecraft mod addon search modrinth curseforge planetminecraft 9minecraft betterbedrock bedrock java edition modpack resourcepack shader</ExtraSearchTerms>
   <Requires>Optional but recommended: a free CurseForge API key (console.curseforge.com) and YouTube Data API v3 key (Google Cloud Console) — both entered from the admin portal after first boot, not required to install or run the container.</Requires>
-  <Date>2026-09-12</Date>
+  <Date>2026-12-03</Date>
+  <Changes>
+### 1.10.1
+Security update. Admin passwords are now stored with salted scrypt; your existing password still works and is upgraded automatically on your next login. New installs no longer use a default 'admin' password: set ADMIN_PASSWORD or copy the random one printed once in the container log. New passwords need 8 or more characters. Adds a lockout after 5 wrong logins, blocks requests from other websites, safer mod downloads (approved hosts only, no private addresses), cross-site scripting fixes and security headers. New optional variables: TRUST_PROXY=1 behind a reverse proxy, COOKIE_SECURE=1 when served over HTTPS. Note: the app can no longer be embedded in an iframe.
+  </Changes>
   <!-- 2026-09-02: added Hangar and SpigotMC (via Spiget) as search sources -->
   <!-- 2026-09-06: added TLMods and MinecraftSkins.net (new Skins category) as search sources -->
   <!-- 2026-09-06: added Polymart and GitHub as search sources; extended Skins to 9Minecraft -->
@@ -94,6 +98,14 @@ installed and re-checking that source directly.
           Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 
   <Config Name="ADMIN_PASSWORD" Target="ADMIN_PASSWORD" Default="" Mode=""
-          Description="Initial admin portal password. Only used the very first time the container starts (before the database exists) — change it from within the admin portal afterward."
+          Description="Initial admin portal password (8+ characters). Only used the very first time the container starts. Leave empty and a random one is printed once in the container log. Change it from the admin portal afterward."
           Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+
+  <Config Name="Trust proxy" Target="TRUST_PROXY" Default="" Mode=""
+          Description="Set to 1 when the app sits behind a reverse proxy."
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Secure cookie" Target="COOKIE_SECURE" Default="" Mode=""
+          Description="Set to 1 when the app is served over HTTPS."
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 </Container>

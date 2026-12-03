@@ -41,7 +41,8 @@ to the matching page in your own account, or attach a file you personally
 exported. All other external lookups (NHTSA, EPA, iFixit, Wikimedia Commons)
 are free, public APIs and degrade gracefully with no internet access.
 
-SET DJANGO_SECRET_KEY before starting -- pick any long random string. Set
+DJANGO_SECRET_KEY is optional: leave it blank and a random key is made on
+first start and saved as /config/secret_key. Set
 the superuser username and password too, or you'll have no way to log in
 (create one later via `docker exec -it repair-hub python manage.py
 createsuperuser` if you skip it here).
@@ -56,8 +57,11 @@ raw file copy while the container is running.
   <Category>Productivity: Tools:Utilities</Category>
   <ExtraSearchTerms>car auto vehicle repair shop management work order estimate invoice inventory mechanic garage automotive diagnostic OBD DTC</ExtraSearchTerms>
   <Requires>Internet access is optional -- only needed for the VIN decode, recalls, specs, and free-guide-search features. Everything else works fully offline.</Requires>
-  <Date>2026-09-12</Date>
+  <Date>2026-12-03</Date>
   <Changes>
+### 1.2.1
+Security update. Uploaded files (guide photos, wiring diagrams, inspection photos, attachments) now need a login and are served in the Docker image again (they returned 404 in 1.2.0); customer inspection-portal photos still work through the portal link. Two-factor login now locks the account for 15 minutes after 10 wrong codes, and the /admin/ login can no longer skip 2FA. If DJANGO_SECRET_KEY is left blank, a random key is now generated once and saved as /config/secret_key instead of using a built-in default (users of a blank key are logged out once). New optional DJANGO_SECURE_COOKIES=true for HTTPS behind a reverse proxy. Backups now include 2FA enrollments and are written with owner-only permissions. Django updated to 5.2.8, plus gunicorn, Pillow and requests updates.
+
 ### 1.2.0
 Open-recall dashboard flag (cached via a new `check_recalls` scheduled
 command), email notifications for appointments/estimates/invoices, an .ics
@@ -95,7 +99,8 @@ inventory, inspections, PDF invoices) with three account tiers.
   <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Unraid's users group" Type="Variable" Display="always" Required="true" Mask="false">100</Config>
   <Config Name="TZ" Target="TZ" Default="Etc/UTC" Mode="" Description="Timezone for dates shown in the app" Type="Variable" Display="always" Required="true" Mask="false">Etc/UTC</Config>
 
-  <Config Name="Django Secret Key" Target="DJANGO_SECRET_KEY" Default="" Mode="" Description="Required. Any long random string -- used to sign sessions/cookies. Generate one with: openssl rand -hex 32" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Django Secret Key" Target="DJANGO_SECRET_KEY" Default="" Mode="" Description="Optional. Any long random string, used to sign sessions and cookies (openssl rand -hex 32). Leave blank and one is made on first start and saved as /config/secret_key." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Secure Cookies" Target="DJANGO_SECURE_COOKIES" Default="false" Mode="" Description="Set to true when you open Repair-Hub over HTTPS through a reverse proxy." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
   <Config Name="Superuser Username" Target="DJANGO_SUPERUSER_USERNAME" Default="admin" Mode="" Description="Your first login. Created automatically on first boot if this and the password below are both set." Type="Variable" Display="always" Required="true" Mask="false">admin</Config>
   <Config Name="Superuser Password" Target="DJANGO_SUPERUSER_PASSWORD" Default="" Mode="" Description="Required for the first login to be created. Change it in Admin after logging in." Type="Variable" Display="always" Required="true" Mask="true"></Config>
   <Config Name="Superuser Email" Target="DJANGO_SUPERUSER_EMAIL" Default="admin@example.com" Mode="" Description="Optional, only used to pre-fill this account's email" Type="Variable" Display="advanced" Required="false" Mask="false">admin@example.com</Config>

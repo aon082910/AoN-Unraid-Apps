@@ -46,8 +46,11 @@ you've backed up the whole app.
   <Category>Productivity: Tools:Utilities</Category>
   <ExtraSearchTerms>documentation how-to guide sop standard operating procedure process screenshot tutorial knowledge base wiki ai</ExtraSearchTerms>
   <Requires>Internet access is optional -- only needed if you point it at a cloud AI provider. Everything else, including local AI via your own Ollama instance, works fully offline/on-LAN.</Requires>
-  <Date>2026-09-07</Date>
+  <Date>2026-12-03</Date>
   <Changes>
+### 1.0.2
+Security update. Login tokens are never signed with an empty or placeholder secret. If JWT_SECRET is missing or shorter than 16 characters, a private one is created and kept in /config/jwt-secret, and users sign in again once. Screenshot uploads are limited to PNG, JPEG, WebP and GIF, and uploaded files are served with strict security headers. Errors no longer crash the server or reveal internal details. Also includes screenshot redaction and folders for guides. No new settings are required.
+
 ### 1.0.0
 Initial release: manual and browser-extension step capture, AI step
 descriptions/summaries/rewrites/chat (local or cloud), publish-to-share-link,
