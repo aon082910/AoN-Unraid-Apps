@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>AI-Hub</Name>
+  <Repository>allornothing/ai-hub:latest</Repository>
+  <Registry>https://hub.docker.com/r/allornothing/ai-hub</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+
+  <Support>https://github.com/aon082910/AoN-Unraid-Apps/issues</Support>
+  <Project>https://github.com/aon082910/AoN-Unraid-Apps/tree/main/AI-Hub</Project>
+  <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AI-Hub/ai-hub.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AI-Hub/icon.png</Icon>
+
+  <Overview>
+One endpoint for free AI. AI-Hub is a small gateway (one Go binary, about 15 MB of RAM) that speaks the OpenAI API (/v1/chat/completions, /v1/models) and the Anthropic API (/v1/messages, so Claude Code works through it). Behind it, each request goes to the first free source that can answer, and falls back to the next one when a source is rate limited or down.
+
+Works with no account at all: keyless public endpoints (Pollinations, Kilo, OVH AI Endpoints, LLM7) and a local Ollama. Add free-tier API keys (Groq, Gemini, OpenRouter, Mistral, NVIDIA, Cerebras) as variables below, or later with "aihub keys set" in the container console, and AI-Hub routes to them too.
+
+Use model "auto", "auto:fast", "auto:smart" or "auto:coding" to let AI-Hub pick, or "provider/model" to pin one. Every reply carries an X-AIHub-Routed-Via header that names the source that answered. Free-tier limits are learned from the providers' rate-limit headers and daily counts survive restarts. Keys are stored encrypted (AES-256-GCM) in the appdata folder.
+
+Apps send the AI-Hub client key: set it below, or leave it empty and read the generated one with "aihub client-key" in the container console. Base URL for apps: http://[IP]:20140/v1 (OpenAI style) or http://[IP]:20140 (Anthropic style).
+
+No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless endpoints. Free sources may log prompts; do not send private data to keyless providers.
+  </Overview>
+
+  <Category>Tools:Utilities Network:Proxy</Category>
+  <ExtraSearchTerms>ai llm gateway openai anthropic claude groq gemini openrouter ollama free proxy router api</ExtraSearchTerms>
+  <Date>2026-12-06</Date>
+  <Changes>
+### 2026-12-06 (0.3.1)
+- Runs as PUID:PGID (99:100 on Unraid) and makes the appdata folder theirs on start.
+- Keys added with "aihub keys set" in the console work at once, without a restart.
+### 2026-12-06 (0.3.0)
+- First release: OpenAI and Anthropic APIs, keyless and free-tier providers, local Ollama, fallback routing, learned rate limits, usage report, encrypted keys.
+  </Changes>
+  <MinVer>6.9</MinVer>
+
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+
+  <Config Name="API Port" Target="20140" Default="20140" Mode="tcp"
+          Description="Port apps connect to (OpenAI and Anthropic APIs, /health)."
+          Type="Port" Display="always" Required="true" Mask="false">20140</Config>
+
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/ai-hub" Mode="rw"
+          Description="Holds the encrypted keys (keys.json, secret.key), the client key and the usage database. Back it up together: keys.json cannot be read without secret.key."
+          Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/ai-hub</Config>
+
+  <Config Name="Client key" Target="AIHUB_API_KEY" Default="" Mode=""
+          Description="Key your apps send (x-api-key or Authorization: Bearer). Empty = a random key is made on first start; read it with: aihub client-key"
+          Type="Variable" Display="always" Required="false" Mask="true"></Config>
+
+  <Config Name="Ollama URL" Target="AIHUB_OLLAMA_URL" Default="" Mode=""
+          Description="Optional local Ollama, for example http://192.168.1.144:11434. Its models are found on start."
+          Type="Variable" Display="always" Required="false" Mask="false"></Config>
+
+  <Config Name="Groq API key" Target="GROQ_API_KEY" Default="" Mode=""
+          Description="Optional free tier key from console.groq.com."
+          Type="Variable" Display="always" Required="false" Mask="true"></Config>
+
+  <Config Name="Gemini API key" Target="GEMINI_API_KEY" Default="" Mode=""
+          Description="Optional free tier key from aistudio.google.com."
+          Type="Variable" Display="always" Required="false" Mask="true"></Config>
+
+  <Config Name="OpenRouter API key" Target="OPENROUTER_API_KEY" Default="" Mode=""
+          Description="Optional key from openrouter.ai (free :free models)."
+          Type="Variable" Display="always" Required="false" Mask="true"></Config>
+
+  <Config Name="Mistral API key" Target="MISTRAL_API_KEY" Default="" Mode=""
+          Description="Optional free tier key from console.mistral.ai."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+
+  <Config Name="NVIDIA API key" Target="NVIDIA_API_KEY" Default="" Mode=""
+          Description="Optional key from build.nvidia.com."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+
+  <Config Name="Cerebras API key" Target="CEREBRAS_API_KEY" Default="" Mode=""
+          Description="Optional key from cloud.cerebras.ai (used only when a request names a cerebras/ model)."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+
+  <Config Name="LLM7 API key" Target="LLM7_API_KEY" Default="" Mode=""
+          Description="Optional. LLM7 works without a key, but the shared free allowance runs out; a free key from llm7.io gives your own."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+
+  <Config Name="Claude model" Target="AIHUB_CLAUDE_MODEL" Default="" Mode=""
+          Description="Model used for Claude Code requests that name a claude-* model. Empty = auto:coding."
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Claude fast model" Target="AIHUB_CLAUDE_FAST_MODEL" Default="" Mode=""
+          Description="Model used for claude-*haiku* requests. Empty = auto:fast."
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Log level" Target="AIHUB_LOG" Default="info|debug" Mode=""
+          Description="info (default) or debug."
+          Type="Variable" Display="advanced" Required="false" Mask="false">info</Config>
+
+  <Config Name="PUID" Target="PUID" Default="99" Mode=""
+          Description="User id the app runs as (Unraid: 99 = nobody)."
+          Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+
+  <Config Name="PGID" Target="PGID" Default="100" Mode=""
+          Description="Group id the app runs as (Unraid: 100 = users)."
+          Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+</Container>
