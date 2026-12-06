@@ -12,6 +12,7 @@
   <Project>https://github.com/aon082910/AoN-Unraid-Apps/tree/main/AI-Hub</Project>
   <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AI-Hub/ai-hub.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AI-Hub/icon.png</Icon>
+  <WebUI>http://[IP]:[PORT:20140]/</WebUI>
 
   <Overview>
 One endpoint for free AI. AI-Hub is a small gateway (one Go binary, about 15 MB of RAM) that speaks the OpenAI API (/v1/chat/completions, /v1/models) and the Anthropic API (/v1/messages, so Claude Code works through it). Behind it, each request goes to the first free source that can answer, and falls back to the next one when a source is rate limited or down.
@@ -22,7 +23,7 @@ The provider list is built in. "aihub catalog sync" in the console updates it fr
 
 Use model "auto", "auto:fast", "auto:smart" or "auto:coding" to let AI-Hub pick, or "provider/model" to pin one. Every reply carries an X-AIHub-Routed-Via header that names the source that answered. Free-tier limits are learned from the providers' rate-limit headers and daily counts survive restarts. Keys are stored encrypted (AES-256-GCM) in the appdata folder.
 
-Apps send the AI-Hub client key: set it below, or leave it empty and read the generated one with "aihub client-key" in the container console. Base URL for apps: http://[IP]:20140/v1 (OpenAI style) or http://[IP]:20140 (Anthropic style).
+Apps send the AI-Hub client key: set it below, or leave it empty and read the generated one with "aihub client-key" in the container console. The same key logs in to the web dashboard (WebUI button), where you can add provider keys, sync the catalog and test models. Base URL for apps: http://[IP]:20140/v1 (OpenAI style) or http://[IP]:20140 (Anthropic style).
 
 No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless endpoints. Free sources may log prompts; do not send private data to keyless providers.
   </Overview>
@@ -31,6 +32,8 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
   <ExtraSearchTerms>ai llm gateway openai anthropic claude groq gemini openrouter ollama free proxy router api</ExtraSearchTerms>
   <Date>2026-12-06</Date>
   <Changes>
+### 2026-12-06 (0.5.0)
+- New: web dashboard on the API port (WebUI button). Log in with the client key. Save or delete provider keys, sync the catalog (no restart), turn added providers on or off, see usage and learned limits, and test a model.
 ### 2026-12-06 (0.4.1)
 - Sync turns off a provider you enabled if its address or key variable changes, so your key never follows it to a new host.
 - Paid OpenRouter models never join automatic routing.
