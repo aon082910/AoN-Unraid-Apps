@@ -16,7 +16,9 @@
   <Overview>
 One endpoint for free AI. AI-Hub is a small gateway (one Go binary, about 15 MB of RAM) that speaks the OpenAI API (/v1/chat/completions, /v1/models) and the Anthropic API (/v1/messages, so Claude Code works through it). Behind it, each request goes to the first free source that can answer, and falls back to the next one when a source is rate limited or down.
 
-Works with no account at all: keyless public endpoints (Pollinations, Kilo, OVH AI Endpoints, LLM7) and a local Ollama. Add free-tier API keys (Groq, Gemini, OpenRouter, Mistral, NVIDIA, Cerebras) as variables below, or later with "aihub keys set" in the container console, and AI-Hub routes to them too.
+Works with no account at all: keyless public endpoints (Pollinations, Kilo, OVH AI Endpoints) and a local Ollama. Add free-tier API keys (Groq, Gemini, OpenRouter, NVIDIA, Cerebras) as variables below, or later with "aihub keys set" in the container console, and AI-Hub routes to them too.
+
+The provider list is built in. "aihub catalog sync" in the console updates it from public catalogs (freellmpool, Free-LLM, OmniRoute), then restart the container. Providers that sync finds start off until you run "aihub catalog enable NAME".
 
 Use model "auto", "auto:fast", "auto:smart" or "auto:coding" to let AI-Hub pick, or "provider/model" to pin one. Every reply carries an X-AIHub-Routed-Via header that names the source that answered. Free-tier limits are learned from the providers' rate-limit headers and daily counts survive restarts. Keys are stored encrypted (AES-256-GCM) in the appdata folder.
 
@@ -29,6 +31,9 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
   <ExtraSearchTerms>ai llm gateway openai anthropic claude groq gemini openrouter ollama free proxy router api</ExtraSearchTerms>
   <Date>2026-12-06</Date>
   <Changes>
+### 2026-12-06 (0.4.0)
+- New: "aihub catalog sync" updates the provider list from public catalogs. A built-in provider's address and key never change; providers found by sync start off.
+- Mistral and LLM7 free tiers ended (2026-11-21): they left automatic routing and answer only when a model is pinned.
 ### 2026-12-06 (0.3.1)
 - Runs as PUID:PGID (99:100 on Unraid) and makes the appdata folder theirs on start.
 - Keys added with "aihub keys set" in the console work at once, without a restart.
@@ -73,7 +78,7 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
           Type="Variable" Display="always" Required="false" Mask="true"></Config>
 
   <Config Name="Mistral API key" Target="MISTRAL_API_KEY" Default="" Mode=""
-          Description="Optional free tier key from console.mistral.ai."
+          Description="Optional. The Mistral free tier ended 2026-11-21; used only when a request names a mistral/ model."
           Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
 
   <Config Name="NVIDIA API key" Target="NVIDIA_API_KEY" Default="" Mode=""
@@ -85,7 +90,7 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
           Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
 
   <Config Name="LLM7 API key" Target="LLM7_API_KEY" Default="" Mode=""
-          Description="Optional. LLM7 works without a key, but the shared free allowance runs out; a free key from llm7.io gives your own."
+          Description="Optional. The LLM7 free tier ended 2026-11-21; used only when a request names an llm7/ model."
           Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
 
   <Config Name="Claude model" Target="AIHUB_CLAUDE_MODEL" Default="" Mode=""
