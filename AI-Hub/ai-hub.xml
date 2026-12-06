@@ -31,6 +31,9 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
   <ExtraSearchTerms>ai llm gateway openai anthropic claude groq gemini openrouter ollama free proxy router api</ExtraSearchTerms>
   <Date>2026-12-06</Date>
   <Changes>
+### 2026-12-06 (0.4.1)
+- Sync turns off a provider you enabled if its address or key variable changes, so your key never follows it to a new host.
+- Paid OpenRouter models never join automatic routing.
 ### 2026-12-06 (0.4.0)
 - New: "aihub catalog sync" updates the provider list from public catalogs. A built-in provider's address and key never change; providers found by sync start off.
 - Mistral and LLM7 free tiers ended (2026-11-21): they left automatic routing and answer only when a model is pinned.
