@@ -32,6 +32,8 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
   <ExtraSearchTerms>ai llm gateway openai anthropic claude groq gemini openrouter ollama free proxy router api</ExtraSearchTerms>
   <Date>2026-12-06</Date>
   <Changes>
+### 2026-12-07 (0.8.0)
+- New: /v1/images/generations. No key needed: Pollinations, OVH SDXL and AI Horde (volunteer GPUs, slow). Images come back as PNG; response_format url gives data: URLs.
 ### 2026-12-06 (0.7.0)
 - New: /v1/embeddings (OpenAI format). Keyless OVH models (bge-m3, bge-multilingual-gemma2, Qwen3-Embedding-8B), Gemini and NVIDIA with a key, and Ollama embedding models.
 - New: optional gpt4free sidecar. Off unless you set "gpt4free URL"; its models are used only when named as g4f/&lt;model&gt;.
@@ -108,6 +110,9 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
 
   <Config Name="LLM7 API key" Target="LLM7_API_KEY" Default="" Mode=""
           Description="Optional. The LLM7 free tier ended 2026-11-21; used only when a request names an llm7/ model."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="AI Horde API key" Target="AI_HORDE_API_KEY" Default="" Mode=""
+          Description="Optional. Free key from aihorde.net for faster image queues. Empty = anonymous."
           Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
 
   <Config Name="Claude model" Target="AIHUB_CLAUDE_MODEL" Default="" Mode=""
