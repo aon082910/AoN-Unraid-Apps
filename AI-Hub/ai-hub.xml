@@ -149,6 +149,27 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
   <Config Name="Hugging Face token" Target="HF_TOKEN" Default="" Mode=""
           Description="Optional. Small monthly free credit; pin-only."
           Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Typhoon API key" Target="OPENTYPHOON_API_KEY" Default="" Mode=""
+          Description="Optional. Free key from opentyphoon.ai."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="SEA-LION API key" Target="SEA_LION_API_KEY" Default="" Mode=""
+          Description="Optional. Free key from playground.sea-lion.ai."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="FreeInference API key" Target="FREEINFERENCE_API_KEY" Default="" Mode=""
+          Description="Optional. Pin-only; prompts may be logged and published."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Moark API key" Target="MOARK_API_KEY" Default="" Mode=""
+          Description="Optional. Pin-only; small free daily limit."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="DeepSeek API key" Target="DEEPSEEK_API_KEY" Default="" Mode=""
+          Description="Optional. Paid; pin-only."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Voyage AI key" Target="VOYAGE_API_KEY" Default="" Mode=""
+          Description="Optional. Embeddings; free allowance, pin-only."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Jina AI key" Target="JINA_API_KEY" Default="" Mode=""
+          Description="Optional. Embeddings; trial tokens, pin-only."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
   <Config Name="Cohere trial key" Target="COHERE_API_KEY" Default="" Mode=""
           Description="Optional. Trial: 1,000 calls a month, non-commercial; pin-only."
           Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
