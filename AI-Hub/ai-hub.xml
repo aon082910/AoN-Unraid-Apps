@@ -32,6 +32,9 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
   <ExtraSearchTerms>ai llm gateway openai anthropic claude groq gemini openrouter ollama free proxy router api</ExtraSearchTerms>
   <Date>2026-12-06</Date>
   <Changes>
+### 2026-12-07 (0.10.0)
+- New dashboard laid out like a desktop chat app: saved chats in a sidebar, streaming answers, model picker grouped by provider, light and dark themes.
+- Chat history is kept in /data/history.db.
 ### 2026-12-07 (0.9.0)
 - New providers: OpenCode Go (your plan, incl. Claude, MiniMax and Qwen over the Anthropic API), GitHub Models, Cloudflare Workers AI, Z.ai, Ollama Cloud; pin-only Hugging Face, Cohere, Vercel and a paid Anthropic API key.
 - Claude Code requests to Anthropic-API providers pass through unchanged.
