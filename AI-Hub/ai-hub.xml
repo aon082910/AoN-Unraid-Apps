@@ -32,6 +32,12 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
   <ExtraSearchTerms>ai llm gateway openai anthropic claude groq gemini openrouter ollama free proxy router api</ExtraSearchTerms>
   <Date>2026-12-06</Date>
   <Changes>
+### 2026-12-07 (0.11.0)
+- Agent tasks (Claude Code in the dashboard) are for AI-Hub on a Windows PC only; they stay off in this container.
+- A stopped answer is kept and marked "stopped".
+### 2026-12-07 (0.10.1)
+- OpenCode Go: models are found again, and each conversation sends the session id OpenCode Go requires.
+- `aihub keys set` no longer shows the key while you paste it.
 ### 2026-12-07 (0.10.0)
 - New dashboard laid out like a desktop chat app: saved chats in a sidebar, streaming answers, model picker grouped by provider, light and dark themes.
 - Chat history is kept in /data/history.db.
