@@ -32,6 +32,10 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
   <ExtraSearchTerms>ai llm gateway openai anthropic claude groq gemini openrouter ollama free proxy router api</ExtraSearchTerms>
   <Date>2026-12-06</Date>
   <Changes>
+### 2026-12-07 (0.9.0)
+- New providers: OpenCode Go (your plan, incl. Claude, MiniMax and Qwen over the Anthropic API), GitHub Models, Cloudflare Workers AI, Z.ai, Ollama Cloud; pin-only Hugging Face, Cohere, Vercel and a paid Anthropic API key.
+- Claude Code requests to Anthropic-API providers pass through unchanged.
+- Local OpenAI-compatible servers (LM Studio, Jan...) through "Local servers".
 ### 2026-12-07 (0.8.0)
 - New: /v1/images/generations. No key needed: Pollinations, OVH SDXL and AI Horde (volunteer GPUs, slow). Images come back as PNG; response_format url gives data: URLs.
 ### 2026-12-06 (0.7.0)
@@ -115,6 +119,39 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
           Description="Optional. Free key from aihorde.net for faster image queues. Empty = anonymous."
           Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
 
+  <Config Name="OpenCode Go API key" Target="OPENCODE_API_KEY" Default="" Mode=""
+          Description="Optional. Your OpenCode Go plan key (opencode.ai console). Used after the free sources."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="GitHub Models token" Target="GITHUB_MODELS_TOKEN" Default="" Mode=""
+          Description="Optional. Fine-grained GitHub token with the Models: read permission (free daily limits)."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Cloudflare API token" Target="CLOUDFLARE_API_TOKEN" Default="" Mode=""
+          Description="Optional. Token with Workers AI permission (free daily allowance)."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Cloudflare account id" Target="CLOUDFLARE_ACCOUNT_ID" Default="" Mode=""
+          Description="Needed with the Cloudflare token."
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Z.ai API key" Target="ZHIPU_API_KEY" Default="" Mode=""
+          Description="Optional. Free GLM flash models."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Ollama Cloud API key" Target="OLLAMA_API_KEY" Default="" Mode=""
+          Description="Optional. ollama.com free tier."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Hugging Face token" Target="HF_TOKEN" Default="" Mode=""
+          Description="Optional. Small monthly free credit; pin-only."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Cohere trial key" Target="COHERE_API_KEY" Default="" Mode=""
+          Description="Optional. Trial: 1,000 calls a month, non-commercial; pin-only."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Vercel AI Gateway key" Target="AI_GATEWAY_API_KEY" Default="" Mode=""
+          Description="Optional. Free monthly credit; pin-only."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Anthropic API key (paid)" Target="AIHUB_ANTHROPIC_API_KEY" Default="" Mode=""
+          Description="Optional, paid per use. Not your Claude plan. Pin-only: anthropic/&lt;model&gt;."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Local servers" Target="AIHUB_LOCAL_URLS" Default="" Mode=""
+          Description="Optional. More local OpenAI-compatible servers, for example lmstudio=http://192.168.1.10:1234"
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Claude model" Target="AIHUB_CLAUDE_MODEL" Default="" Mode=""
           Description="Model used for Claude Code requests that name a claude-* model. Empty = auto:coding."
           Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
