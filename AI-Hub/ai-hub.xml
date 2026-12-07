@@ -32,6 +32,11 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
   <ExtraSearchTerms>ai llm gateway openai anthropic claude groq gemini openrouter ollama free proxy router api</ExtraSearchTerms>
   <Date>2026-12-06</Date>
   <Changes>
+### 2026-12-06 (0.7.0)
+- New: /v1/embeddings (OpenAI format). Keyless OVH models (bge-m3, bge-multilingual-gemma2, Qwen3-Embedding-8B), Gemini and NVIDIA with a key, and Ollama embedding models.
+- New: optional gpt4free sidecar. Off unless you set "gpt4free URL"; its models are used only when named as g4f/&lt;model&gt;.
+### 2026-12-06 (0.6.0)
+- Failed fallback tries now count in usage. Windows service and release archives (no change for Docker).
 ### 2026-12-06 (0.5.0)
 - New: web dashboard on the API port (WebUI button). Log in with the client key. Save or delete provider keys, sync the catalog (no restart), turn added providers on or off, see usage and learned limits, and test a model.
 ### 2026-12-06 (0.4.1)
@@ -71,6 +76,12 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
           Description="Optional local Ollama, for example http://192.168.1.144:11434. Its models are found on start."
           Type="Variable" Display="always" Required="false" Mask="false"></Config>
 
+  <Config Name="gpt4free URL" Target="AIHUB_G4F_URL" Default="" Mode=""
+          Description="Optional, off when empty. API of a separate gpt4free container (image hlohaus789/g4f, GPL-3.0), for example http://192.168.1.144:1337/v1. It uses unofficial routes to third-party sites; their terms may forbid it."
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="gpt4free in auto" Target="AIHUB_G4F_AUTO" Default="false|true" Mode=""
+          Description="true lets the auto models use gpt4free as a last resort. false: only requests naming g4f/&lt;model&gt; use it."
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Groq API key" Target="GROQ_API_KEY" Default="" Mode=""
           Description="Optional free tier key from console.groq.com."
           Type="Variable" Display="always" Required="false" Mask="true"></Config>
