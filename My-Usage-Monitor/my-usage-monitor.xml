@@ -26,6 +26,9 @@ Optional ingest key: put the sha256 of a key you choose in "Ingest key hash" (um
   <ExtraSearchTerms>ai usage monitor claude claude-code limits tokens dashboard omniroute ai-hub quota</ExtraSearchTerms>
   <Date>2026-12-09</Date>
   <Changes>
+### 2026-12-09 (0.7.0)
+- Settings for phone push (ntfy), the summaries and the alerts.
+
 ### 2026-12-09 (0.4.0)
 - First template. Server with dashboard, optional ingest key.
   </Changes>
@@ -40,6 +43,27 @@ Optional ingest key: put the sha256 of a key you choose in "Ingest key hash" (um
           Description="Optional. sha256 (64 hex characters) of the collector key, from 'umon key-hash'. Empty = anyone on the LAN can add data."
           Type="Variable" Display="always" Required="false" Mask="true"></Config>
   <Config Name="Time zone" Target="TZ" Default="America/New_York" Mode=""
-          Description="Server time zone for logs. The dashboard uses the browser's time zone."
+          Description="Time zone for the summary and backup times. The dashboard uses the browser's time zone."
           Type="Variable" Display="advanced" Required="false" Mask="false">America/New_York</Config>
+  <Config Name="ntfy topic URL" Target="UMON_NTFY_URL" Default="" Mode=""
+          Description="Optional. Full ntfy topic URL (https://ntfy.sh/your-topic) for phone alerts. Anyone who knows it can read your alerts, so keep it secret. Empty = no phone push."
+          Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Dashboard URL" Target="UMON_PUBLIC_URL" Default="" Mode=""
+          Description="Optional. Address opened when a notification is tapped, such as http://192.168.1.10:20150/"
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Daily summary time" Target="UMON_SUMMARY_AT" Default="21:00" Mode=""
+          Description="Time of the daily phone summary (24-hour). off = no summary."
+          Type="Variable" Display="advanced" Required="false" Mask="false">21:00</Config>
+  <Config Name="Weekly summary time" Target="UMON_WEEKLY_AT" Default="08:00" Mode=""
+          Description="Time of the Monday phone summary (24-hour). off = no summary."
+          Type="Variable" Display="advanced" Required="false" Mask="false">08:00</Config>
+  <Config Name="Backup time" Target="UMON_BACKUP_AT" Default="03:00" Mode=""
+          Description="Time of the daily database snapshot in /data/backups (24-hour, keeps 14). off = no backup."
+          Type="Variable" Display="advanced" Required="false" Mask="false">03:00</Config>
+  <Config Name="Runaway alert factor" Target="UMON_RUNAWAY_X" Default="10" Mode=""
+          Description="Alert when 15 minutes use this many times a normal busy quarter hour. off = no alert."
+          Type="Variable" Display="advanced" Required="false" Mask="false">10</Config>
+  <Config Name="Daily budget alert" Target="UMON_BUDGET_ALERT" Default="on" Mode=""
+          Description="Phone alert when the daily share of the Claude weekly limit is passed. off = no alert."
+          Type="Variable" Display="advanced" Required="false" Mask="false">on</Config>
 </Container>
