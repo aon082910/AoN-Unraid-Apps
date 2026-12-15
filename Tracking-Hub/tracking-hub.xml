@@ -30,6 +30,8 @@ All keys and passwords go in the web page under Settings, where they are stored 
   <Requires>Optional: free developer keys for USPS, UPS, FedEx or DHL, and an email account with IMAP for the email import. Enter them after install in Settings.</Requires>
   <Date>2026-12-14</Date>
   <Changes>
+### 2026-12-15 (0.2.1)
+- AliExpress parcels handed to GOFO, SpeedX or UPS (without UPS keys) are now tracked through Cainiao's free page. SpeedX numbers are detected.
 ### 2026-12-14 (0.1.0)
 - First release: carrier detection, poller, timeline, bulk add, official USPS/UPS/FedEx/DHL adapters, Cainiao and Amazon add-ons, IMAP email import, browser/ntfy/Discord/email alerts.
   </Changes>
