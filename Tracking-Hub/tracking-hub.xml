@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Tracking-Hub</Name>
+  <Repository>allornothing/tracking-hub:latest</Repository>
+  <Registry>https://hub.docker.com/r/allornothing/tracking-hub</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+
+  <Support>https://github.com/aon082910/AoN-Unraid-Apps/issues</Support>
+  <Project>https://github.com/aon082910/AoN-Unraid-Apps/tree/main/Tracking-Hub</Project>
+  <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Tracking-Hub/tracking-hub.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Tracking-Hub/icon.png</Icon>
+  <WebUI>http://[IP]:[PORT:8794]/</WebUI>
+
+  <Overview>
+Self-hosted package tracker for every carrier. Paste one or many tracking numbers and Tracking-Hub finds the carrier by itself, checks each package on a schedule and shows one timeline per package. One small Go binary, a SQLite database and a web page that also works on a phone.
+
+Sources are free only: the official free APIs of USPS, UPS, FedEx and DHL (you add your own developer keys), add-ons that read the public tracking pages of Cainiao/AliExpress (with the local last-mile carrier) and Amazon Logistics (TBA), and a read-only email import over IMAP for order and shipping emails. Ship24 and 17TRACK can be added with your own key. Each source can be switched off.
+
+Alerts when a status changes: browser popup, ntfy (phone push), Discord webhook and email (SMTP), each with a test button, quiet hours and a daily digest.
+
+First start: the log (Docker tab, Logs) prints a one-time setup code. Open the web page from your LAN, enter the code and choose the password for user aon0829 (or the user set below). Until then the page only answers on the LAN.
+
+All keys and passwords go in the web page under Settings, where they are stored encrypted. The encryption key is the file secret.key in the appdata folder: back up the whole folder, as the database cannot be read without it.
+  </Overview>
+  <Category>Tools: Productivity:</Category>
+  <ExtraSearchTerms>package tracking parcel shipment usps ups fedex dhl aliexpress cainiao amazon 17track ship24 ntfy discord notifications</ExtraSearchTerms>
+  <Requires>Optional: free developer keys for USPS, UPS, FedEx or DHL, and an email account with IMAP for the email import. Enter them after install in Settings.</Requires>
+  <Date>2026-12-14</Date>
+  <Changes>
+### 2026-12-14 (0.1.0)
+- First release: carrier detection, poller, timeline, bulk add, official USPS/UPS/FedEx/DHL adapters, Cainiao and Amazon add-ons, IMAP email import, browser/ntfy/Discord/email alerts.
+  </Changes>
+  <License>Proprietary (private source)</License>
+  <MinVer>6.9</MinVer>
+
+  <ExtraParams>--user 99:100 --restart=unless-stopped</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+
+  <Config Name="WebUI Port" Target="8794" Default="8794" Mode="tcp"
+          Description="Port for the web page."
+          Type="Port" Display="always" Required="true" Mask="false">8794</Config>
+
+  <Config Name="App data" Target="/var/lib/tracking-hub" Default="/mnt/user/appdata/tracking-hub" Mode="rw"
+          Description="Database, settings and secret.key (the key that unlocks your saved passwords and API keys). Back this folder up. Must be writable by user 99 (nobody)."
+          Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/tracking-hub</Config>
+
+  <Config Name="Time zone" Target="TZ" Default="America/New_York" Mode=""
+          Description="Times on the page and in alerts use this zone, for example America/New_York. Without it times show in UTC."
+          Type="Variable" Display="always" Required="false" Mask="false">America/New_York</Config>
+
+  <Config Name="User name" Target="TRACKING_HUB_USER" Default="aon0829" Mode=""
+          Description="Login name. The password is chosen at the first login with the setup code from the log."
+          Type="Variable" Display="advanced" Required="false" Mask="false">aon0829</Config>
+</Container>
