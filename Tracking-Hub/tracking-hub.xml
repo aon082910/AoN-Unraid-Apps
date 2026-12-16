@@ -28,8 +28,11 @@ All keys and passwords go in the web page under Settings, where they are stored 
   <Category>Tools: Productivity:</Category>
   <ExtraSearchTerms>package tracking parcel shipment usps ups fedex dhl aliexpress cainiao amazon 17track ship24 ntfy discord notifications</ExtraSearchTerms>
   <Requires>Optional: free developer keys for USPS, UPS, FedEx or DHL, and an email account with IMAP for the email import. Enter them after install in Settings.</Requires>
-  <Date>2026-12-15</Date>
+  <Date>2026-12-16</Date>
   <Changes>
+### 2026-12-16 (0.4.0)
+- Parcels from 1688 and Alibaba orders: 4PX tracking (on by default, switch in Settings), SF Express, YTO, J&amp;T China and Alibaba.com Logistics numbers, and order emails from 1688, Alibaba and shipping agents.
+- Links to shipping agents' tracking pages on each package page. Packages added earlier keep their old carrier list until deleted and added again.
 ### 2026-12-15 (0.3.0)
 - Change the password on the Settings page.
 - Optional second login step with codes from an authenticator app (off by default).
