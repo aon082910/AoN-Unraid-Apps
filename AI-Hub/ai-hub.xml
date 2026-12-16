@@ -88,11 +88,11 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
           Type="Variable" Display="always" Required="false" Mask="true"></Config>
 
   <Config Name="Ollama URL" Target="AIHUB_OLLAMA_URL" Default="" Mode=""
-          Description="Optional local Ollama, for example http://192.168.1.144:11434. Its models are found on start."
+          Description="Optional local Ollama, for example http://192.168.1.110:11434. Its models are found on start."
           Type="Variable" Display="always" Required="false" Mask="false"></Config>
 
   <Config Name="gpt4free URL" Target="AIHUB_G4F_URL" Default="" Mode=""
-          Description="Optional, off when empty. API of a separate gpt4free container (image hlohaus789/g4f, GPL-3.0), for example http://192.168.1.144:1337/v1. It uses unofficial routes to third-party sites; their terms may forbid it."
+          Description="Optional, off when empty. API of a separate gpt4free container (image hlohaus789/g4f, GPL-3.0), for example http://192.168.1.110:1337/v1. It uses unofficial routes to third-party sites; their terms may forbid it."
           Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="gpt4free in auto" Target="AIHUB_G4F_AUTO" Default="false|true" Mode=""
           Description="true lets the auto models use gpt4free as a last resort. false: only requests naming g4f/&lt;model&gt; use it."
