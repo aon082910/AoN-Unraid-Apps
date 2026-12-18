@@ -32,6 +32,11 @@ Links to your server by its .local name: .local names do not resolve inside Dock
   <Requires>Optional: an Ollama server on your network for better summaries.</Requires>
   <Date>2026-12-18</Date>
   <Changes>
+### 2026-12-18 (0.1.2)
+- Better summaries of long pages such as Wikipedia articles: the built-in summary starts with the page's opening sentence and skips reference lists and citations.
+- Footnote markers and leftover HTML tags are removed from the stored page text.
+- Ollama gets up to 4 minutes per summary, enough for a small model on a Raspberry Pi. A leading "Summary:" is removed.
+
 ### 2026-12-18 (0.1.1)
 - Extra Parameters map tower.local (the default Unraid server name) to the host, so links to the server by its .local name work. Change the name if your server has another one.
 
