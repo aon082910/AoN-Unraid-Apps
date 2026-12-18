@@ -32,6 +32,13 @@ Links to your server by its .local name: .local names do not resolve inside Dock
   <Requires>Optional: an Ollama server on your network for better summaries.</Requires>
   <Date>2026-12-18</Date>
   <Changes>
+### 2026-12-18 (0.1.6)
+- Page snapshots (optional): save a picture and/or PDF of a link from its page, or let List-Hub snapshot each new link. Claude can fetch the picture with get_snapshot.
+- Tag suggestions (needs Ollama): suggests 3-5 tags per link for you to add or dismiss. Nothing is added unless you turn that on.
+- Meaning search (optional, needs Ollama and the nomic-embed-text model): a Similar meaning box finds links by what they are about.
+- Dead link report: one page for dead, gone and moved links, with bulk recheck and a confirmed bulk delete, plus a Broken or moved filter.
+- Collections: named, ordered lists of links with a note, in the web app, in Claude (list, get, add to, remove from) and in the backup.
+
 ### 2026-12-18 (0.1.5)
 - Quick add: Settings has a + List-Hub bookmarklet. Drag it to the bookmarks bar, then click it on any page to save that page with tags, a note and a star.
 - JavaScript pages (optional, off by default): List-Hub can read pages that only show their text after scripts run, using a headless Chromium browser that can reach public HTTPS sites only. Turn it on in Settings. The image is now about 1.3 GB because it includes Chromium.
