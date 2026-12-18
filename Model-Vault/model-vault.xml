@@ -15,7 +15,7 @@
   <WebUI>http://[IP]:[PORT:20180]/</WebUI>
 
   <Overview>
-Archive AI models from public hubs to your own share, in the layout each runtime expects, so the saved copy works as-is. Version 0.1 supports Hugging Face. ModelScope, the Ollama library and Civitai are planned.
+Archive AI models from public hubs to your own share, in the layout each runtime expects, so the saved copy works as-is, and keep them up to date. Version 0.2 supports Hugging Face. ModelScope, the Ollama library and Civitai are planned.
 
 Search Hugging Face, open a model and pick what to save: the full repo (safetensors, config and tokenizer, for transformers or vLLM) or one or more GGUF quants (for llama.cpp or LM Studio). Each model gets its own folder, AI-Models/Model Name, holding hf/ or gguf/QUANT/ plus manifest.json, the README model card and the LICENSE.
 
@@ -32,6 +32,10 @@ Large downloads: set the models share to write straight to the array (cache: No)
   <Requires>Optional: a Hugging Face access token for gated or private models.</Requires>
   <Date>2026-12-18</Date>
   <Changes>
+### 2026-12-18 (0.2.0)
+- Update tracking: saved models are compared with Hugging Face file by file every 6 hours (Settings) or on demand. Only real changes to a saved variant count.
+- Updates download only changed files; unchanged files are hardlinked from the saved copy.
+- Per model: replace the old copy, or keep it in _revisions/ (archive). Optional auto-update.
 ### 2026-12-18 (0.1.0)
 - First release: Hugging Face search, full-repo and GGUF-quant downloads, resumable and sha256-verified, manifest.json per model, library and jobs pages, first-login setup code.
   </Changes>
