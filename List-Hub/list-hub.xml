@@ -32,6 +32,10 @@ Links to your server by its .local name: .local names do not resolve inside Dock
   <Requires>Optional: an Ollama server on your network for better summaries.</Requires>
   <Date>2026-12-18</Date>
   <Changes>
+### 2026-12-18 (0.1.5)
+- Quick add: Settings has a + List-Hub bookmarklet. Drag it to the bookmarks bar, then click it on any page to save that page with tags, a note and a star.
+- JavaScript pages (optional, off by default): List-Hub can read pages that only show their text after scripts run, using a headless Chromium browser that can reach public HTTPS sites only. Turn it on in Settings. The image is now about 1.3 GB because it includes Chromium.
+
 ### 2026-12-18 (0.1.4)
 - Export and backup: the Import and export page downloads a List-Hub backup (JSON with links, tags, notes, stars and dates) and a bookmarks file any browser can import. Import the backup on the same page to restore it.
 - Claude can export your saved links with the new export_links tool.
