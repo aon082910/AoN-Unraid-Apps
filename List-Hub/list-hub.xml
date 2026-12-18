@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>List-Hub</Name>
+  <Repository>allornothing/list-hub:latest</Repository>
+  <Registry>https://hub.docker.com/r/allornothing/list-hub</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+
+  <Support>https://github.com/aon082910/AoN-Unraid-Apps/issues</Support>
+  <Project>https://github.com/aon082910/AoN-Unraid-Apps/tree/main/List-Hub</Project>
+  <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/List-Hub/list-hub.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/List-Hub/icon.png</Icon>
+  <WebUI>http://[IP]:[PORT:8791]/</WebUI>
+
+  <Overview>
+Self-hosted link keeper. Save website links and List-Hub gathers data about each one: title, description, preview image, site name, language and HTTP status; the readable text of the page (HTML and PDF) with a short summary and keywords; and site details such as the tech stack, robots.txt, sitemap, DNS, certificate and domain registration. Search covers titles, notes, tags and the page text.
+
+Change tracking: every link is checked again on a schedule (weekly by default). List-Hub flags links that are dead, moved, blocked or whose text changed (with the lines added and removed), and certificates or domains that expire soon. Alerts show on the Changes page only; nothing is sent out.
+
+Claude access: List-Hub serves MCP at http://[IP]:8791/mcp. Sign in, open Claude access and create a token; send it as a Bearer token. The tools only read links and add new ones.
+
+First start: the log (Docker tab, Logs) prints a one-time setup code. Open the web page from your LAN, sign in as aon0829 (or the user set below), enter the code and choose your password. The setup page only answers local-network addresses.
+
+List-Hub refuses to fetch addresses on your own network unless you list them under Allowed LAN hosts.
+  </Overview>
+  <Category>Tools: Productivity:</Category>
+  <ExtraSearchTerms>bookmarks links bookmark manager read later link checker dead links website monitor mcp claude</ExtraSearchTerms>
+  <Requires>Optional: an Ollama server on your network for better summaries.</Requires>
+  <Date>2026-12-18</Date>
+  <Changes>
+### 2026-12-18 (0.1.0)
+- First release: link data, page text and summaries, site details, change tracking with a Changes page, and an MCP server for Claude.
+  </Changes>
+  <License>Proprietary (private source)</License>
+  <MinVer>6.9</MinVer>
+
+  <ExtraParams>--user 99:100 --restart=unless-stopped</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+
+  <Config Name="WebUI Port" Target="8791" Default="8791" Mode="tcp"
+          Description="Port for the web page and the MCP server (/mcp)."
+          Type="Port" Display="always" Required="true" Mask="false">8791</Config>
+
+  <Config Name="App data" Target="/var/lib/list-hub" Default="/mnt/user/appdata/list-hub" Mode="rw"
+          Description="Database and log. Back this folder up. Must be writable by user 99 (nobody)."
+          Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/list-hub</Config>
+
+  <Config Name="Allowed LAN hosts" Target="LISTHUB_ALLOW_HOSTS" Default="" Mode=""
+          Description="Comma list of hosts or CIDRs on your own network that List-Hub may fetch, for example aon-server.local,192.168.1.0/24. Blank = public web only."
+          Type="Variable" Display="always" Required="false" Mask="false"></Config>
+
+  <Config Name="Ollama address" Target="LISTHUB_OLLAMA_URL" Default="" Mode=""
+          Description="Optional Ollama server for summaries and tags, for example http://192.168.1.50:11434. Blank = simple summaries only. The Settings page can override it."
+          Type="Variable" Display="always" Required="false" Mask="false"></Config>
+
+  <Config Name="Check interval (days)" Target="LISTHUB_CHECK_DAYS" Default="7" Mode=""
+          Description="Days between change checks of each link. 0 = no automatic checks (links with their own interval are still checked)."
+          Type="Variable" Display="always" Required="false" Mask="false">7</Config>
+
+  <Config Name="Ollama model" Target="LISTHUB_OLLAMA_MODEL" Default="llama3.2" Mode=""
+          Description="Ollama model for summaries."
+          Type="Variable" Display="advanced" Required="false" Mask="false">llama3.2</Config>
+
+  <Config Name="Domain lookups (RDAP)" Target="LISTHUB_RDAP_URL" Default="https://rdap.org/domain/" Mode=""
+          Description="RDAP service for domain registration and expiry dates. Blank turns domain lookups off."
+          Type="Variable" Display="advanced" Required="false" Mask="false">https://rdap.org/domain/</Config>
+
+  <Config Name="Site checks" Target="LISTHUB_SITE_CHECKS" Default="1" Mode=""
+          Description="0 turns off the per-site checks (robots.txt, sitemap, DNS, domain)."
+          Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
+
+  <Config Name="Fetch workers" Target="LISTHUB_WORKERS" Default="3" Mode=""
+          Description="Pages fetched at the same time."
+          Type="Variable" Display="advanced" Required="false" Mask="false">3</Config>
+
+  <Config Name="User name" Target="LISTHUB_USERNAME" Default="aon0829" Mode=""
+          Description="Login name. The password is chosen at the first login with the setup code from the log."
+          Type="Variable" Display="advanced" Required="false" Mask="false">aon0829</Config>
+</Container>
