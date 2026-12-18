@@ -21,6 +21,7 @@ Unraid Community Applications templates for my self-hosted apps, one folder per 
 | **Unraid File Manager** | (private source, template only) | [`allornothing/unraid-file-manager`](https://hub.docker.com/r/allornothing/unraid-file-manager) |
 | **AI-Hub** | (private source, template only) | [`allornothing/ai-hub`](https://hub.docker.com/r/allornothing/ai-hub) |
 | **Tracking-Hub** | (private source, template only) | [`allornothing/tracking-hub`](https://hub.docker.com/r/allornothing/tracking-hub) |
+| **Summary-Hub** | [summary-hub](https://github.com/aon082910/summary-hub) | [`allornothing/summary-hub`](https://hub.docker.com/r/allornothing/summary-hub) |
 | **My-Usage-Monitor** | (private source, template only) | [`allornothing/my-usage-monitor`](https://hub.docker.com/r/allornothing/my-usage-monitor) |
 | **Backblaze-Personal** | [backblaze-personal](https://github.com/aon082910/backblaze-personal) (fork of iamfoz's) | [`allornothing/backblaze-personal`](https://hub.docker.com/r/allornothing/backblaze-personal) |
 | **OmniRoute** | [OmniRoute](https://github.com/diegosouzapw/OmniRoute) (third-party) | [`diegosouzapw/omniroute`](https://hub.docker.com/r/diegosouzapw/omniroute) |
