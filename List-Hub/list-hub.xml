@@ -24,6 +24,8 @@ Claude access: List-Hub serves MCP at http://[IP]:8791/mcp. Sign in, open Claude
 First start: the log (Docker tab, Logs) prints a one-time setup code. Open the web page from your LAN, sign in as aon0829 (or the user set below), enter the code and choose your password. The setup page only answers local-network addresses.
 
 List-Hub refuses to fetch addresses on your own network unless you list them under Allowed LAN hosts.
+
+Links to your server by its .local name: .local names do not resolve inside Docker containers, so Extra Parameters maps tower.local (the default Unraid server name) to the host with --add-host=tower.local:host-gateway. If your server has another name, change tower.local there and in Allowed LAN hosts.
   </Overview>
   <Category>Tools: Productivity:</Category>
   <ExtraSearchTerms>bookmarks links bookmark manager read later link checker dead links website monitor mcp claude</ExtraSearchTerms>
@@ -36,7 +38,7 @@ List-Hub refuses to fetch addresses on your own network unless you list them und
   <License>Proprietary (private source)</License>
   <MinVer>6.9</MinVer>
 
-  <ExtraParams>--user 99:100 --restart=unless-stopped</ExtraParams>
+  <ExtraParams>--user 99:100 --restart=unless-stopped --add-host=tower.local:host-gateway</ExtraParams>
   <PostArgs/>
   <CPUset/>
   <DateInstalled/>
@@ -52,7 +54,7 @@ List-Hub refuses to fetch addresses on your own network unless you list them und
           Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/list-hub</Config>
 
   <Config Name="Allowed LAN hosts" Target="LISTHUB_ALLOW_HOSTS" Default="" Mode=""
-          Description="Comma list of hosts or CIDRs on your own network that List-Hub may fetch, for example aon-server.local,192.168.1.0/24. Blank = public web only."
+          Description="Comma list of hosts or CIDRs on your own network that List-Hub may fetch, for example tower.local,192.168.1.0/24. Blank = public web only."
           Type="Variable" Display="always" Required="false" Mask="false"></Config>
 
   <Config Name="Ollama address" Target="LISTHUB_OLLAMA_URL" Default="" Mode=""
