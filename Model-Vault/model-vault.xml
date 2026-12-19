@@ -15,7 +15,9 @@
   <WebUI>http://[IP]:[PORT:20180]/</WebUI>
 
   <Overview>
-Archive AI models from public hubs to your own share, in the layout each runtime expects, so the saved copy works as-is, and keep them up to date. Version 1.0 supports four hubs (Hugging Face, ModelScope, the Ollama library and Civitai) and five runtimes (Ollama, LM Studio, ComfyUI, vLLM and Open WebUI).
+New in 1.1: a Catalog page that browses all four hubs in one grid (filter by hub, type, format and sort; Download queues a sensible default, the arrow lets you pick variants), a live Downloads page (progress, speed, ETA, cancel and retry) and a new dark or light look.
+
+Archive AI models from public hubs to your own share, in the layout each runtime expects, so the saved copy works as-is, and keep them up to date. Version 1.1 supports four hubs (Hugging Face, ModelScope, the Ollama library and Civitai) and five runtimes (Ollama, LM Studio, ComfyUI, vLLM and Open WebUI).
 
 Search Hugging Face, open a model and pick what to save: the full repo (safetensors, config and tokenizer, for transformers or vLLM) or one or more GGUF quants (for llama.cpp, LM Studio or vLLM). Each model gets its own folder, AI-Models/Model Name, holding hf/ or gguf/QUANT/ (Ollama tags go to the shared AI-Models/_ollama store) plus manifest.json, the README model card and the LICENSE.
 
@@ -38,6 +40,12 @@ Large downloads: set the models share to write straight to the array (cache: No)
   <Requires>Optional: a Hugging Face access token for gated models, a Civitai API key for login-only Civitai files, Apprise notification URLs.</Requires>
   <Date>2026-12-19</Date>
   <Changes>
+### 2026-12-19 (1.1.0)
+- New Catalog page (first in the menu): models from Hugging Face, ModelScope, Ollama and Civitai in one grid, with hub, type, format, sort and text filters, endless scrolling, and a Saved badge for models already in your library. Civitai NSFW stays hidden unless Settings allows it.
+- Download button queues a default variant at once (Q4_K_M or the closest GGUF quant, the Ollama latest tag, the newest Civitai version, otherwise the full repo). The arrow opens a dialog listing every variant with its size.
+- Jobs is now Downloads (the old address still works): Active, Queued, Finished and Failed sections with progress bar, speed, ETA, current file, cancel, retry and clear finished. The menu shows the number of active downloads.
+- New look: dark dashboard with a light theme switch (remembered in the browser), works down to phone width, nothing loaded from the internet.
+
 ### 2026-12-19 (1.0.0)
 - LM Studio: generated AI-Models/_lmstudio/PUBLISHER/REPO/*.gguf view (hardlinks, rebuilt after every save and at start). Never removes a real model file.
 - Windows: a single model-vault.exe is attached to the GitHub release; Raspberry Pi: the image is multi-arch (amd64 and arm64).
