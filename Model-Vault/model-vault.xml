@@ -15,11 +15,13 @@
   <WebUI>http://[IP]:[PORT:20180]/</WebUI>
 
   <Overview>
-Archive AI models from public hubs to your own share, in the layout each runtime expects, so the saved copy works as-is, and keep them up to date. Version 0.5 supports Hugging Face, ModelScope, the Ollama library and Civitai.
+Archive AI models from public hubs to your own share, in the layout each runtime expects, so the saved copy works as-is, and keep them up to date. Version 0.6 supports Hugging Face, ModelScope, the Ollama library and Civitai.
 
 Search Hugging Face, open a model and pick what to save: the full repo (safetensors, config and tokenizer, for transformers or vLLM) or one or more GGUF quants (for llama.cpp or LM Studio). Each model gets its own folder, AI-Models/Model Name, holding hf/ or gguf/QUANT/ (Ollama tags go to the shared AI-Models/_ollama store) plus manifest.json, the README model card and the LICENSE.
 
 Civitai models (checkpoints, LoRAs, embeddings, VAEs and more) are saved per version under AI-Models/Model Name/civitai/, with a README (description and trigger words) and the creator's permissions. Model Vault writes AI-Models/_comfyui/extra_model_paths.yaml so ComfyUI can use them without moving a file. Safe-for-work only unless you turn on Show NSFW in Settings. Some Civitai files need a login: set your Civitai API key below, or they are skipped with a message. Early-access and paid versions are never downloaded.
+
+New releases: add watches (a hub plus a publisher and/or text, for example Qwen on Hugging Face, or the newest models of the Ollama library) and the New releases page lists models that appear later. Nothing is downloaded from it; you open a model and pick what to save. Notifications go through Apprise: set the Notification URLs variable below and choose the events in Settings.
 
 Downloads run in the background and resume after a restart. Every file is checked against the hub's sha256 before it is saved, and the model is swapped in all at once, so the library never holds a half-written model. Free space is checked before each download.
 
@@ -31,9 +33,12 @@ Large downloads: set the models share to write straight to the array (cache: No)
   </Overview>
   <Category>Tools: AI: Downloaders:</Category>
   <ExtraSearchTerms>ai models huggingface hugging face gguf safetensors llm archive download ollama lm studio vllm comfyui modelscope civitai</ExtraSearchTerms>
-  <Requires>Optional: a Hugging Face access token for gated models, a Civitai API key for login-only Civitai files.</Requires>
+  <Requires>Optional: a Hugging Face access token for gated models, a Civitai API key for login-only Civitai files, Apprise notification URLs.</Requires>
   <Date>2026-12-19</Date>
   <Changes>
+### 2026-12-19 (0.6.0)
+- New releases: watches for a publisher, a search text and an optional type or format on any of the four hubs. A new watch marks existing models as seen (baseline); only later ones appear on the New releases page, with an unread count. Nothing downloads from the feed.
+- Notifications through Apprise (ntfy, Discord, email, an Apprise API server and about 100 more). New optional variable APPRISE_URLS, kept in the container settings only and never stored, logged or shown. Four events can be switched on or off in Settings: new releases, updates available, download finished or failed, check errors. One summary message per event per check run, and a test button.
 ### 2026-12-19 (0.5.0)
 - Civitai: search by name, publisher and type; every model version is saved under civitai/VERSION_ID/ and checked against Civitai's SHA256. A newer version is flagged as an update.
 - ComfyUI: AI-Models/_comfyui/extra_model_paths.yaml lists the saved versions by ComfyUI type (checkpoints, loras, embeddings, vae, controlnet, upscale_models). Start ComfyUI with --extra-model-paths-config pointing at it.
@@ -85,6 +90,10 @@ Large downloads: set the models share to write straight to the array (cache: No)
 
   <Config Name="Civitai API key" Target="CIVITAI_TOKEN" Default="" Mode=""
           Description="Optional. An API key from your Civitai account settings. Some Civitai files only download with a login; without a key they are skipped with a message."
+          Type="Variable" Display="always" Required="false" Mask="true"></Config>
+
+  <Config Name="Notification URLs" Target="APPRISE_URLS" Default="" Mode=""
+          Description="Optional. Apprise addresses, separated by commas or spaces, for example ntfys://ntfy.sh/your-topic or discord://WebhookID/WebhookToken. They contain secrets, so they stay in this setting and are never shown in the web page."
           Type="Variable" Display="always" Required="false" Mask="true"></Config>
 
   <Config Name="Time zone" Target="TZ" Default="America/New_York" Mode=""
