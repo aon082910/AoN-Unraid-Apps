@@ -15,9 +15,9 @@
   <WebUI>http://[IP]:[PORT:20180]/</WebUI>
 
   <Overview>
-New in 1.8: an optional torrent mirror (off by default; per model; only models whose licence allows sharing; seeding stops when you switch it off; capped speed and connections). It listens on port 6881 TCP and UDP: forward it on your router if you turn it on. New in 1.7: offsite backup (a folder, mounted share or any rclone remote; copy only, dry run first; rclone is now in the image and you create its config yourself with docker exec -it -u 99:100 Model-Vault rclone config --config /config/rclone/rclone.conf) and a test run that sends a short prompt through a saved model on an Ollama or OpenAI-style server you set in Settings. New in 1.6: dedupe (confirmed hardlinks) and a scheduled sha256 re-verify, exact catalog sizes for the Fits filter, tags and collections, pause/time window/speed cap for downloads, and a disk planner. New in 1.5: Export page (Ollama Modelfiles, LM Studio and Open WebUI config), licence tracking with a "licence changed" flag, fit badges for every hardware profile at once with a one-click "add this machine", and an update diff you approve before anything changes. New in 1.4: a redesigned look ("ink and brass") with richer motion: the catalog card morphs into the model page, cards glide when you change a filter, a pill slides between menu items, counters and download bars are live, and a circular reveal switches dark and light. Fonts and the animation library are bundled in the app (no internet needed), and "reduce motion" is fully respected. New in 1.3: a "Show models that fit" filter in the Catalog (Any, Fits GPU, Fits GPU or GPU+CPU) that follows your hardware profile, a "what is missing" hint on every model that is too big or slow (a smaller quant first, then the GPU size or RAM that would do it), and a calmer animated look with a full reduce-motion mode. New in 1.2: every model shows what it is good for (a one-line summary, capability chips and key facts taken from the hub) and a "runs on this desktop" badge (Runs on GPU, Runs GPU+CPU slower, Too big) measured against hardware profiles you set in Settings, with a Detect this machine button. New in 1.1: a Catalog page that browses all four hubs in one grid (filter by hub, type, format and sort; Download queues a sensible default, the arrow lets you pick variants), a live Downloads page (progress, speed, ETA, cancel and retry) and a new dark or light look.
+New in 1.9: torrents and magnet links. A Torrents page (and a Torrents chip in the Catalog) searches your Prowlarr indexers and the Academic Torrents list, marks results that TorBox has cached, and lets you paste a magnet link or upload a .torrent and choose which files to save. With a TorBox API key set below, the torrent is fetched through TorBox and saved over HTTPS (resumable, checked, installed all at once); without it, or if you pick direct, the built-in client downloads it on port 6881. Saved torrents are static library models. The two keys below stay in this container setting and are never shown in the web page. New in 1.8: an optional torrent mirror (off by default; per model; only models whose licence allows sharing; seeding stops when you switch it off; capped speed and connections). It listens on port 6881 TCP and UDP: forward it on your router if you turn it on. New in 1.7: offsite backup (a folder, mounted share or any rclone remote; copy only, dry run first; rclone is now in the image and you create its config yourself with docker exec -it -u 99:100 Model-Vault rclone config --config /config/rclone/rclone.conf) and a test run that sends a short prompt through a saved model on an Ollama or OpenAI-style server you set in Settings. New in 1.6: dedupe (confirmed hardlinks) and a scheduled sha256 re-verify, exact catalog sizes for the Fits filter, tags and collections, pause/time window/speed cap for downloads, and a disk planner. New in 1.5: Export page (Ollama Modelfiles, LM Studio and Open WebUI config), licence tracking with a "licence changed" flag, fit badges for every hardware profile at once with a one-click "add this machine", and an update diff you approve before anything changes. New in 1.4: a redesigned look ("ink and brass") with richer motion: the catalog card morphs into the model page, cards glide when you change a filter, a pill slides between menu items, counters and download bars are live, and a circular reveal switches dark and light. Fonts and the animation library are bundled in the app (no internet needed), and "reduce motion" is fully respected. New in 1.3: a "Show models that fit" filter in the Catalog (Any, Fits GPU, Fits GPU or GPU+CPU) that follows your hardware profile, a "what is missing" hint on every model that is too big or slow (a smaller quant first, then the GPU size or RAM that would do it), and a calmer animated look with a full reduce-motion mode. New in 1.2: every model shows what it is good for (a one-line summary, capability chips and key facts taken from the hub) and a "runs on this desktop" badge (Runs on GPU, Runs GPU+CPU slower, Too big) measured against hardware profiles you set in Settings, with a Detect this machine button. New in 1.1: a Catalog page that browses all four hubs in one grid (filter by hub, type, format and sort; Download queues a sensible default, the arrow lets you pick variants), a live Downloads page (progress, speed, ETA, cancel and retry) and a new dark or light look.
 
-Archive AI models from public hubs to your own share, in the layout each runtime expects, so the saved copy works as-is, and keep them up to date. Version 1.8 supports four hubs (Hugging Face, ModelScope, the Ollama library and Civitai) and five runtimes (Ollama, LM Studio, ComfyUI, vLLM and Open WebUI).
+Archive AI models from public hubs to your own share, in the layout each runtime expects, so the saved copy works as-is, and keep them up to date. Version 1.9 supports four hubs (Hugging Face, ModelScope, the Ollama library and Civitai), torrents and magnet links, and five runtimes (Ollama, LM Studio, ComfyUI, vLLM and Open WebUI).
 
 Search Hugging Face, open a model and pick what to save: the full repo (safetensors, config and tokenizer, for transformers or vLLM) or one or more GGUF quants (for llama.cpp, LM Studio or vLLM). Each model gets its own folder, AI-Models/Model Name, holding hf/ or gguf/QUANT/ (Ollama tags go to the shared AI-Models/_ollama store) plus manifest.json, the README model card and the LICENSE.
 
@@ -36,10 +36,14 @@ Gated models such as Llama and Gemma need your own Hugging Face token (below), w
 Large downloads: set the models share to write straight to the array (cache: No), or run Mover often, so a big model does not fill the cache pool.
   </Overview>
   <Category>Tools: AI: Downloaders:</Category>
-  <ExtraSearchTerms>ai models huggingface hugging face gguf safetensors llm archive download ollama lm studio vllm comfyui modelscope civitai</ExtraSearchTerms>
-  <Requires>Optional: a Hugging Face access token for gated models, a Civitai API key for login-only Civitai files, Apprise notification URLs.</Requires>
+  <ExtraSearchTerms>torrent magnet prowlarr torbox ai models huggingface hugging face gguf safetensors llm archive download ollama lm studio vllm comfyui modelscope civitai</ExtraSearchTerms>
+  <Requires>Optional: a Hugging Face access token for gated models, a Civitai API key for login-only Civitai files, Apprise notification URLs, a TorBox API key and a Prowlarr API key for the torrent features.</Requires>
   <Date>2026-12-19</Date>
   <Changes>
+### 2026-12-19 (1.9.0)
+- Torrents and magnet links. New Torrents page and a Torrents chip in the Catalog: search through Prowlarr (all your torrent indexers) and the Academic Torrents list, results de-duplicated by infohash with size, seeders, indexer and age; TorBox marks cached results. Paste a magnet link or upload a .torrent, tick the files you want, queue.
+- Saving goes through TorBox over HTTPS when TORBOX_API_KEY is set (an option removes the item from TorBox afterwards); otherwise the built-in libtorrent client downloads it (port 6881, your speed cap, stops seeding when done). A saved torrent is a static library model with its infohash and a README.
+- New optional variables PROWLARR_API_KEY, PROWLARR_URL and TORBOX_API_KEY. Keys are never stored, shown or logged.
 ### 2026-12-19 (1.2.1)
 - Cards of third-party GGUF uploads no longer show upload notes as the summary; they show the task and the base model instead.
 
@@ -96,12 +100,24 @@ Large downloads: set the models share to write straight to the array (cache: No)
           Type="Port" Display="always" Required="true" Mask="false">20180</Config>
 
   <Config Name="Torrent port (TCP)" Target="6881" Default="6881" Mode="tcp"
-          Description="Only used when you switch on the torrent mirror in the app (off by default). Forward it on your router so peers can reach you."
+          Description="Used by the torrent mirror (off by default) and by direct torrent downloads. Forward it on your router so peers can reach you."
           Type="Port" Display="advanced" Required="false" Mask="false">6881</Config>
 
   <Config Name="Torrent port (UDP)" Target="6881" Default="6881" Mode="udp"
-          Description="Same port, UDP (DHT and uTP). Only used when the torrent mirror is on."
+          Description="Same port, UDP (DHT and uTP). Used by the torrent mirror and direct torrent downloads."
           Type="Port" Display="advanced" Required="false" Mask="false">6881</Config>
+
+  <Config Name="TorBox API key" Target="TORBOX_API_KEY" Default="" Mode=""
+          Description="Optional. Your TorBox API key (torbox.app, Settings). With it, torrents are fetched through TorBox and saved over HTTPS. Without it the built-in client downloads them directly."
+          Type="Variable" Display="always" Required="false" Mask="true"></Config>
+
+  <Config Name="Prowlarr API key" Target="PROWLARR_API_KEY" Default="" Mode=""
+          Description="Optional. Your Prowlarr API key (Prowlarr, Settings, General). Lets the Torrents page search all your torrent indexers."
+          Type="Variable" Display="always" Required="false" Mask="true"></Config>
+
+  <Config Name="Prowlarr address" Target="PROWLARR_URL" Default="" Mode=""
+          Description="Optional. Where Prowlarr listens, for example http://192.168.1.110:9696 (an IP address works best from a bridge container). Can also be set in the app's Settings."
+          Type="Variable" Display="always" Required="false" Mask="false"></Config>
 
   <Config Name="Models" Target="/models" Default="/mnt/user/AI-Models" Mode="rw"
           Description="Where models are saved, one folder per model. Ollama, LM Studio, ComfyUI and vLLM can read them from here."
