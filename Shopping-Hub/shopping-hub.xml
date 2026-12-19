@@ -60,6 +60,13 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 1.2.0
+New look: the home page opens with the catalog (a summary line, tables for products
+found on more than one site and the newest listings, an expandable category list and
+the sources), and the rest of the app uses the same flatter style. Banggood search and
+prices work again. The health check now says why a site returned nothing (blocked,
+login, network, skipped) and only real failures count as broken.
+
 ### 1.1.0
 Translation can now use any OpenAI-compatible gateway (for example OmniRoute): set
 Translation Provider to openai and fill in LLM Base URL, LLM Model and, if the gateway
@@ -88,7 +95,7 @@ Initial release. Adapters for AliExpress, Alibaba, DHgate, Banggood, Made-in-Chi
 Geekbuying, Chinavasion and eBay. Landed-cost comparison, break-even analysis,
 reverse image search, BOM costing, price/restock watches, full-text search.
   </Changes>
-  <Date>2026-11-25</Date>
+  <Date>2026-12-19</Date>
   <License>MIT</License>
   <MinVer>6.9</MinVer>
 
