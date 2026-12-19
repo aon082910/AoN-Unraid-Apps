@@ -15,7 +15,7 @@
   <WebUI>http://[IP]:[PORT:20180]/</WebUI>
 
   <Overview>
-Archive AI models from public hubs to your own share, in the layout each runtime expects, so the saved copy works as-is, and keep them up to date. Version 0.2 supports Hugging Face. ModelScope, the Ollama library and Civitai are planned.
+Archive AI models from public hubs to your own share, in the layout each runtime expects, so the saved copy works as-is, and keep them up to date. Version 0.3 supports Hugging Face and ModelScope. The Ollama library and Civitai are planned.
 
 Search Hugging Face, open a model and pick what to save: the full repo (safetensors, config and tokenizer, for transformers or vLLM) or one or more GGUF quants (for llama.cpp or LM Studio). Each model gets its own folder, AI-Models/Model Name, holding hf/ or gguf/QUANT/ plus manifest.json, the README model card and the LICENSE.
 
@@ -32,6 +32,10 @@ Large downloads: set the models share to write straight to the array (cache: No)
   <Requires>Optional: a Hugging Face access token for gated or private models.</Requires>
   <Date>2026-12-18</Date>
   <Changes>
+### 2026-12-18 (0.3.0)
+- ModelScope: search by name or publisher, save full repos or GGUF quants, update tracking.
+- The model page links the same repo on the other hub. A second copy from another hub gets the hub name in its folder.
+- New optional variable MODELSCOPE_TOKEN (private ModelScope repos only).
 ### 2026-12-18 (0.2.0)
 - Update tracking: saved models are compared with Hugging Face file by file every 6 hours (Settings) or on demand. Only real changes to a saved variant count.
 - Updates download only changed files; unchanged files are hardlinked from the saved copy.
@@ -64,6 +68,10 @@ Large downloads: set the models share to write straight to the array (cache: No)
   <Config Name="Hugging Face token" Target="HF_TOKEN" Default="" Mode=""
           Description="Optional. A read-only access token from huggingface.co (Settings, Access Tokens). Needed only for gated or private models."
           Type="Variable" Display="always" Required="false" Mask="true"></Config>
+
+  <Config Name="ModelScope token" Target="MODELSCOPE_TOKEN" Default="" Mode=""
+          Description="Optional. A ModelScope access token, needed only for private ModelScope repos. Public models need none."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
 
   <Config Name="Time zone" Target="TZ" Default="America/New_York" Mode=""
           Description="Time zone for the log."
