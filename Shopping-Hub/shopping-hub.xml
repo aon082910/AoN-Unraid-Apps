@@ -60,6 +60,11 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 1.2.1
+Cleaner product page: a plain list of key facts next to the photos, normal Buy buttons
+on every row, dashes for missing prices or shipping, every tied lowest price marked, and
+the merge tool tucked into a collapsed admin section. Small buttons are easier to hit.
+
 ### 1.2.0
 New look: the home page opens with the catalog (a summary line, tables for products
 found on more than one site and the newest listings, an expandable category list and
