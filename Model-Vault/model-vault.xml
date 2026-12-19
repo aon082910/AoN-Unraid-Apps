@@ -15,11 +15,13 @@
   <WebUI>http://[IP]:[PORT:20180]/</WebUI>
 
   <Overview>
-Archive AI models from public hubs to your own share, in the layout each runtime expects, so the saved copy works as-is, and keep them up to date. Version 0.6 supports Hugging Face, ModelScope, the Ollama library and Civitai.
+Archive AI models from public hubs to your own share, in the layout each runtime expects, so the saved copy works as-is, and keep them up to date. Version 1.0 supports four hubs (Hugging Face, ModelScope, the Ollama library and Civitai) and five runtimes (Ollama, LM Studio, ComfyUI, vLLM and Open WebUI).
 
-Search Hugging Face, open a model and pick what to save: the full repo (safetensors, config and tokenizer, for transformers or vLLM) or one or more GGUF quants (for llama.cpp or LM Studio). Each model gets its own folder, AI-Models/Model Name, holding hf/ or gguf/QUANT/ (Ollama tags go to the shared AI-Models/_ollama store) plus manifest.json, the README model card and the LICENSE.
+Search Hugging Face, open a model and pick what to save: the full repo (safetensors, config and tokenizer, for transformers or vLLM) or one or more GGUF quants (for llama.cpp, LM Studio or vLLM). Each model gets its own folder, AI-Models/Model Name, holding hf/ or gguf/QUANT/ (Ollama tags go to the shared AI-Models/_ollama store) plus manifest.json, the README model card and the LICENSE.
 
 Civitai models (checkpoints, LoRAs, embeddings, VAEs and more) are saved per version under AI-Models/Model Name/civitai/, with a README (description and trigger words) and the creator's permissions. Model Vault writes AI-Models/_comfyui/extra_model_paths.yaml so ComfyUI can use them without moving a file. Safe-for-work only unless you turn on Show NSFW in Settings. Some Civitai files need a login: set your Civitai API key below, or they are skipped with a message. Early-access and paid versions are never downloaded.
+
+LM Studio: Model Vault builds AI-Models/_lmstudio/PUBLISHER/REPO/*.gguf, a view of hardlinks to your saved GGUF files (no extra space). Set LM Studio's models folder to it. vLLM loads a model's hf/ folder directly. Open WebUI uses Ollama, so point Ollama at AI-Models/_ollama (OLLAMA_MODELS=/models/_ollama).
 
 New releases: add watches (a hub plus a publisher and/or text, for example Qwen on Hugging Face, or the newest models of the Ollama library) and the New releases page lists models that appear later. Nothing is downloaded from it; you open a model and pick what to save. Notifications go through Apprise: set the Notification URLs variable below and choose the events in Settings.
 
@@ -36,6 +38,12 @@ Large downloads: set the models share to write straight to the array (cache: No)
   <Requires>Optional: a Hugging Face access token for gated models, a Civitai API key for login-only Civitai files, Apprise notification URLs.</Requires>
   <Date>2026-12-19</Date>
   <Changes>
+### 2026-12-19 (1.0.0)
+- LM Studio: generated AI-Models/_lmstudio/PUBLISHER/REPO/*.gguf view (hardlinks, rebuilt after every save and at start). Never removes a real model file.
+- Windows: a single model-vault.exe is attached to the GitHub release; Raspberry Pi: the image is multi-arch (amd64 and arm64).
+- Fixes from a full code review: a restart keeps and resumes partial downloads, unsafe hub file paths are refused, one bad entry no longer stops a whole update check, a bad-hash file is cleared before a retry, broken manifests no longer stop the app from starting.
+- README is now the complete guide (every hub, runtime, variable, install on Unraid, Windows and Pi, backup, limits).
+- New optional advanced variables: MODELSCOPE_ENDPOINT, HF_ENDPOINT, OLLAMA_SITE, OLLAMA_REGISTRY.
 ### 2026-12-19 (0.6.0)
 - New releases: watches for a publisher, a search text and an optional type or format on any of the four hubs. A new watch marks existing models as seen (baseline); only later ones appear on the New releases page, with an unread count. Nothing downloads from the feed.
 - Notifications through Apprise (ntfy, Discord, email, an Apprise API server and about 100 more). New optional variable APPRISE_URLS, kept in the container settings only and never stored, logged or shown. Four events can be switched on or off in Settings: new releases, updates available, download finished or failed, check errors. One summary message per event per check run, and a test button.
@@ -95,6 +103,22 @@ Large downloads: set the models share to write straight to the array (cache: No)
   <Config Name="Notification URLs" Target="APPRISE_URLS" Default="" Mode=""
           Description="Optional. Apprise addresses, separated by commas or spaces, for example ntfys://ntfy.sh/your-topic or discord://WebhookID/WebhookToken. They contain secrets, so they stay in this setting and are never shown in the web page."
           Type="Variable" Display="always" Required="false" Mask="true"></Config>
+
+  <Config Name="ModelScope endpoint" Target="MODELSCOPE_ENDPOINT" Default="https://modelscope.cn" Mode=""
+          Description="Advanced. https://modelscope.ai is the international site; it keeps its own copies with other revisions, so switching resets update tracking for ModelScope models."
+          Type="Variable" Display="advanced" Required="false" Mask="false">https://modelscope.cn</Config>
+
+  <Config Name="Hugging Face endpoint" Target="HF_ENDPOINT" Default="" Mode=""
+          Description="Advanced. Leave empty for huggingface.co, or set a mirror address."
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Ollama site" Target="OLLAMA_SITE" Default="https://ollama.com" Mode=""
+          Description="Advanced. Website that Ollama search and tag lists are read from."
+          Type="Variable" Display="advanced" Required="false" Mask="false">https://ollama.com</Config>
+
+  <Config Name="Ollama registry" Target="OLLAMA_REGISTRY" Default="https://registry.ollama.ai" Mode=""
+          Description="Advanced. Registry that Ollama manifests and layers are pulled from."
+          Type="Variable" Display="advanced" Required="false" Mask="false">https://registry.ollama.ai</Config>
 
   <Config Name="Time zone" Target="TZ" Default="America/New_York" Mode=""
           Description="Time zone for the log."
