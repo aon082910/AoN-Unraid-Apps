@@ -24,8 +24,12 @@ Optional ingest key: put the sha256 of a key you choose in "Ingest key hash" (um
 
   <Category>Tools:Utilities Network:Management</Category>
   <ExtraSearchTerms>ai usage monitor claude claude-code limits tokens dashboard omniroute ai-hub quota</ExtraSearchTerms>
-  <Date>2026-12-09</Date>
+  <Date>2026-12-19</Date>
   <Changes>
+### 2026-12-19 (0.11.0)
+- The container no longer runs as root: it gives /data to PUID/PGID (default 99:100) at start, then runs as that user. Your appdata folder changes owner once on the first start.
+- Checks the Claude token every 15 minutes, and keeps limit readings through short failures and server outages.
+
 ### 2026-12-09 (0.7.0)
 - Settings for phone push (ntfy), the summaries and the alerts.
 
