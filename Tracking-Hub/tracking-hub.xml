@@ -21,7 +21,7 @@ Sources are free only: the official free APIs of USPS, UPS, FedEx and DHL (you a
 
 Alerts when a status changes: browser popup, ntfy (phone push), Discord webhook and email (SMTP), each with a test button, quiet hours and a daily digest.
 
-First start: the log (Docker tab, Logs) prints a one-time setup code. Open the web page from your LAN, enter the code and choose the password for user aon0829 (or the user set below). Until then the page only answers on the LAN.
+First start: the log (Docker tab, Logs) prints a one-time setup code like 7AD8-6H4A-46FD-9873. Open the web page from your LAN, enter the code and choose the password (12 characters or more) for user aon0829 (or the user set below). Until then the page only answers on the LAN. Forgot the password? Run docker exec Tracking-Hub tracking-hub reset-password, open the page, and take the new code from the log.
 
 All keys and passwords go in the web page under Settings, where they are stored encrypted. The encryption key is the file secret.key in the appdata folder: back up the whole folder, as the database cannot be read without it.
   </Overview>
@@ -64,7 +64,11 @@ All keys and passwords go in the web page under Settings, where they are stored 
           Description="Times on the page and in alerts use this zone, for example America/New_York. Without it times show in UTC."
           Type="Variable" Display="always" Required="false" Mask="false">America/New_York</Config>
 
-  <Config Name="User name" Target="TRACKING_HUB_USER" Default="aon0829" Mode=""
-          Description="Login name. The password is chosen at the first login with the setup code from the log."
+  <Config Name="User name" Target="AUTH_USERNAME" Default="aon0829" Mode=""
+          Description="Login name. The password (12 characters or more) is chosen at the first login with the setup code from the log. Older installs may still have TRACKING_HUB_USER, which keeps working."
           Type="Variable" Display="advanced" Required="false" Mask="false">aon0829</Config>
+
+  <Config Name="Trusted proxies" Target="TRUSTED_PROXIES" Default="" Mode=""
+          Description="Comma list of reverse-proxy IP addresses or CIDRs (for example 172.18.0.0/16) whose X-Forwarded-For, X-Forwarded-Proto and X-Forwarded-Host headers count. Leave empty if unsure: then a request with a forwarding header (Cloudflare tunnel, proxy) is never treated as local, so first login works only from the LAN."
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 </Container>
