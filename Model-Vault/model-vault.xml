@@ -15,9 +15,9 @@
   <WebUI>http://[IP]:[PORT:20180]/</WebUI>
 
   <Overview>
-Archive AI models from public hubs to your own share, in the layout each runtime expects, so the saved copy works as-is, and keep them up to date. Version 0.3 supports Hugging Face and ModelScope. The Ollama library and Civitai are planned.
+Archive AI models from public hubs to your own share, in the layout each runtime expects, so the saved copy works as-is, and keep them up to date. Version 0.4 supports Hugging Face, ModelScope and the Ollama library. Civitai is planned.
 
-Search Hugging Face, open a model and pick what to save: the full repo (safetensors, config and tokenizer, for transformers or vLLM) or one or more GGUF quants (for llama.cpp or LM Studio). Each model gets its own folder, AI-Models/Model Name, holding hf/ or gguf/QUANT/ plus manifest.json, the README model card and the LICENSE.
+Search Hugging Face, open a model and pick what to save: the full repo (safetensors, config and tokenizer, for transformers or vLLM) or one or more GGUF quants (for llama.cpp or LM Studio). Each model gets its own folder, AI-Models/Model Name, holding hf/ or gguf/QUANT/ (Ollama tags go to the shared AI-Models/_ollama store) plus manifest.json, the README model card and the LICENSE.
 
 Downloads run in the background and resume after a restart. Every file is checked against the hub's sha256 before it is saved, and the model is swapped in all at once, so the library never holds a half-written model. Free space is checked before each download.
 
@@ -30,8 +30,11 @@ Large downloads: set the models share to write straight to the array (cache: No)
   <Category>Tools: AI: Downloaders:</Category>
   <ExtraSearchTerms>ai models huggingface hugging face gguf safetensors llm archive download ollama lm studio vllm comfyui modelscope civitai</ExtraSearchTerms>
   <Requires>Optional: a Hugging Face access token for gated or private models.</Requires>
-  <Date>2026-12-18</Date>
+  <Date>2026-12-19</Date>
   <Changes>
+### 2026-12-19 (0.4.0)
+- Ollama library: search, pick a tag (for example all-minilm:22m) and save it. Tags go into a shared _ollama/ folder laid out like an Ollama models folder; set OLLAMA_MODELS=/models/_ollama in your Ollama container to use it as-is.
+- Layers are shared between tags and models, checked against the registry's sha256, and an old layer is deleted only when no saved tag uses it. Updates are detected from the manifest digest.
 ### 2026-12-18 (0.3.0)
 - ModelScope: search by name or publisher, save full repos or GGUF quants, update tracking.
 - The model page links the same repo on the other hub. A second copy from another hub gets the hub name in its folder.
