@@ -28,8 +28,14 @@ All keys and passwords go in the web page under Settings, where they are stored 
   <Category>Tools: Productivity:</Category>
   <ExtraSearchTerms>package tracking parcel shipment usps ups fedex dhl aliexpress cainiao amazon 17track ship24 ntfy discord notifications</ExtraSearchTerms>
   <Requires>Optional: free developer keys for USPS, UPS, FedEx or DHL, and an email account with IMAP for the email import. Enter them after install in Settings.</Requires>
-  <Date>2026-12-16</Date>
+  <Date>2026-12-20</Date>
   <Changes>
+### 2026-12-20 (0.5.0)
+- New login rules (AoN Sign-In): new passwords need 12 characters or more; your current password keeps working.
+- The first-login setup code is longer (like 7AD8-6H4A-46FD-9873), works once, and is replaced after 5 wrong tries.
+- Forgot the password: docker exec Tracking-Hub tracking-hub reset-password, then open the page and take the new code from the log. No restart needed.
+- New settings: User name is now AUTH_USERNAME (TRACKING_HUB_USER still works) and Trusted proxies (TRUSTED_PROXIES, empty by default).
+- Requests that came through a proxy or Cloudflare tunnel no longer count as local unless the proxy is trusted. Ten wrong logins in 15 minutes block that address and user name for the rest of the 15 minutes.
 ### 2026-12-16 (0.4.0)
 - Parcels from 1688 and Alibaba orders: 4PX tracking (on by default, switch in Settings), SF Express, YTO, J&amp;T China and Alibaba.com Logistics numbers, and order emails from 1688, Alibaba and shipping agents.
 - Links to shipping agents' tracking pages on each package page. Packages added earlier keep their old carrier list until deleted and added again.
