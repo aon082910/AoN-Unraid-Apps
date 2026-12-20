@@ -21,7 +21,7 @@ Change tracking: every link is checked again on a schedule (weekly by default). 
 
 Claude access: List-Hub serves MCP at http://[IP]:8791/mcp. Sign in, open Claude access and create a token; send it as a Bearer token. The tools read and export links, add new ones and star or unstar them; they never delete.
 
-First start: the log (Docker tab, Logs) prints a one-time setup code. Open the web page from your LAN, sign in as aon0829 (or the user set below), enter the code and choose your password. The setup page only answers local-network addresses.
+First start: the log (Docker tab, Logs) prints a one-time setup code. Open the web page from your LAN, sign in as aon0829 (or the user set below), enter the code and choose a password of 12 characters or more. The setup page only answers local-network addresses. Forgot the password: run docker exec List-Hub list-hub reset-password in the Unraid terminal; the log then shows a new setup code.
 
 List-Hub refuses to fetch addresses on your own network unless you list them under Allowed LAN hosts.
 
@@ -30,8 +30,15 @@ Links to your server by its .local name: .local names do not resolve inside Dock
   <Category>Tools: Productivity:</Category>
   <ExtraSearchTerms>bookmarks links bookmark manager read later link checker dead links website monitor mcp claude</ExtraSearchTerms>
   <Requires>Optional: an Ollama server on your network for better summaries.</Requires>
-  <Date>2026-12-18</Date>
+  <Date>2026-12-20</Date>
   <Changes>
+### 2026-12-20 (0.1.7)
+- Sign-in now uses the shared AoN Sign-In module (spec 1.0.1). After the update every browser has to sign in once more. Your password and Claude (MCP) tokens keep working.
+- The first-login setup code is now 16 characters (XXXX-XXXX-XXXX-XXXX) and is shown only in the container log. New passwords need at least 12 characters.
+- Requests through a tunnel or reverse proxy are never treated as local. If you use a reverse proxy, list its address in Trusted proxies (empty by default).
+- Forgot the password: run list-hub reset-password in the container console, then read the new setup code in the log. Claude tokens keep working.
+- The user name setting is now AUTH_USERNAME. An existing LISTHUB_USERNAME still works and wins.
+
 ### 2026-12-18 (0.1.6)
 - Page snapshots (optional): save a picture and/or PDF of a link from its page, or let List-Hub snapshot each new link. Claude can fetch the picture with get_snapshot.
 - Tag suggestions (needs Ollama): suggests 3-5 tags per link for you to add or dismiss. Nothing is added unless you turn that on.
@@ -108,7 +115,11 @@ Links to your server by its .local name: .local names do not resolve inside Dock
           Description="Pages fetched at the same time."
           Type="Variable" Display="advanced" Required="false" Mask="false">3</Config>
 
-  <Config Name="User name" Target="LISTHUB_USERNAME" Default="aon0829" Mode=""
-          Description="Login name. The password is chosen at the first login with the setup code from the log."
+  <Config Name="User name" Target="AUTH_USERNAME" Default="aon0829" Mode=""
+          Description="Sign-in name. The password is chosen at the first login with the setup code from the log. (Older installs may still have LISTHUB_USERNAME, which wins when both are set.)"
           Type="Variable" Display="advanced" Required="false" Mask="false">aon0829</Config>
+
+  <Config Name="Trusted proxies" Target="TRUSTED_PROXIES" Default="" Mode=""
+          Description="Comma list of reverse-proxy IPs or CIDRs whose X-Forwarded-For and X-Forwarded-Proto List-Hub believes. Leave empty for a direct LAN install or a Cloudflare tunnel: forwarded requests then never count as local."
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 </Container>
