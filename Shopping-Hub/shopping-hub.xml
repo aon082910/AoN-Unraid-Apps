@@ -60,6 +60,11 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 1.2.2
+Cleaner admin pages: a one-line summary instead of number tiles, one Sites table with a
+Crawl now button per row, tags only for problems, and a match review page that works on
+phones. Site status text reads as plain English.
+
 ### 1.2.1
 Cleaner product page: a plain list of key facts next to the photos, normal Buy buttons
 on every row, dashes for missing prices or shipping, every tied lowest price marked, and
