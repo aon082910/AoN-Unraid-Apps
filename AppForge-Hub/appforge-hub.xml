@@ -28,8 +28,11 @@ extra needs to be exposed.
   <Category>Tools:Utilities Network:Web Development:AI</Category>
   <WebUI>http://[IP]:[PORT:8000]/</WebUI>
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AppForge-Hub/icon.png</Icon>
-  <Date>2026-12-03</Date>
+  <Date>2026-12-19</Date>
   <Changes>
+### 0.1.2 (2026-12-19)
+Adds a container health check, so Unraid shows when the app stops answering. The test suite now runs on every change. Nothing else changes.
+
 ### 0.1.1
 Security update. Login sessions are now signed with a private random key saved in your appdata (you will need to sign in once after updating; your password and apps are unchanged). Login cookies are stricter, and the admin API now refuses requests from other websites and from inside app previews. Generated apps run in a sandbox: they no longer see the server's AI keys or settings and can only read and write their own project folder. Invalid project ids are rejected. A reverse proxy must pass the Host header through.
 
