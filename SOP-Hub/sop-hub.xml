@@ -32,7 +32,10 @@ request. Finished guides publish to a public read-only share link, or export
 straight to PDF, HTML, or Markdown with embedded step images.
 
 Everything -- Postgres, the API, and the built frontend -- runs in this one
-container. SET JWT_SECRET before starting (any long random string). AI is
+container. Sign-in follows the AoN Sign-In Spec: a new install has one
+account, aon0829 (AUTH_USERNAME), with no password; the container log
+(Docker > Logs) prints a one-time setup code to set it from your home
+network. Forgot it: docker exec sop-hub sop-hub reset-password. AI is
 optional and defaults to a local Ollama instance you point it at (does not
 run inside this container); set the Anthropic/OpenAI/custom variables
 instead if you'd rather use a cloud provider, or skip AI entirely and use
@@ -46,8 +49,11 @@ you've backed up the whole app.
   <Category>Productivity: Tools:Utilities</Category>
   <ExtraSearchTerms>documentation how-to guide sop standard operating procedure process screenshot tutorial knowledge base wiki ai</ExtraSearchTerms>
   <Requires>Internet access is optional -- only needed if you point it at a cloud AI provider. Everything else, including local AI via your own Ollama instance, works fully offline/on-LAN.</Requires>
-  <Date>2026-12-03</Date>
+  <Date>2026-12-20</Date>
   <Changes>
+### 1.1.0
+Sign-in on the AoN Sign-In Spec 1.0.1. A new install's first account is aon0829 (AUTH_USERNAME) with no password; set it with the one-time setup code from the container log, from your home network. Forgot it: docker exec sop-hub sop-hub reset-password. Passwords are stored as argon2id (12+ characters for new ones); sessions are cookies, so everyone signs in again once. Existing accounts and guides are kept; sign in with your email as before. Self-registration is now off (an admin turns it on in Settings). The capture extension must be reloaded (1.1.0) and signed in again; its sign-ins are listed and revocable in Settings. JWT_SECRET is no longer used. New optional settings TRUSTED_PROXIES and CORS_ORIGINS. BACK UP /mnt/user/appdata/sop-hub BEFORE UPDATING: 1.0.2 cannot read the converted passwords.
+
 ### 1.0.2
 Security update. Login tokens are never signed with an empty or placeholder secret. If JWT_SECRET is missing or shorter than 16 characters, a private one is created and kept in /config/jwt-secret, and users sign in again once. Screenshot uploads are limited to PNG, JPEG, WebP and GIF, and uploaded files are served with strict security headers. Errors no longer crash the server or reveal internal details. Also includes screenshot redaction and folders for guides. No new settings are required.
 
@@ -71,7 +77,9 @@ export.
   <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Unraid's users group" Type="Variable" Display="always" Required="true" Mask="false">100</Config>
   <Config Name="TZ" Target="TZ" Default="Etc/UTC" Mode="" Description="Timezone for dates shown in the app" Type="Variable" Display="always" Required="true" Mask="false">Etc/UTC</Config>
 
-  <Config Name="JWT Secret" Target="JWT_SECRET" Default="" Mode="" Description="Required. Any long random string -- used to sign auth tokens. Generate one with: openssl rand -hex 32" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Admin username" Target="AUTH_USERNAME" Default="aon0829" Mode="" Description="Username of the first (admin) account on a new install. On first start the log (Docker > Logs) shows a one-time setup code: open the web page from your home network, enter it and choose the password. Ignored once accounts exist. Forgot it later: docker exec sop-hub sop-hub reset-password, then use the new code in the log." Type="Variable" Display="always" Required="false" Mask="false">aon0829</Config>
+  <Config Name="Trusted Proxies" Target="TRUSTED_PROXIES" Default="" Mode="" Description="Optional. IPs or CIDRs (comma separated) of reverse proxies whose X-Forwarded-For and similar headers SOP-Hub believes. Leave empty unless you need real client addresses behind a proxy. To find the proxy's address, sign in once through it and read client= on the sign-in ok line in the container log." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Extra allowed origins" Target="CORS_ORIGINS" Default="" Mode="" Description="Optional. Extra full origins (comma separated, e.g. https://sop.example.com) allowed to make changes with the sign-in cookie. Rarely needed." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 
   <Config Name="AI Provider" Target="AI_DEFAULT_PROVIDER" Default="ollama" Mode="" Description="ollama (local) | anthropic | openai | custom -- which AI backend features use by default" Type="Variable" Display="always" Required="true" Mask="false">ollama</Config>
   <Config Name="Ollama Base URL" Target="OLLAMA_BASE_URL" Default="http://ollama:11434" Mode="" Description="Only used when AI Provider = ollama. Point at your own Ollama instance -- it does not run inside this container." Type="Variable" Display="always" Required="false" Mask="false">http://ollama:11434</Config>
