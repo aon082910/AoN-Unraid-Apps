@@ -14,7 +14,7 @@
   <WebUI>http://[IP]:[PORT:18765]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Skill-Harvester/skill-harvester.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Skill-Harvester/icon.png</Icon>
-  <ExtraParams>--health-start-period=20s</ExtraParams>
+  <ExtraParams>--health-start-period=60s --stop-timeout=180</ExtraParams>
   <PostArgs/>
   <CPUset/>
   <DateInstalled/>
@@ -31,5 +31,7 @@
   <Config Name="MCP port" Target="18766" Default="18766" Mode="tcp" Description="Port of the MCP endpoint (http://IP:18766/mcp) that lets Claude on another PC search the library. Set a token below." Type="Port" Display="always" Required="false" Mask="false">18766</Config>
   <Config Name="MCP port setting" Target="HARVEST_MCP_PORT" Default="18766" Mode="" Description="Turns the MCP endpoint on (empty = off). Keep it equal to the MCP port above." Type="Variable" Display="advanced" Required="false" Mask="false">18766</Config>
   <Config Name="MCP token" Target="HARVEST_MCP_TOKEN" Default="" Mode="" Description="Secret that Claude must send as Authorization: Bearer TOKEN. Type one here yourself. Without a token the MCP endpoint stays off." Type="Variable" Display="always" Required="false" Mask="true"></Config>
-  <Config Name="Model server" Target="ABOUT_LLM_URL" Default="" Mode="" Description="Optional: URL of a llama.cpp llama-server (for example http://192.168.1.21:18888) that writes the model summaries of the About job. Text is sent to it, so use a machine you own." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Model server" Target="ABOUT_LLM_URL" Default="" Mode="" Description="Optional: chat URL of an OpenAI-style model server that writes the model summaries of the About step, for example an OmniRoute gateway (http://HOST:20128/v1/chat/completions) or a llama.cpp llama-server (http://HOST:18888). Item text is sent to it. Empty = the step is skipped." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Model name" Target="ABOUT_LLM_MODEL" Default="free-fallback" Mode="" Description="Model or combo name on the model server (OmniRoute: free-fallback)." Type="Variable" Display="advanced" Required="false" Mask="false">free-fallback</Config>
+  <Config Name="Model server key" Target="ABOUT_LLM_KEY" Default="" Mode="" Description="Bearer key for the model server (OmniRoute API key). Type it here yourself. Empty for a bare llama-server." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
 </Container>
