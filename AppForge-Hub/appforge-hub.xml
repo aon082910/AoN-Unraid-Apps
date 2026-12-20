@@ -31,6 +31,9 @@ extra needs to be exposed.
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AppForge-Hub/icon.png</Icon>
   <Date>2026-12-20</Date>
   <Changes>
+### 0.3.0 (2026-12-20)
+Sign-in on AoN Sign-In 2.0.1. Optional second login step with an authenticator app and 10 backup codes (shown once) under Settings > Second step; the secret is stored encrypted with the key file totp.key in /config. Back up /mnt/user/appdata/appforge-hub before updating and keep totp.key with the database. Optional single sign-on (OpenID Connect, for example Authelia): five new advanced fields, empty by default, so it stays off. It reaches the hub's account only after you link it by hand in Settings. Generated apps are not changed.
+
 ### 0.2.1 (2026-12-20)
 Sign-in module updated to AoN Sign-In 1.0.2: behind a trusted proxy (TRUSTED_PROXIES), a request that carries forwarding headers but no usable X-Forwarded-For is no longer treated as coming from your local network. Nothing to do when you update.
 
@@ -67,4 +70,9 @@ with built-in database and auth. Cloud API or fully offline local models.
   <Config Name="AI API Key" Target="AI_API_KEY" Default="" Mode="" Description="Used when AI Provider = anthropic, openai, or openai_compatible" Type="Variable" Display="always" Required="false" Mask="true"></Config>
   <Config Name="AI Base URL" Target="AI_BASE_URL" Default="" Mode="" Description="Used when AI Provider = openai_compatible, ollama, or llamacpp -- e.g. http://ollama:11434 or http://llamacpp:8080" Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="AI Model" Target="AI_MODEL" Default="" Mode="" Description="Model name/ID for the selected provider" Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Single sign-on provider" Target="OIDC_ISSUER" Default="" Mode="" Description="Optional single sign-on (OpenID Connect, for example Authelia): the provider address, https://authelia.example. Empty = off. Needs the client ID and redirect address too; link the account by hand in Settings after turning on the second login step." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Single sign-on client ID" Target="OIDC_CLIENT_ID" Default="" Mode="" Description="AppForge Hub's own client ID at the provider (never shared with another app)." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Single sign-on client secret" Target="OIDC_CLIENT_SECRET" Default="" Mode="" Description="The client secret from the provider (client_secret_post, PKCE S256, scopes openid profile). Enter it yourself." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Single sign-on redirect address" Target="OIDC_REDIRECT_URL" Default="" Mode="" Description="The callback registered at the provider: https://HOST/api/auth/oidc/callback." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Provider asks for a second factor" Target="OIDC_PROVIDER_2FA" Default="" Mode="" Description="Type on only when the provider itself asks for a second factor for this client (Authelia two_factor). Empty = AppForge Hub asks for its own code after single sign-on." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 </Container>

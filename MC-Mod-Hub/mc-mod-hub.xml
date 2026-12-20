@@ -65,6 +65,8 @@ installed and re-checking that source directly.
   <Requires>Optional but recommended: a free CurseForge API key (console.curseforge.com) and YouTube Data API v3 key (Google Cloud Console) — both entered from the admin portal after first boot, not required to install or run the container.</Requires>
   <Date>2026-12-20</Date>
   <Changes>
+### 2.1.0 (2026-12-20)
+Sign-in module updated to AoN Sign-In 2.0.1. If ADMIN_PASSWORD is still set in the container settings and still is the admin password, that password is cleared at start and the log shows a setup code: claim the account from your local network and remove ADMIN_PASSWORD. A password you changed is kept, and the setup refuses the ADMIN_PASSWORD value.
 ### 2.0.1 (2026-12-20)
 Sign-in module updated to AoN Sign-In 1.0.2: behind a trusted proxy (TRUSTED_PROXIES), a request that carries forwarding headers but no usable X-Forwarded-For is no longer treated as coming from your local network. Nothing to do when you update.
 ### 2.0.0 (2026-12-20)
