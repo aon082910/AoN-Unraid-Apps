@@ -20,12 +20,18 @@ One dashboard for your AI usage. My Usage Monitor (one Go binary, SQLite) collec
 This container is the server: the API and the dashboard (WebUI button). Data comes from the "umon collect" command, which runs on the PC where you use Claude Code. It reads the Claude Code transcripts and Claude limits on that PC, and polls OmniRoute and AI-Hub, then sends the results here. Download umon for Windows, Linux or macOS from the project's releases and set "server" in its config.json to http://[IP]:20150.
 
 Optional ingest key: put the sha256 of a key you choose in "Ingest key hash" (umon key-hash prints it). Then only a collector that sends that key can add data. The dashboard stays readable on your LAN.
+
+Password: the dashboard and the read-only API need no login. Saving settings does. On the first start the container log (Docker > My-Usage-Monitor > Logs) shows a one-time setup code. Open Settings from your home network, enter the code and choose the password (12 characters or more).
   </Overview>
 
   <Category>Tools:Utilities Network:Management</Category>
   <ExtraSearchTerms>ai usage monitor claude claude-code limits tokens dashboard omniroute ai-hub quota</ExtraSearchTerms>
-  <Date>2026-12-19</Date>
+  <Date>2026-12-20</Date>
   <Changes>
+### 2026-12-20 (0.12.0)
+- Saving settings now needs a login (the AoN shared sign-in). Choose the password at the first login with the setup code from the container log. The dashboard, the read-only API and collector uploads work as before, with no login.
+- New fields: User name (AUTH_USERNAME) and Trusted proxies (TRUSTED_PROXIES, advanced).
+
 ### 2026-12-19 (0.11.0)
 - The container no longer runs as root: it gives /data to PUID/PGID (default 99:100) at start, then runs as that user. Your appdata folder changes owner once on the first start.
 - Checks the Claude token every 15 minutes, and keeps limit readings through short failures and server outages.
@@ -46,6 +52,12 @@ Optional ingest key: put the sha256 of a key you choose in "Ingest key hash" (um
   <Config Name="Ingest key hash" Target="UMON_INGEST_KEY_SHA256" Default="" Mode=""
           Description="Optional. sha256 (64 hex characters) of the collector key, from 'umon key-hash'. Empty = anyone on the LAN can add data."
           Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="User name" Target="AUTH_USERNAME" Default="aon0829" Mode=""
+          Description="Login name for saving settings. The password (12 characters or more) is chosen at the first login with the setup code from the container log. Forgot it: docker exec My-Usage-Monitor /entrypoint.sh umon reset-password, then use the new code in the log."
+          Type="Variable" Display="always" Required="false" Mask="false">aon0829</Config>
+  <Config Name="Trusted proxies" Target="TRUSTED_PROXIES" Default="" Mode=""
+          Description="Optional. Comma list of reverse-proxy IPs or CIDRs (for example 172.18.0.5) whose X-Forwarded-For and X-Forwarded-Proto headers count. Leave empty for direct LAN access and for a Cloudflare tunnel: forwarded requests then never count as local, so the first login works only from the LAN."
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Time zone" Target="TZ" Default="America/New_York" Mode=""
           Description="Time zone for the summary and backup times. The dashboard uses the browser's time zone."
           Type="Variable" Display="advanced" Required="false" Mask="false">America/New_York</Config>
