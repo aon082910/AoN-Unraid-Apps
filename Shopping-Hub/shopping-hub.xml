@@ -60,6 +60,9 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 1.2.7
+Supplier page lists products in a table with the supplier's own price next to the lowest price anywhere.
+Product tables fit on phones without sideways scrolling.
 ### 1.2.6
 Search by image lists matches in a table with larger photos and plain match labels.
 On phones the upload form stacks and the table fits the screen.
