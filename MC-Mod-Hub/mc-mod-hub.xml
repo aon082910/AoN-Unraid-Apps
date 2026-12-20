@@ -65,6 +65,8 @@ installed and re-checking that source directly.
   <Requires>Optional but recommended: a free CurseForge API key (console.curseforge.com) and YouTube Data API v3 key (Google Cloud Console) — both entered from the admin portal after first boot, not required to install or run the container.</Requires>
   <Date>2026-12-20</Date>
   <Changes>
+### 2.0.1 (2026-12-20)
+Sign-in module updated to AoN Sign-In 1.0.2: behind a trusted proxy (TRUSTED_PROXIES), a request that carries forwarding headers but no usable X-Forwarded-For is no longer treated as coming from your local network. Nothing to do when you update.
 ### 2.0.0 (2026-12-20)
 Admin sign-in moves to an account. The admin account is aon0829 (AUTH_USERNAME); sign in with that username. On upgrade your old admin password is kept and re-hashed (argon2id) at your next sign-in, unless it was the old default 'admin' or the value of ADMIN_PASSWORD: then the container log shows a one-time setup code, which works only from your local network. New installs always start with a setup code. ADMIN_PASSWORD, SESSION_SECRET and TRUST_PROXY are no longer used: update first, then remove them. TRUSTED_PROXIES replaces TRUST_PROXY (IPs or CIDRs of your reverse proxy). Passwords need 12 or more characters; 10 failed tries per address and username lock for 15 minutes. Everyone is signed out once. Back up /mnt/user/appdata/mc-mod-hub first: older versions cannot read the new password. Runs on Node 22.
 ### 1.11.0 (2026-12-19)

@@ -31,6 +31,9 @@ extra needs to be exposed.
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AppForge-Hub/icon.png</Icon>
   <Date>2026-12-20</Date>
   <Changes>
+### 0.2.1 (2026-12-20)
+Sign-in module updated to AoN Sign-In 1.0.2: behind a trusted proxy (TRUSTED_PROXIES), a request that carries forwarding headers but no usable X-Forwarded-For is no longer treated as coming from your local network. Nothing to do when you update.
+
 ### 0.2.0 (2026-12-20)
 Sign-in now follows the AoN Sign-In Spec 1.0.1. New installs start with the account aon0829 (AUTH_USERNAME) and no password: the container log shows a one-time setup code, and you choose the password from your LAN. A Cloudflare tunnel never counts as LAN. Passwords are stored with argon2id; your current password keeps working and is upgraded at your next sign-in. Sign-in is limited to 10 failed tries per 15 minutes. If you forget the password, run docker exec AppForgeHub /entrypoint.sh node dist/cli.js reset-password and use the new code from the log. Newly generated apps get the same sign-in with their own users; apps you already made keep their old login. New variables AUTH_USERNAME, TRUSTED_PROXIES and CORS_ORIGINS. Everyone signs in once after updating. Back up /mnt/user/appdata/appforge-hub before updating: version 0.1.2 cannot read the new password format.
 

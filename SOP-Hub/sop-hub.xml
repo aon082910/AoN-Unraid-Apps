@@ -51,6 +51,9 @@ you've backed up the whole app.
   <Requires>Internet access is optional -- only needed if you point it at a cloud AI provider. Everything else, including local AI via your own Ollama instance, works fully offline/on-LAN.</Requires>
   <Date>2026-12-20</Date>
   <Changes>
+### 1.1.2
+Sign-in module updated to AoN Sign-In 1.0.2: behind a trusted proxy (TRUSTED_PROXIES), a request that carries forwarding headers but no usable X-Forwarded-For is no longer treated as coming from your local network. Nothing to do when you update.
+
 ### 1.1.1
 The image now also runs on arm64 (Raspberry Pi 4 or 5 with a 64-bit OS); Docker picks the right one by itself. Nothing changes on Unraid and no new settings are needed. Coming from 1.0.x, the 1.1.0 notes below still apply: back up /mnt/user/appdata/sop-hub first.
 
