@@ -51,6 +51,9 @@ you've backed up the whole app.
   <Requires>Internet access is optional -- only needed if you point it at a cloud AI provider. Everything else, including local AI via your own Ollama instance, works fully offline/on-LAN.</Requires>
   <Date>2026-12-20</Date>
   <Changes>
+### 1.1.1
+The image now also runs on arm64 (Raspberry Pi 4 or 5 with a 64-bit OS); Docker picks the right one by itself. Nothing changes on Unraid and no new settings are needed. Coming from 1.0.x, the 1.1.0 notes below still apply: back up /mnt/user/appdata/sop-hub first.
+
 ### 1.1.0
 Sign-in on the AoN Sign-In Spec 1.0.1. A new install's first account is aon0829 (AUTH_USERNAME) with no password; set it with the one-time setup code from the container log, from your home network. Forgot it: docker exec sop-hub sop-hub reset-password. Passwords are stored as argon2id (12+ characters for new ones); sessions are cookies, so everyone signs in again once. Existing accounts and guides are kept; sign in with your email as before. Self-registration is now off (an admin turns it on in Settings). The capture extension must be reloaded (1.1.0) and signed in again; its sign-ins are listed and revocable in Settings. JWT_SECRET is no longer used. New optional settings TRUSTED_PROXIES and CORS_ORIGINS. BACK UP /mnt/user/appdata/sop-hub BEFORE UPDATING: 1.0.2 cannot read the converted passwords.
 
