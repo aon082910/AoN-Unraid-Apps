@@ -32,6 +32,9 @@ Links to your server by its .local name: .local names do not resolve inside Dock
   <Requires>Optional: an Ollama server on your network for better summaries.</Requires>
   <Date>2026-12-20</Date>
   <Changes>
+### 2026-12-20 (0.1.8)
+- AoN Sign-In 1.0.2: a request from a trusted proxy that carries a forwarding header but no usable X-Forwarded-For is no longer treated as local. This only matters if Trusted proxies is set. No setting changes.
+
 ### 2026-12-20 (0.1.7)
 - Sign-in now uses the shared AoN Sign-In module (spec 1.0.1). After the update every browser has to sign in once more. Your password and Claude (MCP) tokens keep working.
 - The first-login setup code is now 16 characters (XXXX-XXXX-XXXX-XXXX) and is shown only in the container log. New passwords need at least 12 characters.
