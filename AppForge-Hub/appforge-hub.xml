@@ -20,16 +20,20 @@ any OpenAI-compatible endpoint) for the best results, or run entirely offline ag
 a local Ollama or llama.cpp server -- switch anytime from Settings. Nothing is
 generated until you configure a provider.
 
-First visit creates the single admin account for this instance (no other signup
-exists). Generated apps run as child processes inside this container on internal
+Sign-in follows the AoN Sign-In Spec 1.0.1. A new install has one account, aon0829
+(AUTH_USERNAME), with no password: the container log shows a one-time setup code, and
+you choose the password from your LAN (Docker > AppForgeHub > Logs). Generated apps run as child processes inside this container on internal
 ports 4100-4999 and are reverse-proxied through the same web UI port, so nothing
 extra needs to be exposed.
   </Overview>
   <Category>Tools:Utilities Network:Web Development:AI</Category>
   <WebUI>http://[IP]:[PORT:8000]/</WebUI>
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AppForge-Hub/icon.png</Icon>
-  <Date>2026-12-19</Date>
+  <Date>2026-12-20</Date>
   <Changes>
+### 0.2.0 (2026-12-20)
+Sign-in now follows the AoN Sign-In Spec 1.0.1. New installs start with the account aon0829 (AUTH_USERNAME) and no password: the container log shows a one-time setup code, and you choose the password from your LAN. A Cloudflare tunnel never counts as LAN. Passwords are stored with argon2id; your current password keeps working and is upgraded at your next sign-in. Sign-in is limited to 10 failed tries per 15 minutes. If you forget the password, run docker exec AppForgeHub /entrypoint.sh node dist/cli.js reset-password and use the new code from the log. Newly generated apps get the same sign-in with their own users; apps you already made keep their old login. New variables AUTH_USERNAME, TRUSTED_PROXIES and CORS_ORIGINS. Everyone signs in once after updating. Back up /mnt/user/appdata/appforge-hub before updating: version 0.1.2 cannot read the new password format.
+
 ### 0.1.2 (2026-12-19)
 Adds a container health check, so Unraid shows when the app stops answering. The test suite now runs on every change. Nothing else changes.
 
@@ -51,6 +55,10 @@ with built-in database and auth. Cloud API or fully offline local models.
   <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="Unraid's nobody user -- keeps appdata editable from the host" Type="Variable" Display="always" Required="true" Mask="false">99</Config>
   <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Unraid's users group" Type="Variable" Display="always" Required="true" Mask="false">100</Config>
   <Config Name="TZ" Target="TZ" Default="Etc/UTC" Mode="" Description="Container timezone" Type="Variable" Display="always" Required="true" Mask="false">Etc/UTC</Config>
+
+  <Config Name="Username" Target="AUTH_USERNAME" Default="aon0829" Mode="" Description="First account on a new install. No password ships with the app: the container log shows a one-time setup code; open the web UI from your LAN to choose a password. Ignored once accounts exist." Type="Variable" Display="always" Required="false" Mask="false">aon0829</Config>
+  <Config Name="Trusted Proxies" Target="TRUSTED_PROXIES" Default="" Mode="" Description="IPs or CIDRs of reverse proxies whose X-Forwarded-* headers count (for example 172.18.0.0/16 for a proxy container). Leave empty for a Cloudflare tunnel: tunnel traffic then never counts as local." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="CORS Origins" Target="CORS_ORIGINS" Default="" Mode="" Description="Extra origins allowed to send changes with the sign-in cookie, comma-separated. Rarely needed." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 
   <Config Name="AI Provider" Target="AI_PROVIDER" Default="none" Mode="" Description="Optional, can also be set from the Settings page after install: none | anthropic | openai | openai_compatible | ollama | llamacpp" Type="Variable" Display="always" Required="false" Mask="false">none</Config>
   <Config Name="AI API Key" Target="AI_API_KEY" Default="" Mode="" Description="Used when AI Provider = anthropic, openai, or openai_compatible" Type="Variable" Display="always" Required="false" Mask="true"></Config>
