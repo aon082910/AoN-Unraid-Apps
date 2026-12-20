@@ -60,6 +60,10 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 1.2.5
+Search and category pages list products in a table instead of a card grid. Filters sit in
+their own panel, folded on phones. No commands or config file names in the page text.
+
 ### 1.2.4
 Cleaner bulk sourcing page: a one-line summary instead of number tiles, a "not found"
 tag for unmatched lines, and full product titles. Buttons are 44px tall on narrow screens.
