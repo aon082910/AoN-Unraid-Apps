@@ -50,6 +50,9 @@ Large downloads: set the models share to write straight to the array (cache: No)
   <Requires>Optional: a Hugging Face access token for gated models, a Civitai API key for login-only Civitai files, Apprise notification URLs, a TorBox API key and a Prowlarr API key for the torrent features.</Requires>
   <Date>2026-12-20</Date>
   <Changes>
+### 2026-12-20 (1.14.1)
+- AoN Sign-In 1.0.2: a request from a trusted proxy that carries a forwarding header but no usable X-Forwarded-For is no longer treated as local. This only matters if Trusted proxies is set. No setting changes.
+
 ### 2026-12-20 (1.14)
 - Sign-in on the AoN Sign-In Spec 1.0.1: argon2id passwords (old ones converted at the next sign-in), 16-character setup code in the log only, first login from the LAN only (forwarding headers from untrusted proxies are not local), hashed database sessions, cross-site write protection, 10 tries per 15 minutes.
 - New command: docker exec Model-Vault model-vault reset-password.

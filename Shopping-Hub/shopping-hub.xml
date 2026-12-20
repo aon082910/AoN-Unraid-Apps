@@ -62,6 +62,8 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 1.3.1
+AoN Sign-In 1.0.2: a request from a trusted proxy that carries a forwarding header but no usable X-Forwarded-For is no longer treated as local. This only matters if Trusted proxies is set. No setting changes.
 ### 1.3.0
 Real sign-in (AoN Sign-In Spec 1.0.1): every page now needs you to be signed in as aon0829. No password ships: on first start the container log shows a setup code; open the app from your local network and choose a password with it.
 The Admin Token variable is gone and ignored; remove it. New optional variables: Web page user (AUTH_USERNAME) and Trusted proxies (TRUSTED_PROXIES). Scripts that read /api without signing in now get 401.
