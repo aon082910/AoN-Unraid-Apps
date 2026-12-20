@@ -30,6 +30,10 @@ All keys and passwords go in the web page under Settings, where they are stored 
   <Requires>Optional: free developer keys for USPS, UPS, FedEx or DHL, and an email account with IMAP for the email import. Enter them after install in Settings.</Requires>
   <Date>2026-12-20</Date>
   <Changes>
+### 2026-12-20 (0.5.1)
+- A password that is too short at first login no longer uses up the setup code.
+- After reset-password the new setup code shows in the container log within a minute, without opening the page.
+- Every form post must come from a Tracking-Hub page (browsers send this). Scripts that post with curl must send JSON or the header X-AoN-Request: 1.
 ### 2026-12-20 (0.5.0)
 - New login rules (AoN Sign-In): new passwords need 12 characters or more; your current password keeps working.
 - The first-login setup code is longer (like 7AD8-6H4A-46FD-9873), works once, and is replaced after 5 wrong tries.
