@@ -44,6 +44,10 @@ CurseForge and YouTube API keys (both free, both optional but recommended) are e
 from the built-in admin portal after first boot at /admin.html - no file editing required, and no
 key ever needs to be baked into the container.
 
+Admin sign-in uses one account (AUTH_USERNAME, default aon0829). No password ships with the app: on
+first start the container log shows a one-time setup code; open /admin.html from your local network
+and set a password with it. Forgot it? Run: docker exec MC-Mod-Hub mc-mod-hub reset-password
+
 Search results and the notice board are cached (configurable TTL) so repeat searches are instant
 and the scraped sites aren't hit on every page load.
 
@@ -59,8 +63,10 @@ installed and re-checking that source directly.
   <Category>Tools:Utilities</Category>
   <ExtraSearchTerms>minecraft mod addon search modrinth curseforge planetminecraft 9minecraft betterbedrock bedrock java edition modpack resourcepack shader</ExtraSearchTerms>
   <Requires>Optional but recommended: a free CurseForge API key (console.curseforge.com) and YouTube Data API v3 key (Google Cloud Console) — both entered from the admin portal after first boot, not required to install or run the container.</Requires>
-  <Date>2026-12-19</Date>
+  <Date>2026-12-20</Date>
   <Changes>
+### 2.0.0 (2026-12-20)
+Admin sign-in moves to an account. The admin account is aon0829 (AUTH_USERNAME); sign in with that username. On upgrade your old admin password is kept and re-hashed (argon2id) at your next sign-in, unless it was the old default 'admin' or the value of ADMIN_PASSWORD: then the container log shows a one-time setup code, which works only from your local network. New installs always start with a setup code. ADMIN_PASSWORD, SESSION_SECRET and TRUST_PROXY are no longer used: update first, then remove them. TRUSTED_PROXIES replaces TRUST_PROXY (IPs or CIDRs of your reverse proxy). Passwords need 12 or more characters; 10 failed tries per address and username lock for 15 minutes. Everyone is signed out once. Back up /mnt/user/appdata/mc-mod-hub first: older versions cannot read the new password. Runs on Node 22.
 ### 1.11.0 (2026-12-19)
 The container no longer runs the app as root. It starts as root only to give /data to the PUID/PGID user (default 99:100, the Unraid default), then runs MC Mod Hub as that user. On the first start after this update, your appdata folder changes owner to 99:100. /mods is not changed: the 99:100 user needs write access to your server's mods folder, which is the Unraid default for shares. Adds a container health check, and the test suite now runs on every change.
 ### 1.10.1
@@ -88,26 +94,26 @@ Security update. Admin passwords are now stored with salted scrypt; your existin
           Type="Port" Display="always" Required="true" Mask="false">8080</Config>
 
   <Config Name="Data" Target="/data" Default="/mnt/user/appdata/mc-mod-hub" Mode="rw"
-          Description="Persistent storage for the settings/config database (API keys, source toggles, admin password)."
+          Description="Persistent storage for the settings/config database (API keys, source toggles, admin account and sessions)."
           Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mc-mod-hub</Config>
 
   <Config Name="Mods Folder" Target="/mods" Default="" Mode="rw"
           Description="Optional: your Minecraft server's mods folder. Only needed for the &quot;Install to my server&quot; button and the update checker (both off by default — enable in admin config after mounting this). Leave blank to skip."
           Type="Path" Display="advanced" Required="false" Mask="false"></Config>
 
-  <Config Name="SESSION_SECRET" Target="SESSION_SECRET" Default="" Mode=""
-          Description="Optional: random string used to sign admin login sessions. Leave blank and the app generates and persists one on first boot — set this only if you want to fix it yourself (e.g. sharing a secret across multiple instances)."
+  <Config Name="Admin username" Target="AUTH_USERNAME" Default="aon0829" Mode=""
+          Description="Name of the admin account, set on first start. No password ships with the app: the first password is set with a one-time setup code printed in this container's log (open /admin.html from your local network). Forgot it? docker exec MC-Mod-Hub mc-mod-hub reset-password"
+          Type="Variable" Display="always" Required="false" Mask="false">aon0829</Config>
+
+  <Config Name="Trusted proxies" Target="TRUSTED_PROXIES" Default="" Mode=""
+          Description="Optional: comma list of IPs or CIDRs of a reverse proxy that sends X-Forwarded-For. Leave empty behind a Cloudflare tunnel; tunnel traffic then never counts as local network."
           Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 
-  <Config Name="ADMIN_PASSWORD" Target="ADMIN_PASSWORD" Default="" Mode=""
-          Description="Initial admin portal password (8+ characters). Only used the very first time the container starts. Leave empty and a random one is printed once in the container log. Change it from the admin portal afterward."
-          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
-
-  <Config Name="Trust proxy" Target="TRUST_PROXY" Default="" Mode=""
-          Description="Set to 1 when the app sits behind a reverse proxy."
+  <Config Name="CORS origins" Target="CORS_ORIGINS" Default="" Mode=""
+          Description="Optional: extra full origins (https://other.example) allowed to make signed-in changes. Rarely needed."
           Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 
   <Config Name="Secure cookie" Target="COOKIE_SECURE" Default="" Mode=""
-          Description="Set to 1 when the app is served over HTTPS."
+          Description="Optional: set to 1 to always mark the sign-in cookie Secure (HTTPS only). Without it the cookie is Secure when the request came over HTTPS through a trusted proxy."
           Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 </Container>
