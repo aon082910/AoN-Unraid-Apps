@@ -30,6 +30,11 @@ All keys and passwords go in the web page under Settings, where they are stored 
   <Requires>Optional: free developer keys for USPS, UPS, FedEx or DHL, and an email account with IMAP for the email import. Enter them after install in Settings.</Requires>
   <Date>2026-12-20</Date>
   <Changes>
+### 2026-12-20 (0.6.0)
+- Sign-in on AoN Sign-In 2.0.1: optional second login step with an authenticator app (each code works once; the secret is stored encrypted with the key file secret.key in the data folder) and 10 backup codes, shown once.
+- Optional single sign-on (OpenID Connect, for example Authelia): five new advanced fields, empty by default. Off until the provider, client ID and redirect address are set; the admin links it by hand in settings.
+- Back up appdata before updating and keep secret.key with the database: an older version cannot read the encrypted secret.
+
 ### 2026-12-20 (0.5.2)
 - Sign-in module 1.0.2 (AoN Sign-In): a request through a trusted proxy that carries a forwarding header but no usable X-Forwarded-For no longer counts as a home-network request. Only matters when Trusted proxies (TRUSTED_PROXIES) is set.
 ### 2026-12-20 (0.5.1)
@@ -83,4 +88,9 @@ All keys and passwords go in the web page under Settings, where they are stored 
   <Config Name="Trusted proxies" Target="TRUSTED_PROXIES" Default="" Mode=""
           Description="Comma list of reverse-proxy IP addresses or CIDRs (for example 172.18.0.0/16) whose X-Forwarded-For, X-Forwarded-Proto and X-Forwarded-Host headers count. Leave empty if unsure: then a request with a forwarding header (Cloudflare tunnel, proxy) is never treated as local, so first login works only from the LAN."
           Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Single sign-on provider" Target="OIDC_ISSUER" Default="" Mode="" Description="Optional single sign-on (OpenID Connect, for example Authelia): the provider address, https://authelia.example. Empty = off. Needs the four settings below too; link the account by hand in Settings after turning on the second login step." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Single sign-on client ID" Target="OIDC_CLIENT_ID" Default="" Mode="" Description="This app's own client ID at the provider (never shared with another app)." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Single sign-on client secret" Target="OIDC_CLIENT_SECRET" Default="" Mode="" Description="The client secret from the provider (client_secret_post, PKCE S256, scopes openid profile email)." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Single sign-on redirect address" Target="OIDC_REDIRECT_URL" Default="" Mode="" Description="The callback registered at the provider: https://HOST/auth/oidc/callback." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Provider asks for a second factor" Target="OIDC_PROVIDER_2FA" Default="" Mode="" Description="Type on only when the provider itself asks for a second factor for this client (Authelia two_factor). Empty = this app asks for its own code after single sign-on." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 </Container>

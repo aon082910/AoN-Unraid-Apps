@@ -34,6 +34,11 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
   <ExtraSearchTerms>ai llm gateway openai anthropic claude groq gemini openrouter ollama free proxy router api</ExtraSearchTerms>
   <Date>2026-12-20</Date>
   <Changes>
+### 2026-12-20 (0.20.0)
+- Sign-in on AoN Sign-In 2.0.1: optional second login step with an authenticator app (each code works once; the secret is stored encrypted with the key file auth-secret.key in the data folder) and 10 backup codes, shown once.
+- Optional single sign-on (OpenID Connect, for example Authelia): five new advanced fields, empty by default. Off until the provider, client ID and redirect address are set; the admin links it by hand in settings.
+- Back up appdata before updating and keep auth-secret.key with the database: an older version cannot read the encrypted secret.
+
 ### 2026-12-20 (0.19.2)
 - Fix: signing in to the dashboard over plain HTTP on your network (for example http://tower.local:20140) was refused with "This request came from another site". The page now sends Referrer-Policy same-origin, so the browser sends the real Origin. No setting changes.
 
@@ -224,4 +229,9 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
   <Config Name="PGID" Target="PGID" Default="100" Mode=""
           Description="Group id the app runs as (Unraid: 100 = users)."
           Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+  <Config Name="Single sign-on provider" Target="OIDC_ISSUER" Default="" Mode="" Description="Optional single sign-on (OpenID Connect, for example Authelia): the provider address, https://authelia.example. Empty = off. Needs the four settings below too; link the account by hand in Settings after turning on the second login step." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Single sign-on client ID" Target="OIDC_CLIENT_ID" Default="" Mode="" Description="This app's own client ID at the provider (never shared with another app)." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Single sign-on client secret" Target="OIDC_CLIENT_SECRET" Default="" Mode="" Description="The client secret from the provider (client_secret_post, PKCE S256, scopes openid profile email)." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Single sign-on redirect address" Target="OIDC_REDIRECT_URL" Default="" Mode="" Description="The callback registered at the provider: https://HOST/auth/oidc/callback." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Provider asks for a second factor" Target="OIDC_PROVIDER_2FA" Default="" Mode="" Description="Type on only when the provider itself asks for a second factor for this client (Authelia two_factor). Empty = this app asks for its own code after single sign-on." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 </Container>
