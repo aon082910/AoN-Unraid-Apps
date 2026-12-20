@@ -62,6 +62,8 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 1.3.3
+Previous and Next page links on search work behind a reverse proxy: they no longer carry the server's own address. No setting changes.
 ### 1.3.2
 Search and category filters count every matching product, not just the ones on the current page.
 Filter links keep the other filters you set. No setting changes.
