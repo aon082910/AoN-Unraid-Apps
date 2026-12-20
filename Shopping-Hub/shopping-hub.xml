@@ -60,6 +60,10 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 1.2.4
+Cleaner bulk sourcing page: a one-line summary instead of number tiles, a "not found"
+tag for unmatched lines, and full product titles. Buttons are 44px tall on narrow screens.
+
 ### 1.2.3
 Cleaner watches page, and the page no longer shows part of a Slack or Discord webhook
 address (which contains its secret); only the host is shown. If you added a real webhook
