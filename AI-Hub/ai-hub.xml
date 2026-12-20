@@ -32,8 +32,10 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
 
   <Category>Tools:Utilities Network:Proxy</Category>
   <ExtraSearchTerms>ai llm gateway openai anthropic claude groq gemini openrouter ollama free proxy router api</ExtraSearchTerms>
-  <Date>2026-12-06</Date>
+  <Date>2026-12-20</Date>
   <Changes>
+### 2026-12-20 (0.19.1)
+- Sign-in module 1.0.2 (AoN Sign-In): a request through a trusted proxy that carries a forwarding header but no usable X-Forwarded-For no longer counts as a home-network request. Only matters when Trusted proxies (TRUSTED_PROXIES) is set.
 ### 2026-12-20 (0.19.0)
 - The dashboard has its own sign-in (user aon0829, AoN Sign-In). The client key no longer opens it. After the update, the log shows a setup code: open the WebUI from your home network and choose a password. Apps that use the client key are not affected.
 - Forgot the password: docker exec AI-Hub /entrypoint.sh reset-password, then use the new code from the log.

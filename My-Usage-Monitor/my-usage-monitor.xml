@@ -28,6 +28,8 @@ Password: the dashboard and the read-only API need no login. Saving settings doe
   <ExtraSearchTerms>ai usage monitor claude claude-code limits tokens dashboard omniroute ai-hub quota</ExtraSearchTerms>
   <Date>2026-12-20</Date>
   <Changes>
+### 2026-12-20 (0.13.1)
+- Sign-in module 1.0.2 (AoN Sign-In): a request through a trusted proxy that carries a forwarding header but no usable X-Forwarded-For no longer counts as a home-network request. Only matters when Trusted proxies (TRUSTED_PROXIES) is set.
 ### 2026-12-20 (0.12.0)
 - Saving settings now needs a login (the AoN shared sign-in). Choose the password at the first login with the setup code from the container log. The dashboard, the read-only API and collector uploads work as before, with no login.
 - New fields: User name (AUTH_USERNAME) and Trusted proxies (TRUSTED_PROXIES, advanced).
