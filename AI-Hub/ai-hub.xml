@@ -23,7 +23,9 @@ The provider list is built in. "aihub catalog sync" in the console updates it fr
 
 Use model "auto", "auto:fast", "auto:smart" or "auto:coding" to let AI-Hub pick, or "provider/model" to pin one. Every reply carries an X-AIHub-Routed-Via header that names the source that answered. Free-tier limits are learned from the providers' rate-limit headers and daily counts survive restarts. Keys are stored encrypted (AES-256-GCM) in the appdata folder.
 
-Apps send the AI-Hub client key: set it below, or leave it empty and read the generated one with "aihub client-key" in the container console. The same key logs in to the web dashboard (WebUI button), where you can add provider keys, sync the catalog and test models. Base URL for apps: http://[IP]:20140/v1 (OpenAI style) or http://[IP]:20140 (Anthropic style).
+Apps send the AI-Hub client key: set it below, or leave it empty and read the generated one with "aihub client-key" in the container console. Base URL for apps: http://[IP]:20140/v1 (OpenAI style) or http://[IP]:20140 (Anthropic style).
+
+Web dashboard (WebUI button): add provider keys, sync the catalog, chat and test models. It has its own sign-in, user aon0829 (setting below), and no password ships with it. First login: open Docker, AI-Hub icon, Logs, and copy the setup code from the "FIRST LOGIN" line. Then open the WebUI from your home network (not through a tunnel), type the code and choose a password. Forgot it: run "docker exec AI-Hub /entrypoint.sh reset-password", and the log shows a new code within a minute.
 
 No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless endpoints. Free sources may log prompts; do not send private data to keyless providers.
   </Overview>
@@ -32,6 +34,10 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
   <ExtraSearchTerms>ai llm gateway openai anthropic claude groq gemini openrouter ollama free proxy router api</ExtraSearchTerms>
   <Date>2026-12-06</Date>
   <Changes>
+### 2026-12-20 (0.19.0)
+- The dashboard has its own sign-in (user aon0829, AoN Sign-In). The client key no longer opens it. After the update, the log shows a setup code: open the WebUI from your home network and choose a password. Apps that use the client key are not affected.
+- Forgot the password: docker exec AI-Hub /entrypoint.sh reset-password, then use the new code from the log.
+- New settings: Dashboard user (AUTH_USERNAME), Trusted proxies (TRUSTED_PROXIES), Allowed origins (CORS_ORIGINS).
 ### 2026-12-07 (0.11.0)
 - Agent tasks (Claude Code in the dashboard) are for AI-Hub on a Windows PC only; they stay off in this container.
 - A stopped answer is kept and marked "stopped".
@@ -84,8 +90,20 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
           Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/ai-hub</Config>
 
   <Config Name="Client key" Target="AIHUB_API_KEY" Default="" Mode=""
-          Description="Key your apps send (x-api-key or Authorization: Bearer). Empty = a random key is made on first start; read it with: aihub client-key"
+          Description="Key your apps send (x-api-key or Authorization: Bearer). Empty = a random key is made on first start; read it with: aihub client-key. It does not open the dashboard."
           Type="Variable" Display="always" Required="false" Mask="true"></Config>
+
+  <Config Name="Dashboard user" Target="AUTH_USERNAME" Default="aon0829" Mode=""
+          Description="User name for the web dashboard. No password is set here: the first login uses a setup code from the container log."
+          Type="Variable" Display="always" Required="false" Mask="false">aon0829</Config>
+
+  <Config Name="Trusted proxies" Target="TRUSTED_PROXIES" Default="" Mode=""
+          Description="Optional. IPs or CIDRs of a reverse proxy allowed to set forwarding headers (X-Forwarded-For, X-Forwarded-Proto). Leave empty when cloudflared runs on this server: its requests then never count as local."
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Allowed origins" Target="CORS_ORIGINS" Default="" Mode=""
+          Description="Optional. Extra full origins (for example https://ai.example.com) allowed to make dashboard changes. Usually empty."
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 
   <Config Name="Ollama URL" Target="AIHUB_OLLAMA_URL" Default="" Mode=""
           Description="Optional local Ollama, for example http://192.168.1.110:11434. Its models are found on start."
