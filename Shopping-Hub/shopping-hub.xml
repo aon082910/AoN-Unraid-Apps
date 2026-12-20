@@ -60,6 +60,11 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 1.2.3
+Cleaner watches page, and the page no longer shows part of a Slack or Discord webhook
+address (which contains its secret); only the host is shown. If you added a real webhook
+before this version, consider creating a new one.
+
 ### 1.2.2
 Cleaner admin pages: a one-line summary instead of number tiles, one Sites table with a
 Crawl now button per row, tags only for problems, and a match review page that works on
