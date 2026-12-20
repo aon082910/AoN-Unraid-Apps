@@ -60,6 +60,9 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 1.2.6
+Search by image lists matches in a table with larger photos and plain match labels.
+On phones the upload form stacks and the table fits the screen.
 ### 1.2.5
 Search and category pages list products in a table instead of a card grid. Filters sit in
 their own panel, folded on phones. No commands or config file names in the page text.
