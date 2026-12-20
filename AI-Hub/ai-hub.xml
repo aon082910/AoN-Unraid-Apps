@@ -34,6 +34,9 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
   <ExtraSearchTerms>ai llm gateway openai anthropic claude groq gemini openrouter ollama free proxy router api</ExtraSearchTerms>
   <Date>2026-12-20</Date>
   <Changes>
+### 2026-12-20 (0.19.2)
+- Fix: signing in to the dashboard over plain HTTP on your network (for example http://tower.local:20140) was refused with "This request came from another site". The page now sends Referrer-Policy same-origin, so the browser sends the real Origin. No setting changes.
+
 ### 2026-12-20 (0.19.1)
 - Sign-in module 1.0.2 (AoN Sign-In): a request through a trusted proxy that carries a forwarding header but no usable X-Forwarded-For no longer counts as a home-network request. Only matters when Trusted proxies (TRUSTED_PROXIES) is set.
 ### 2026-12-20 (0.19.0)

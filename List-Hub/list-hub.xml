@@ -32,6 +32,9 @@ Links to your server by its .local name: .local names do not resolve inside Dock
   <Requires>Optional: an Ollama server on your network for better summaries.</Requires>
   <Date>2026-12-20</Date>
   <Changes>
+### 2026-12-20 (0.1.9)
+- Fix: signing in over plain HTTP on your network (for example http://tower.local:8791) was refused with "This request came from another site". The pages now send Referrer-Policy same-origin, so the browser sends the real Origin. No setting changes.
+
 ### 2026-12-20 (0.1.8)
 - AoN Sign-In 1.0.2: a request from a trusted proxy that carries a forwarding header but no usable X-Forwarded-For is no longer treated as local. This only matters if Trusted proxies is set. No setting changes.
 
