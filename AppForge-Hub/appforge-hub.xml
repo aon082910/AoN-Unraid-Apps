@@ -31,6 +31,12 @@ extra needs to be exposed.
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AppForge-Hub/icon.png</Icon>
   <Date>2026-12-21</Date>
   <Changes>
+### 0.5.1 (2026-12-21)
+Security update: install it if you run any earlier version. A request with a differently written address could reach the admin API without signing in; that is fixed. Packages with known security problems are updated. Back up your appdata folder before updating.
+
+### 0.5.0 (2026-12-21)
+Sign-in on AoN Sign-In 2.1.0. Your account, second step and single sign-on link keep working. New: 50 failed sign-ins from one address in 15 minutes block that address for every user. Behind a Cloudflare tunnel or reverse proxy, set Trusted Proxies to its address, or one visitor can block sign-in for everyone.
+
 ### 0.4.0 (2026-12-21)
 New look for the web UI: one big prompt box on the start page, chat on the left and a framed preview on the right, with light and dark themes that follow your system. Fixed: the Run, Stop, Delete and Sign out buttons did nothing. Your account, apps and settings are unchanged.
 
@@ -66,7 +72,7 @@ with built-in database and auth. Cloud API or fully offline local models.
   <Config Name="TZ" Target="TZ" Default="Etc/UTC" Mode="" Description="Container timezone" Type="Variable" Display="always" Required="true" Mask="false">Etc/UTC</Config>
 
   <Config Name="Username" Target="AUTH_USERNAME" Default="aon0829" Mode="" Description="First account on a new install. No password ships with the app: the container log shows a one-time setup code; open the web UI from your LAN to choose a password. Ignored once accounts exist." Type="Variable" Display="always" Required="false" Mask="false">aon0829</Config>
-  <Config Name="Trusted Proxies" Target="TRUSTED_PROXIES" Default="" Mode="" Description="IPs or CIDRs of reverse proxies whose X-Forwarded-* headers count (for example 172.18.0.0/16 for a proxy container). Leave empty for a Cloudflare tunnel: tunnel traffic then never counts as local." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Trusted Proxies" Target="TRUSTED_PROXIES" Default="" Mode="" Description="IPs or CIDRs of reverse proxies whose X-Forwarded-* headers count (for example 172.18.0.0/16 for a proxy container). Behind a Cloudflare tunnel or proxy, set it to that proxy's address: 50 failed sign-ins from one address block that address for every user. Tunnel traffic never counts as local either way. Leave empty when people reach the hub directly." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="CORS Origins" Target="CORS_ORIGINS" Default="" Mode="" Description="Extra origins allowed to send changes with the sign-in cookie, comma-separated. Rarely needed." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 
   <Config Name="AI Provider" Target="AI_PROVIDER" Default="none" Mode="" Description="Optional, can also be set from the Settings page after install: none | anthropic | openai | openai_compatible | ollama | llamacpp" Type="Variable" Display="always" Required="false" Mask="false">none</Config>
