@@ -11,6 +11,9 @@
   <Project>https://github.com/aon082910/AoN-Unraid-Apps</Project>
   <Overview>Finds Claude skills (catalog plus the same creators' other GitHub repos), saves each whole skill folder, keeps the copies current, and scans them. Runs the service and its web window headless; open the WebUI and sign in as aon0829 (AoN Sign-In). First start: the container log shows a one-time setup code; open the WebUI from your LAN and set the password with it. Optional second login step (authenticator app, backup codes) and single sign-on are set in Settings. Forgot the password: docker exec skill-harvester /app/harvestd reset-password, then read the new code in the log. Optional: an MCP endpoint (port 18766, token) lets Claude on another PC search the live library.</Overview>
   <Changes>
+### 2026-12-21 (0.4.0)
+- New look for every page. Only the look changed. Data and settings stay the same.
+
 ### 2026-12-21 (0.3.0)
 - Sign-in moves to AoN Sign-In 2.1.0. Single sign-on (still off by default) runs on the shared module client; a sign-in that is under way during the update starts again.
 - Turning off the second step is refused while single sign-on is linked. Remove the link first. Before, it removed the link silently.
