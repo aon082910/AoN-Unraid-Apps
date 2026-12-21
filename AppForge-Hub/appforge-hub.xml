@@ -29,8 +29,11 @@ extra needs to be exposed.
   <Category>Tools:Utilities Network:Web Development:AI</Category>
   <WebUI>http://[IP]:[PORT:8000]/</WebUI>
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AppForge-Hub/icon.png</Icon>
-  <Date>2026-12-20</Date>
+  <Date>2026-12-21</Date>
   <Changes>
+### 0.4.0 (2026-12-21)
+New look for the web UI: one big prompt box on the start page, chat on the left and a framed preview on the right, with light and dark themes that follow your system. Fixed: the Run, Stop, Delete and Sign out buttons did nothing. Your account, apps and settings are unchanged.
+
 ### 0.3.0 (2026-12-20)
 Sign-in on AoN Sign-In 2.0.1. Optional second login step with an authenticator app and 10 backup codes (shown once) under Settings > Second step; the secret is stored encrypted with the key file totp.key in /config. Back up /mnt/user/appdata/appforge-hub before updating and keep totp.key with the database. Optional single sign-on (OpenID Connect, for example Authelia): five new advanced fields, empty by default, so it stays off. It reaches the hub's account only after you link it by hand in Settings. Generated apps are not changed.
 
