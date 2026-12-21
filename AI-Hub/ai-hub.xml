@@ -32,8 +32,16 @@ No OAuth or subscription pooling: AI-Hub uses only API keys and official keyless
 
   <Category>Tools:Utilities Network:Proxy</Category>
   <ExtraSearchTerms>ai llm gateway openai anthropic claude groq gemini openrouter ollama free proxy router api</ExtraSearchTerms>
-  <Date>2026-12-20</Date>
+  <Date>2026-12-21</Date>
   <Changes>
+### 2026-12-21 (0.22.0)
+- New look for the dashboard, chat, agent and sign-in pages: near-white page, white sidebar, flat bordered cards. Settings and data stay the same.
+
+### 2026-12-21 (0.21.0)
+- Sign-in on AoN Sign-In 2.1.0. Turning off the second step is refused while single sign-on is linked: remove the link first.
+- Set the TRUSTED_PROXIES variable if a tunnel or reverse proxy is in front: 50 failed sign-ins from one address now block that address for every username for 15 minutes.
+- Back up appdata before updating: 0.20.0 and older cannot open an authenticator secret that 0.21.0 sealed again.
+
 ### 2026-12-20 (0.20.0)
 - Sign-in on AoN Sign-In 2.0.1: optional second login step with an authenticator app (each code works once; the secret is stored encrypted with the key file auth-secret.key in the data folder) and 10 backup codes, shown once.
 - Optional single sign-on (OpenID Connect, for example Authelia): five new advanced fields, empty by default. Off until the provider, client ID and redirect address are set; the admin links it by hand in settings.
