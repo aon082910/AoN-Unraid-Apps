@@ -10,6 +10,13 @@
   <Support>https://github.com/aon082910/AoN-Unraid-Apps/issues</Support>
   <Project>https://github.com/aon082910/AoN-Unraid-Apps</Project>
   <Overview>Finds Claude skills (catalog plus the same creators' other GitHub repos), saves each whole skill folder, keeps the copies current, and scans them. Runs the service and its web window headless; open the WebUI and sign in as aon0829 (AoN Sign-In). First start: the container log shows a one-time setup code; open the WebUI from your LAN and set the password with it. Optional second login step (authenticator app, backup codes) and single sign-on are set in Settings. Forgot the password: docker exec skill-harvester /app/harvestd reset-password, then read the new code in the log. Optional: an MCP endpoint (port 18766, token) lets Claude on another PC search the live library.</Overview>
+  <Changes>
+### 2026-12-21 (0.3.0)
+- Sign-in moves to AoN Sign-In 2.1.0. Single sign-on (still off by default) runs on the shared module client; a sign-in that is under way during the update starts again.
+- Turning off the second step is refused while single sign-on is linked. Remove the link first. Before, it removed the link silently.
+- Set the TRUSTED_PROXIES variable if a tunnel or reverse proxy is in front: 50 failed sign-ins from one address now block that address for every username for 15 minutes.
+- Back up the data folder (auth.db and auth.key) before updating.
+</Changes>
   <Category>Tools: Downloaders:</Category>
   <WebUI>http://[IP]:[PORT:18765]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Skill-Harvester/skill-harvester.xml</TemplateURL>
@@ -32,7 +39,7 @@
   <Config Name="Single sign-on client secret" Target="OIDC_CLIENT_SECRET" Default="" Mode="" Description="The client secret from the provider (client_secret_post, PKCE S256, scopes openid profile email)." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
   <Config Name="Single sign-on redirect address" Target="OIDC_REDIRECT_URL" Default="" Mode="" Description="The callback registered at the provider: https://HOST/auth/oidc/callback." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Provider asks for a second factor" Target="OIDC_PROVIDER_2FA" Default="" Mode="" Description="Type on only when the provider itself asks for a second factor for this client (Authelia two_factor). Empty = this app asks for its own code after single sign-on." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
-  <Config Name="Trusted proxies" Target="TRUSTED_PROXIES" Default="" Mode="" Description="IPs or CIDRs of a reverse proxy whose X-Forwarded-For is believed (comma list). Leave empty for a Cloudflare tunnel: its requests then never count as local." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Trusted proxies" Target="TRUSTED_PROXIES" Default="" Mode="" Description="Set this when a tunnel or reverse proxy is in front: the IPs or CIDRs of the proxy as this app sees them (for example 172.18.0.5), whose X-Forwarded-For header counts. Left empty, every request through the proxy looks like it comes from the proxy's one address: 50 failed sign-ins by anyone then block everyone for 15 minutes, and forwarded requests never count as local, so the first login works only from the LAN. Leave empty only for direct LAN access." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="MCP port" Target="18766" Default="18766" Mode="tcp" Description="Port of the MCP endpoint (http://IP:18766/mcp) that lets Claude on another PC search the library. Set a token below." Type="Port" Display="always" Required="false" Mask="false">18766</Config>
   <Config Name="MCP port setting" Target="HARVEST_MCP_PORT" Default="18766" Mode="" Description="Turns the MCP endpoint on (empty = off). Keep it equal to the MCP port above." Type="Variable" Display="advanced" Required="false" Mask="false">18766</Config>
   <Config Name="MCP token" Target="HARVEST_MCP_TOKEN" Default="" Mode="" Description="Secret that Claude must send as Authorization: Bearer TOKEN. Type one here yourself. Without a token the MCP endpoint stays off." Type="Variable" Display="always" Required="false" Mask="true"></Config>

@@ -73,7 +73,7 @@ Password: the dashboard and the read-only API need no login. Saving settings doe
           Description="Login name for saving settings. The password (12 characters or more) is chosen at the first login with the setup code from the container log. Forgot it: docker exec My-Usage-Monitor /entrypoint.sh umon reset-password, then use the new code in the log."
           Type="Variable" Display="always" Required="false" Mask="false">aon0829</Config>
   <Config Name="Trusted proxies" Target="TRUSTED_PROXIES" Default="" Mode=""
-          Description="Optional. Comma list of reverse-proxy IPs or CIDRs (for example 172.18.0.5) whose X-Forwarded-For and X-Forwarded-Proto headers count. Leave empty for direct LAN access and for a Cloudflare tunnel: forwarded requests then never count as local, so the first login works only from the LAN."
+          Description="Set this when a tunnel or reverse proxy is in front: the IPs or CIDRs of the proxy as this app sees them (for example 172.18.0.5), whose X-Forwarded-For header counts. Left empty, every request through the proxy looks like it comes from the proxy's one address: 50 failed sign-ins by anyone then block everyone for 15 minutes, and forwarded requests never count as local, so the first login works only from the LAN. Leave empty only for direct LAN access."
           Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Time zone" Target="TZ" Default="America/New_York" Mode=""
           Description="Time zone for the summary and backup times. The dashboard uses the browser's time zone."
