@@ -42,10 +42,13 @@ exported. All other external lookups (NHTSA, EPA, iFixit, Wikimedia Commons)
 are free, public APIs and degrade gracefully with no internet access.
 
 DJANGO_SECRET_KEY is optional: leave it blank and a random key is made on
-first start and saved as /config/secret_key. Set
-the superuser username and password too, or you'll have no way to log in
-(create one later via `docker exec -it repair-hub python manage.py
-createsuperuser` if you skip it here).
+first start and saved as /config/secret_key.
+
+First login: there is no default password. Open the web page from your home
+network. It asks for a setup code, which is in the container's log, and lets
+you choose the password for the first account, aon0829. Forgot the password?
+Run `docker exec repair-hub repair-hub reset-password`, then use the new code
+from the log.
 
 Everything lives under the single /config mount: the SQLite database and
 all uploaded media (guide photos, wiring diagrams, ALLDATA attachments,
@@ -59,6 +62,16 @@ raw file copy while the container is running.
   <Requires>Internet access is optional -- only needed for the VIN decode, recalls, specs, and free-guide-search features. Everything else works fully offline.</Requires>
   <Date>2026-12-21</Date>
   <Changes>
+### 1.4.0
+Safer sign-in. Back up /config before you update: an older version cannot read the database afterwards.
+- Wrong passwords are now limited: 10 tries in 15 minutes for one name from one address, 50 for one address over all names. If a tunnel or reverse proxy is in front, set the new Trusted Proxies setting.
+- New installs start with the account aon0829 and no password. A one-time setup code is in the container's log, and you choose the password from your home network.
+- Existing installs keep their accounts, passwords and two-factor setups. Everyone signs in once more after the update. Accounts with two-factor are asked to make 10 backup codes.
+- The Superuser Password setting is no longer used, and was removed from this template. If your password is still the one in that setting, change it under Admin, Change password, then remove the setting from your container.
+- Passwords are stored with argon2id, and authenticator secrets are encrypted with /config/signin.key. Keep that file with your backups.
+- Forgot the password? Run `docker exec repair-hub repair-hub reset-password` and use the new code from the log.
+- The Logout link works again.
+
 ### 1.3.0
 New look for every page. The work order list is now a board with three columns: Estimates, Work in Progress and Completed. The search box is in a top bar, and the light theme is the default.
 
@@ -103,10 +116,10 @@ inventory, inspections, PDF invoices) with three account tiers.
   <Config Name="TZ" Target="TZ" Default="Etc/UTC" Mode="" Description="Timezone for dates shown in the app" Type="Variable" Display="always" Required="true" Mask="false">Etc/UTC</Config>
 
   <Config Name="Django Secret Key" Target="DJANGO_SECRET_KEY" Default="" Mode="" Description="Optional. Any long random string, used to sign sessions and cookies (openssl rand -hex 32). Leave blank and one is made on first start and saved as /config/secret_key." Type="Variable" Display="always" Required="false" Mask="true"></Config>
-  <Config Name="Secure Cookies" Target="DJANGO_SECURE_COOKIES" Default="false" Mode="" Description="Set to true when you open Repair-Hub over HTTPS through a reverse proxy." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
-  <Config Name="Superuser Username" Target="DJANGO_SUPERUSER_USERNAME" Default="admin" Mode="" Description="Your first login. Created automatically on first boot if this and the password below are both set." Type="Variable" Display="always" Required="true" Mask="false">admin</Config>
-  <Config Name="Superuser Password" Target="DJANGO_SUPERUSER_PASSWORD" Default="" Mode="" Description="Required for the first login to be created. Change it in Admin after logging in." Type="Variable" Display="always" Required="true" Mask="true"></Config>
-  <Config Name="Superuser Email" Target="DJANGO_SUPERUSER_EMAIL" Default="admin@example.com" Mode="" Description="Optional, only used to pre-fill this account's email" Type="Variable" Display="advanced" Required="false" Mask="false">admin@example.com</Config>
+  <Config Name="Secure Cookies" Target="DJANGO_SECURE_COOKIES" Default="false" Mode="" Description="Set to true when you open Repair-Hub over HTTPS through a reverse proxy that is not in Trusted Proxies." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Username" Target="AUTH_USERNAME" Default="aon0829" Mode="" Description="First account on a new install. No password ships with the app: the container log shows a one-time setup code; open the web UI from your home network to choose a password. Ignored once accounts exist." Type="Variable" Display="always" Required="false" Mask="false">aon0829</Config>
+  <Config Name="Trusted Proxies" Target="TRUSTED_PROXIES" Default="" Mode="" Description="IPs or CIDRs of your reverse proxies or tunnels that send X-Forwarded-For, comma-separated (for example 172.18.0.0/16). Set it if one is in front: otherwise every visitor seems to come from the proxy, and 50 failed sign-ins block everyone for up to 15 minutes. Leave empty when people reach the app directly." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="First Account Email" Target="DJANGO_SUPERUSER_EMAIL" Default="" Mode="" Description="Optional. Email of the first account on a new install." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 
   <Config Name="Allowed Hosts" Target="DJANGO_ALLOWED_HOSTS" Default="*" Mode="" Description="Comma-separated hostnames/IPs the app will answer to, or * for any (default -- fine for a LAN-only appliance). Only lock this down to specific hosts if you're exposing this through a reverse proxy on the open internet." Type="Variable" Display="advanced" Required="false" Mask="false">*</Config>
   <Config Name="Debug Mode" Target="DJANGO_DEBUG" Default="false" Mode="" Description="Leave false unless troubleshooting -- true shows full Python tracebacks on error pages, which can leak internal details" Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
