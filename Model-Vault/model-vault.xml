@@ -50,6 +50,9 @@ Large downloads: set the models share to write straight to the array (cache: No)
   <Requires>Optional: a Hugging Face access token for gated models, a Civitai API key for login-only Civitai files, Apprise notification URLs, a TorBox API key and a Prowlarr API key for the torrent features.</Requires>
   <Date>2026-12-21</Date>
   <Changes>
+### 2026-12-21 (1.17.0)
+- New look for every page: white page, near-black dark page, plain cards and buttons. The archive and settings stay the same.
+
 ### 2026-12-21 (1.16.0)
 - AoN Sign-In 2.1.0. Your account, second step, backup codes and single sign-on link keep working. Turning off the second step now asks you to remove the single sign-on link first.
 - If you reach the app through the Cloudflare tunnel or a reverse proxy, set Trusted proxies: since AoN Sign-In 2.1, 50 failed sign-ins in 15 minutes from one address block that address for every user, so with it empty 50 wrong tries by anyone lock everyone out for up to 15 minutes. Back up /config/signin.key with the database.
