@@ -28,6 +28,10 @@ Password: the dashboard and the read-only API need no login. Saving settings doe
   <ExtraSearchTerms>ai usage monitor claude claude-code limits tokens dashboard omniroute ai-hub quota</ExtraSearchTerms>
   <Date>2026-12-21</Date>
   <Changes>
+### 2026-12-21 (0.16.1)
+- A limit whose reset time has passed is no longer shown as current. The card says "No current reading" and the daily summary leaves the limit out.
+- /api/limits marks such a limit with window_over and stale.
+
 ### 2026-12-21 (0.16.0)
 - New look for the dashboard and the settings pages.
 - Reminder: the old ingest key and uploads without a key stop working on 2027-03-22. Make an API token in Settings for each collector before then.
