@@ -57,8 +57,11 @@ raw file copy while the container is running.
   <Category>Productivity: Tools:Utilities</Category>
   <ExtraSearchTerms>car auto vehicle repair shop management work order estimate invoice inventory mechanic garage automotive diagnostic OBD DTC</ExtraSearchTerms>
   <Requires>Internet access is optional -- only needed for the VIN decode, recalls, specs, and free-guide-search features. Everything else works fully offline.</Requires>
-  <Date>2026-12-03</Date>
+  <Date>2026-12-21</Date>
   <Changes>
+### 1.3.0
+New look for every page. The work order list is now a board with three columns: Estimates, Work in Progress and Completed. The search box is in a top bar, and the light theme is the default.
+
 ### 1.2.1
 Security update. Uploaded files (guide photos, wiring diagrams, inspection photos, attachments) now need a login and are served in the Docker image again (they returned 404 in 1.2.0); customer inspection-portal photos still work through the portal link. Two-factor login now locks the account for 15 minutes after 10 wrong codes, and the /admin/ login can no longer skip 2FA. If DJANGO_SECRET_KEY is left blank, a random key is now generated once and saved as /config/secret_key instead of using a built-in default (users of a blank key are logged out once). New optional DJANGO_SECURE_COOKIES=true for HTTPS behind a reverse proxy. Backups now include 2FA enrollments and are written with owner-only permissions. Django updated to 5.2.8, plus gunicorn, Pillow and requests updates.
 
