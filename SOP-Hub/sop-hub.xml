@@ -49,8 +49,11 @@ you've backed up the whole app.
   <Category>Productivity: Tools:Utilities</Category>
   <ExtraSearchTerms>documentation how-to guide sop standard operating procedure process screenshot tutorial knowledge base wiki ai</ExtraSearchTerms>
   <Requires>Internet access is optional -- only needed if you point it at a cloud AI provider. Everything else, including local AI via your own Ollama instance, works fully offline/on-LAN.</Requires>
-  <Date>2026-12-20</Date>
+  <Date>2026-12-21</Date>
   <Changes>
+### 1.2.1
+Opening or reloading a guide's address in the browser now shows the guide instead of raw data. New look: guides read like a document, with numbered steps and full-width screenshots, in the editor and on shared pages. Light theme by default; dark follows your system setting. Phone layout added. The browser extension popup has the same look (reload the extension to get 1.2.1). Nothing to do when you update.
+
 ### 1.2.0
 Sign-in on AoN Sign-In 2.0.1. Optional second login step with an authenticator app and 10 backup codes (shown once); the secret is stored encrypted with the key file totp.key in /config. Back up /mnt/user/appdata/sop-hub before updating and keep totp.key with the database. Optional single sign-on (OpenID Connect, for example Authelia): five new advanced fields, empty by default, so it stays off. Accounts link it by hand; the admin can let it make new member accounts. With the second step on, the browser extension asks for the code too (update the extension to 1.2.0).
 
