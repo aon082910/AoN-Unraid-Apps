@@ -62,6 +62,8 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 1.4.0
+AoN Sign-In 2.0.1. Optional second step: Account &gt; Sign-in security turns on a code from an authenticator app and shows 10 backup codes; the secret is encrypted with /config/db/signin.key (back it up with the database). Optional single sign-on (OpenID Connect, for example Authelia), off until the provider, client ID and redirect address are set; the admin links it by hand. Five new advanced fields, empty by default. reset-password also removes the second step and the single sign-on link. Back up appdata before updating.
 ### 1.3.7
 The live-search rate limit now reads the caller through Trusted proxies (TRUSTED_PROXIES), like sign-in. Trust Proxy Headers (SOURCEHUB_TRUST_PROXY) is gone and ignored; if you set it, list your reverse proxy in Trusted proxies instead. Fixes a way around the limit. Behind the Cloudflare tunnel nothing changes.
 ### 1.3.6
@@ -179,6 +181,11 @@ reverse image search, BOM costing, price/restock watches, full-text search.
   <Config Name="Trusted proxies" Target="TRUSTED_PROXIES" Default="" Mode=""
           Description="Optional. Comma list of IPs or CIDRs of reverse proxies whose forwarding headers are believed. Leave empty behind the Cloudflare tunnel: requests through it are then never treated as local. Only list a proxy that sends X-Forwarded-For. Also used to tell live-search callers apart for the crawl rate limit (replaces Trust Proxy Headers)."
           Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Single sign-on provider" Target="OIDC_ISSUER" Default="" Mode="" Description="Optional single sign-on (OpenID Connect, for example Authelia): the provider address, https://authelia.example. Empty = off. Needs the client ID and redirect address too; the admin links the account by hand on the sign-in security page after turning on the second step." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Single sign-on client ID" Target="OIDC_CLIENT_ID" Default="" Mode="" Description="Shopping Hub's own client ID at the provider (never shared with another app)." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Single sign-on client secret" Target="OIDC_CLIENT_SECRET" Default="" Mode="" Description="The client secret from the provider (client_secret_post, PKCE S256, scopes openid profile). Enter it yourself." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Single sign-on redirect address" Target="OIDC_REDIRECT_URL" Default="" Mode="" Description="The callback registered at the provider: https://HOST/auth/oidc/callback." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Provider asks for a second factor" Target="OIDC_PROVIDER_2FA" Default="false" Mode="" Description="true only when the provider itself asks for a second factor for this client (Authelia two_factor). false = Shopping Hub asks for its own code after single sign-on." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
 
   <Config Name="Mode" Target="SOURCEHUB_MODE" Default="serve" Mode=""
           Description="serve = web UI plus scheduled crawling (recommended). web = UI only, no crawling. schedule = crawler only, no UI."

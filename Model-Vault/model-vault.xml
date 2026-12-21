@@ -50,6 +50,9 @@ Large downloads: set the models share to write straight to the array (cache: No)
   <Requires>Optional: a Hugging Face access token for gated models, a Civitai API key for login-only Civitai files, Apprise notification URLs, a TorBox API key and a Prowlarr API key for the torrent features.</Requires>
   <Date>2026-12-20</Date>
   <Changes>
+### 2026-12-20 (1.15.0)
+- AoN Sign-In 2.0.1. Optional second step: Settings &gt; Sign-in security turns on a code from an authenticator app and shows 10 backup codes; the secret is encrypted with /config/signin.key (back it up with the database). Optional single sign-on (OpenID Connect, for example Authelia), off until the provider, client ID and redirect address are set; the admin links it by hand. Five new advanced fields, empty by default. reset-password also removes the second step and the single sign-on link. Back up appdata before updating.
+
 ### 2026-12-20 (1.14.1)
 - AoN Sign-In 1.0.2: a request from a trusted proxy that carries a forwarding header but no usable X-Forwarded-For is no longer treated as local. This only matters if Trusted proxies is set. No setting changes.
 
@@ -220,6 +223,11 @@ Large downloads: set the models share to write straight to the array (cache: No)
   <Config Name="Trusted proxies" Target="TRUSTED_PROXIES" Default="" Mode=""
           Description="Optional. Comma list of IPs or CIDRs of reverse proxies whose X-Forwarded-* headers are believed (for example 172.18.0.0/16). Leave empty for a Cloudflare tunnel that keeps the public Host header."
           Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Single sign-on provider" Target="OIDC_ISSUER" Default="" Mode="" Description="Optional single sign-on (OpenID Connect, for example Authelia): the provider address, https://authelia.example. Empty = off. Needs the client ID and redirect address too; the admin links the account by hand on the sign-in security page after turning on the second step." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Single sign-on client ID" Target="OIDC_CLIENT_ID" Default="" Mode="" Description="Model Vault's own client ID at the provider (never shared with another app)." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Single sign-on client secret" Target="OIDC_CLIENT_SECRET" Default="" Mode="" Description="The client secret from the provider (client_secret_post, PKCE S256, scopes openid profile). Enter it yourself." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Single sign-on redirect address" Target="OIDC_REDIRECT_URL" Default="" Mode="" Description="The callback registered at the provider: https://HOST/auth/oidc/callback." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Provider asks for a second factor" Target="OIDC_PROVIDER_2FA" Default="false" Mode="" Description="true only when the provider itself asks for a second factor for this client (Authelia two_factor). false = Model Vault asks for its own code after single sign-on." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
 
   <Config Name="Extra allowed origins" Target="CORS_ORIGINS" Default="" Mode=""
           Description="Optional. Other full origins (for example https://phone.example) allowed to send signed-in changes. Normally empty."

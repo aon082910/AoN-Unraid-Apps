@@ -32,6 +32,11 @@ Links to your server by its .local name: .local names do not resolve inside Dock
   <Requires>Optional: an Ollama server on your network for better summaries.</Requires>
   <Date>2026-12-20</Date>
   <Changes>
+### 2026-12-20 (0.2.0)
+- New: optional second step at sign-in. Settings &gt; Sign-in security turns on a code from an authenticator app and shows 10 backup codes. The secret is encrypted with signin.key next to the database: back it up with the data.
+- New: optional single sign-on (OIDC), off until OIDC Issuer, Client ID and Redirect URL are set. The admin links it by hand. New optional variables OIDC_ISSUER, OIDC_CLIENT_ID, OIDC_CLIENT_SECRET, OIDC_REDIRECT_URL, OIDC_PROVIDER_2FA.
+- reset-password also removes the second step and the single sign-on link. AoN Sign-In spec 2.0.1.
+
 ### 2026-12-20 (0.1.9)
 - Fix: signing in over plain HTTP on your network (for example http://tower.local:8791) was refused with "This request came from another site". The pages now send Referrer-Policy same-origin, so the browser sends the real Origin. No setting changes.
 
@@ -128,4 +133,24 @@ Links to your server by its .local name: .local names do not resolve inside Dock
   <Config Name="Trusted proxies" Target="TRUSTED_PROXIES" Default="" Mode=""
           Description="Comma list of reverse-proxy IPs or CIDRs whose X-Forwarded-For and X-Forwarded-Proto List-Hub believes. Leave empty for a direct LAN install or a Cloudflare tunnel: forwarded requests then never count as local."
           Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Single sign-on issuer" Target="OIDC_ISSUER" Default="" Mode=""
+          Description="OpenID Connect provider, for example https://authelia.aonserver.com. Single sign-on stays off until issuer, client ID and callback address are all set. See the README."
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Single sign-on client ID" Target="OIDC_CLIENT_ID" Default="" Mode=""
+          Description="List-Hub's own client ID at the provider."
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Single sign-on client secret" Target="OIDC_CLIENT_SECRET" Default="" Mode=""
+          Description="The client secret from the provider, if the client has one."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+
+  <Config Name="Single sign-on callback address" Target="OIDC_REDIRECT_URL" Default="" Mode=""
+          Description="The callback address registered at the provider: https://your-list-hub-address/auth/oidc/callback"
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Provider does the second step" Target="OIDC_PROVIDER_2FA" Default="false" Mode=""
+          Description="true skips List-Hub's own second step after single sign-on. Only when the provider requires its second factor for this client (Authelia: two_factor)."
+          Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
 </Container>
