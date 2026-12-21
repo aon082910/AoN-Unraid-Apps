@@ -31,6 +31,9 @@ extra needs to be exposed.
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AppForge-Hub/icon.png</Icon>
   <Date>2026-12-21</Date>
   <Changes>
+### 0.5.2 (2026-12-21)
+Stop and Delete now wait until the generated app has really exited, and an app that ignores the stop signal is ended after 3 seconds. Package updates. Your account, apps and settings are unchanged.
+
 ### 0.5.1 (2026-12-21)
 Security update: install it if you run any earlier version. A request with a differently written address could reach the admin API without signing in; that is fixed. Packages with known security problems are updated. Back up your appdata folder before updating.
 
