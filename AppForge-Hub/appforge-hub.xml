@@ -31,6 +31,9 @@ extra needs to be exposed.
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AppForge-Hub/icon.png</Icon>
   <Date>2026-12-21</Date>
   <Changes>
+### 0.5.3 (2026-12-21)
+Security update: install it if you run any earlier version. The code of a generated app could use the hub with your sign-in while you looked at its preview. Previews now run in a browser sandbox, apart from the hub and from each other; no new port is needed. Apps can no longer keep data in the browser (localStorage is emptied at every page load), only in their own database. After a restart of the hub you sign in to each app once more. Your account, apps and settings are unchanged.
+
 ### 0.5.2 (2026-12-21)
 Stop and Delete now wait until the generated app has really exited, and an app that ignores the stop signal is ended after 3 seconds. Package updates. Your account, apps and settings are unchanged.
 
