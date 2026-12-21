@@ -30,8 +30,12 @@ Links to your server by its .local name: .local names do not resolve inside Dock
   <Category>Tools: Productivity:</Category>
   <ExtraSearchTerms>bookmarks links bookmark manager read later link checker dead links website monitor mcp claude</ExtraSearchTerms>
   <Requires>Optional: an Ollama server on your network for better summaries.</Requires>
-  <Date>2026-12-20</Date>
+  <Date>2026-12-21</Date>
   <Changes>
+### 2026-12-21 (0.3.0)
+- AoN Sign-In 2.1.0. Your account, second step, backup codes and single sign-on link keep working. Turning off the second step now asks you to remove the single sign-on link first.
+- If you reach the app through the Cloudflare tunnel or a reverse proxy, set Trusted proxies: since AoN Sign-In 2.1, 50 failed sign-ins in 15 minutes from one address block that address for every user, so with it empty 50 wrong tries by anyone lock everyone out for up to 15 minutes. Back up signin.key with the database.
+
 ### 2026-12-20 (0.2.0)
 - New: optional second step at sign-in. Settings &gt; Sign-in security turns on a code from an authenticator app and shows 10 backup codes. The secret is encrypted with signin.key next to the database: back it up with the data.
 - New: optional single sign-on (OIDC), off until OIDC Issuer, Client ID and Redirect URL are set. The admin links it by hand. New optional variables OIDC_ISSUER, OIDC_CLIENT_ID, OIDC_CLIENT_SECRET, OIDC_REDIRECT_URL, OIDC_PROVIDER_2FA.
@@ -131,7 +135,7 @@ Links to your server by its .local name: .local names do not resolve inside Dock
           Type="Variable" Display="advanced" Required="false" Mask="false">aon0829</Config>
 
   <Config Name="Trusted proxies" Target="TRUSTED_PROXIES" Default="" Mode=""
-          Description="Comma list of reverse-proxy IPs or CIDRs whose X-Forwarded-For and X-Forwarded-Proto List-Hub believes. Leave empty for a direct LAN install or a Cloudflare tunnel: forwarded requests then never count as local."
+          Description="Set this when a tunnel or reverse proxy is in front: the IPs or CIDRs of the proxy as this app sees it (for example 172.17.0.1 for the default Docker bridge, or the gateway of your own Docker network), whose X-Forwarded-For header counts. Left empty, every request through the proxy looks like it comes from the proxy's one address: 50 failed sign-ins by anyone then block everyone for 15 minutes, and forwarded requests never count as local, so the first login works only from the LAN. Leave empty only for direct LAN access."
           Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 
   <Config Name="Single sign-on issuer" Target="OIDC_ISSUER" Default="" Mode=""

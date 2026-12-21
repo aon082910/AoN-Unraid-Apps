@@ -62,6 +62,8 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 1.5.0
+AoN Sign-In 2.1.0. Your account, second step, backup codes and single sign-on link keep working. Turning off the second step now asks you to remove the single sign-on link first. If you reach the app through the Cloudflare tunnel or a reverse proxy, set Trusted proxies: since AoN Sign-In 2.1, 50 failed sign-ins in 15 minutes from one address block that address for every user, so with it empty 50 wrong tries by anyone lock everyone out for up to 15 minutes. Back up /config/db/signin.key with the database.
 ### 1.4.0
 AoN Sign-In 2.0.1. Optional second step: Account &gt; Sign-in security turns on a code from an authenticator app and shows 10 backup codes; the secret is encrypted with /config/db/signin.key (back it up with the database). Optional single sign-on (OpenID Connect, for example Authelia), off until the provider, client ID and redirect address are set; the admin links it by hand. Five new advanced fields, empty by default. reset-password also removes the second step and the single sign-on link. Back up appdata before updating.
 ### 1.3.7
@@ -150,7 +152,7 @@ Initial release. Adapters for AliExpress, Alibaba, DHgate, Banggood, Made-in-Chi
 Geekbuying, Chinavasion and eBay. Landed-cost comparison, break-even analysis,
 reverse image search, BOM costing, price/restock watches, full-text search.
   </Changes>
-  <Date>2026-12-20</Date>
+  <Date>2026-12-21</Date>
   <License>MIT</License>
   <MinVer>6.9</MinVer>
 
@@ -179,7 +181,7 @@ reverse image search, BOM costing, price/restock watches, full-text search.
           Type="Variable" Display="always" Required="false" Mask="false">aon0829</Config>
 
   <Config Name="Trusted proxies" Target="TRUSTED_PROXIES" Default="" Mode=""
-          Description="Optional. Comma list of IPs or CIDRs of reverse proxies whose forwarding headers are believed. Leave empty behind the Cloudflare tunnel: requests through it are then never treated as local. Only list a proxy that sends X-Forwarded-For. Also used to tell live-search callers apart for the crawl rate limit (replaces Trust Proxy Headers)."
+          Description="Set this when a tunnel or reverse proxy is in front: the IPs or CIDRs of the proxy as this app sees it (for example 172.17.0.1 for the default Docker bridge, or the gateway of your own Docker network), whose X-Forwarded-For header counts. Left empty, every request through the proxy looks like it comes from the proxy's one address: 50 failed sign-ins by anyone then block everyone for 15 minutes, and forwarded requests never count as local, so the first login works only from the LAN. Leave empty only for direct LAN access. Also used to tell live-search callers apart for the crawl rate limit. Only list a proxy that sends X-Forwarded-For."
           Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Single sign-on provider" Target="OIDC_ISSUER" Default="" Mode="" Description="Optional single sign-on (OpenID Connect, for example Authelia): the provider address, https://authelia.example. Empty = off. Needs the client ID and redirect address too; the admin links the account by hand on the sign-in security page after turning on the second step." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Single sign-on client ID" Target="OIDC_CLIENT_ID" Default="" Mode="" Description="Shopping Hub's own client ID at the provider (never shared with another app)." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
