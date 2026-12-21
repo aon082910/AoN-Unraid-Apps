@@ -62,6 +62,9 @@ raw file copy while the container is running.
   <Requires>Internet access is optional -- only needed for the VIN decode, recalls, specs, and free-guide-search features. Everything else works fully offline.</Requires>
   <Date>2026-12-21</Date>
   <Changes>
+### 1.4.1
+The image now also runs on a Raspberry Pi 4 or 5 with a 64-bit system (arm64). Nothing changes on Unraid.
+
 ### 1.4.0
 Safer sign-in. Back up /config before you update: an older version cannot read the database afterwards.
 - Wrong passwords are now limited: 10 tries in 15 minutes for one name from one address, 50 for one address over all names. If a tunnel or reverse proxy is in front, set the new Trusted Proxies setting.
