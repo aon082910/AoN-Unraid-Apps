@@ -62,6 +62,8 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 1.6.0
+Sites are parsed by data now: ordered rules per site, tried against the page's own JSON first, then schema.org markup, then CSS selectors (or the shop's product sitemap where it has no working search). A page that stops fitting is repaired by the configured model and the repair is kept only if it finds at least as many listings as usual, so a lost listing shows as "drifted" instead of passing silently. Chinavasion, Geekbuying, LiuHuaMall, Made-in-China and BuckyDrop are ported; the other sites still use their old adapters. Repair needs LLM_BASE_URL.
 ### 1.5.0
 AoN Sign-In 2.1.0. Your account, second step, backup codes and single sign-on link keep working. Turning off the second step now asks you to remove the single sign-on link first. If you reach the app through the Cloudflare tunnel or a reverse proxy, set Trusted proxies: since AoN Sign-In 2.1, 50 failed sign-ins in 15 minutes from one address block that address for every user, so with it empty 50 wrong tries by anyone lock everyone out for up to 15 minutes. Back up /config/db/signin.key with the database.
 ### 1.4.0
@@ -152,7 +154,7 @@ Initial release. Adapters for AliExpress, Alibaba, DHgate, Banggood, Made-in-Chi
 Geekbuying, Chinavasion and eBay. Landed-cost comparison, break-even analysis,
 reverse image search, BOM costing, price/restock watches, full-text search.
   </Changes>
-  <Date>2026-12-21</Date>
+  <Date>2026-12-28</Date>
   <License>MIT</License>
   <MinVer>6.9</MinVer>
 
