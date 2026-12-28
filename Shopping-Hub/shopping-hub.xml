@@ -62,6 +62,8 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 1.8.0
+Temu can now be scraped without a login: set Apify Token and it reads Temu's public pages through a hosted actor instead of a signed-in browser. greetbuy and alibaba are turned off (greetbuy needs a login and duplicates buckydrop and the 1688 provider; alibaba changed its terms to ban automated search). To use 1688/Taobao/Tmall without a login, set CN Provider Preset (usfans), CN Provider Key and CN Provider Base URL.
 ### 1.7.0
 Four more sites read by data instead of code: LCSC (its own JSON endpoint, with the full quantity ladder), Banggood, DHgate (the results array the page embeds) and Global Sources. Nine of nineteen sites now run on recipes; eBay, Best Buy, Octopart and AliExpress stay on their official APIs on purpose. Global Sources no longer reads its parameters table, which turned out to list certificates, not specs.
 ### 1.6.2
@@ -259,5 +261,17 @@ reverse image search, BOM costing, price/restock watches, full-text search.
 
   <Config Name="CN Provider Key" Target="CN_PROVIDER_KEY" Default="" Mode=""
           Description="Optional API key for Taobao/Tmall/1688 data. Without it those three need a one-time browser login, which is awkward in a container."
+          Type="Variable" Display="advanced" Required="false" Mask="true"/>
+
+  <Config Name="CN Provider Preset" Target="CN_PROVIDER_PRESET" Default="usfans" Mode=""
+          Description="Which provider.yaml preset the CN sites use for no-login search and detail (usfans covers 1688, Taobao and Tmall). Set the key and base URL too."
+          Type="Variable" Display="advanced" Required="false" Mask="false">usfans</Config>
+
+  <Config Name="CN Provider Base URL" Target="CN_PROVIDER_BASE_URL" Default="" Mode=""
+          Description="Optional override for the provider preset's base URL. Leave empty to use the preset's own."
+          Type="Variable" Display="advanced" Required="false" Mask="false"/>
+
+  <Config Name="Apify Token" Target="APIFY_TOKEN" Default="" Mode=""
+          Description="Optional. Turns Temu into a hosted, no-login scrape (public pages, logged out, maintained parser). Make one at console.apify.com/settings/integrations; paid per product, free tier covers a trial."
           Type="Variable" Display="advanced" Required="false" Mask="true"/>
 </Container>
