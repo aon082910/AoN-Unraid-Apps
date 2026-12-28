@@ -62,6 +62,10 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 2.0.1
+Image fix: the browser bundled for Scrapling had replaced the one Playwright expects, so every site that needs a browser (Temu, 1688, AliExpress detail, Banggood, BuckyDrop) failed with "Chromium is not installed". Both browsers are now in the image.
+### 2.0.0
+The hand-written parsers for Banggood, BuckyDrop, DHgate and Global Sources are deleted; those four sites are parsed only by their recipes now. `extract: legacy` still pins a site back to its old adapter where one exists (the API sites and the category walkers). eBay has a detail recipe from the page's schema.org Product node, and a recipe can drop promo cards by title (eBay's "Shop on eBay"). 12 sites on recipes, 4 on official APIs when keys are set, 3 on the USFans provider path, Temu through the Apify actor when Apify Token is set; Alibaba and GreetBuy are off.
 ### 1.9.0
 Three more sites can be scraped without an account or an API key: eBay (UK storefront), Best Buy and Octopart now fall back to recipes read through Scrapling's stealth browser when their API keys are unset. A new `export` command writes the catalog as JSONL/JSON/CSV for another app, and an MCP server lets Claude query and export the catalog directly. Requires the image with Scrapling installed (the slim image still skips those three).
 ### 1.8.0
