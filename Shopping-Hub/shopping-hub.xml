@@ -62,6 +62,8 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 1.7.0
+Four more sites read by data instead of code: LCSC (its own JSON endpoint, with the full quantity ladder), Banggood, DHgate (the results array the page embeds) and Global Sources. Nine of nineteen sites now run on recipes; eBay, Best Buy, Octopart and AliExpress stay on their official APIs on purpose. Global Sources no longer reads its parameters table, which turned out to list certificates, not specs.
 ### 1.6.2
 Repair fixes found on the first live run: an answer that was not valid JSON crashed the crawl instead of being refused, and the model's answer was cut off before it started writing any. The page the model is shown is smaller and the answer is read from inside prose. Safe to skip.
 ### 1.6.1
