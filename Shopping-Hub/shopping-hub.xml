@@ -62,6 +62,8 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 1.9.0
+Three more sites can be scraped without an account or an API key: eBay (UK storefront), Best Buy and Octopart now fall back to recipes read through Scrapling's stealth browser when their API keys are unset. A new `export` command writes the catalog as JSONL/JSON/CSV for another app, and an MCP server lets Claude query and export the catalog directly. Requires the image with Scrapling installed (the slim image still skips those three).
 ### 1.8.0
 Temu can now be scraped without a login: set Apify Token and it reads Temu's public pages through a hosted actor instead of a signed-in browser. greetbuy and alibaba are turned off (greetbuy needs a login and duplicates buckydrop and the 1688 provider; alibaba changed its terms to ban automated search). To use 1688/Taobao/Tmall without a login, set CN Provider Preset (usfans), CN Provider Key and CN Provider Base URL.
 ### 1.7.0
