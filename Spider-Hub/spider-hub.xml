@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Spider-Hub</Name>
+  <Repository>allornothing/spider-hub:latest</Repository>
+  <Registry>https://hub.docker.com/r/allornothing/spider-hub</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+
+  <Support>https://github.com/AllorNothingHQ/AoN-Unraid-Apps/issues</Support>
+  <Project>https://github.com/AllorNothingHQ/AoN-Unraid-Apps/tree/main/Spider-Hub</Project>
+  <TemplateURL>https://raw.githubusercontent.com/AllorNothingHQ/AoN-Unraid-Apps/main/Spider-Hub/spider-hub.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/AllorNothingHQ/AoN-Unraid-Apps/main/Spider-Hub/icon.png</Icon>
+  <WebUI>http://[IP]:[PORT:8787]/</WebUI>
+
+  <Overview>
+Click-to-pick web scraper. Open a site in the built-in browser, click the data you want on one page, and Spider-Hub collects it from the whole catalog, by hand or on a schedule. Each site gets its own database and its own API key, and the API gives items, changes and CSV or JSON files.
+
+Works with sites that need a sign-in, with HTTP, HTTPS and SOCKS5 proxies (also whole lists), and waits for you when a site wants a human check. It can also copy a whole site to read it offline.
+
+First start: the log (Docker tab, Logs) prints a one-time setup code. Open the web page from your LAN, enter the code and choose the password. Forgot the password? Run docker exec Spider-Hub spider-hub reset-password, open the page, and take the new code from the log.
+
+Keep the admin port 8787 inside your network. Only the data API on port 8788 is meant to be reachable from elsewhere. Back up the whole appdata folder: proxy passwords and saved sign-ins cannot be read without its file secret.key.
+
+Check the terms of a site before you collect from it. Some forbid it and may block your account.
+  </Overview>
+  <Category>Tools: Productivity: Status:Beta</Category>
+  <ExtraSearchTerms>scraper scraping crawler web data extract price monitor api proxy httrack mirror offline copy</ExtraSearchTerms>
+  <Date>2026-12-28</Date>
+  <Changes>
+### 2026-12-28 (0.1.0)
+- First release: pick data by clicking, collect a whole catalog on a schedule, history of changes, an API per site, sign-ins, proxies, human checks and offline copies.
+  </Changes>
+  <License>Proprietary (private source)</License>
+  <MinVer>6.9</MinVer>
+
+  <ExtraParams>--restart=unless-stopped --security-opt=no-new-privileges --cap-drop=ALL --cap-add=CHOWN --cap-add=DAC_OVERRIDE --cap-add=KILL --cap-add=SETGID --cap-add=SETUID</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+
+  <Config Name="WebUI Port" Target="8787" Default="8787" Mode="tcp"
+          Description="Sign-in, sites and the live browser. Keep this one inside your network."
+          Type="Port" Display="always" Required="true" Mask="false">8787</Config>
+  <Config Name="Data API Port" Target="8788" Default="8788" Mode="tcp"
+          Description="The data API. Programs read your data here with a site's API key. It has no admin pages."
+          Type="Port" Display="always" Required="true" Mask="false">8788</Config>
+  <Config Name="App data" Target="/data" Default="/mnt/user/appdata/spider-hub" Mode="rw"
+          Description="Databases, browser profiles, offline copies and secret.key. Back up the whole folder and keep it private."
+          Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/spider-hub</Config>
+  <Config Name="Time zone" Target="TZ" Default="America/New_York" Mode=""
+          Description="Schedules use this zone, for example America/New_York."
+          Type="Variable" Display="always" Required="false" Mask="false">America/New_York</Config>
+  <Config Name="User name" Target="AUTH_USERNAME" Default="admin" Mode=""
+          Description="Login name, used only at the first start."
+          Type="Variable" Display="advanced" Required="false" Mask="false">admin</Config>
+  <Config Name="Trusted proxies" Target="TRUSTED_PROXIES" Default="" Mode=""
+          Description="Addresses or ranges of reverse proxies whose X-Forwarded-For header counts, as this container sees them. Leave empty for direct LAN access."
+          Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Secret key" Target="SPIDERHUB_SECRET_KEY" Default="" Mode=""
+          Description="Optional text that encrypts proxy passwords and saved sign-ins. Empty: the file secret.key in appdata is used. If you change it, enter the proxy passwords and sign in again."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode=""
+          Description="User that owns the files."
+          Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode=""
+          Description="Group that owns the files."
+          Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+</Container>
