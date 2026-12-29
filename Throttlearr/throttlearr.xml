@@ -8,10 +8,10 @@
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
 
-  <Support>https://github.com/aon082910/throttlearr/issues</Support>
-  <Project>https://github.com/aon082910/throttlearr</Project>
+  <Support>https://github.com/AllorNothingHQ/throttlearr/issues</Support>
+  <Project>https://github.com/AllorNothingHQ/throttlearr</Project>
   <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Throttlearr/throttlearr.xml</TemplateURL>
-  <ReadMe>https://raw.githubusercontent.com/aon082910/throttlearr/main/README.md</ReadMe>
+  <ReadMe>https://raw.githubusercontent.com/AllorNothingHQ/throttlearr/main/README.md</ReadMe>
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Throttlearr/icon.png</Icon>
   <WebUI>http://[IP]:[PORT:8085]/</WebUI>
 

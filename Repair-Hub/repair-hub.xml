@@ -8,10 +8,10 @@
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
 
-  <Support>https://github.com/aon082910/repair-hub/issues</Support>
-  <Project>https://github.com/aon082910/repair-hub</Project>
+  <Support>https://github.com/AllorNothingHQ/repair-hub/issues</Support>
+  <Project>https://github.com/AllorNothingHQ/repair-hub</Project>
   <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Repair-Hub/repair-hub.xml</TemplateURL>
-  <ReadMe>https://raw.githubusercontent.com/aon082910/repair-hub/main/README.md</ReadMe>
+  <ReadMe>https://raw.githubusercontent.com/AllorNothingHQ/repair-hub/main/README.md</ReadMe>
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Repair-Hub/icon.png</Icon>
   <WebUI>http://[IP]:[PORT:8000]/</WebUI>
   <License>MIT</License>
@@ -60,8 +60,11 @@ raw file copy while the container is running.
   <Category>Productivity: Tools:Utilities</Category>
   <ExtraSearchTerms>car auto vehicle repair shop management work order estimate invoice inventory mechanic garage automotive diagnostic OBD DTC</ExtraSearchTerms>
   <Requires>Internet access is optional -- only needed for the VIN decode, recalls, specs, and free-guide-search features. Everything else works fully offline.</Requires>
-  <Date>2026-12-21</Date>
+  <Date>2026-12-29</Date>
   <Changes>
+### 1.4.2
+Security update of Django, Pillow, requests and python-dotenv. Nothing else changes.
+
 ### 1.4.1
 The image now also runs on a Raspberry Pi 4 or 5 with a 64-bit system (arm64). Nothing changes on Unraid.
 

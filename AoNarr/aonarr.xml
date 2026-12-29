@@ -8,10 +8,10 @@
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
 
-  <Support>https://github.com/aon082910/AoNarr/issues</Support>
-  <Project>https://github.com/aon082910/AoNarr</Project>
+  <Support>https://github.com/AllorNothingHQ/AoNarr/issues</Support>
+  <Project>https://github.com/AllorNothingHQ/AoNarr</Project>
   <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AoNarr/aonarr.xml</TemplateURL>
-  <ReadMe>https://raw.githubusercontent.com/aon082910/AoNarr/main/README.md</ReadMe>
+  <ReadMe>https://raw.githubusercontent.com/AllorNothingHQ/AoNarr/main/README.md</ReadMe>
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AoNarr/icon.png</Icon>
   <WebUI>http://[IP]:[PORT:9876]/</WebUI>
 
@@ -45,7 +45,7 @@ configured from inside the app itself, not through container variables.
   <Category>MediaApp:Video MediaApp:Music MediaApp:Books Downloaders:</Category>
   <ExtraSearchTerms>sonarr radarr lidarr readarr prowlarr bazarr media manager pvr books comics manga audiobooks podcasts irc autobrr</ExtraSearchTerms>
   <Requires>An indexer (Torznab/Newznab, or Prowlarr/Jackett to sync from) and at least one download client are needed before it can actually acquire anything - both configured from inside the app after first run.</Requires>
-  <Changes>https://raw.githubusercontent.com/aon082910/AoNarr/main/CHANGELOG.md</Changes>
+  <Changes>https://raw.githubusercontent.com/AllorNothingHQ/AoNarr/main/CHANGELOG.md</Changes>
   <Date>2026-11-08</Date>
   <License>MIT</License>
   <MinVer>6.9</MinVer>

@@ -8,10 +8,10 @@
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
 
-  <Support>https://github.com/aon082910/sop-hub/issues</Support>
-  <Project>https://github.com/aon082910/sop-hub</Project>
+  <Support>https://github.com/AllorNothingHQ/sop-hub/issues</Support>
+  <Project>https://github.com/AllorNothingHQ/sop-hub</Project>
   <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/SOP-Hub/sop-hub.xml</TemplateURL>
-  <ReadMe>https://raw.githubusercontent.com/aon082910/sop-hub/main/README.md</ReadMe>
+  <ReadMe>https://raw.githubusercontent.com/AllorNothingHQ/sop-hub/main/README.md</ReadMe>
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/SOP-Hub/icon.png</Icon>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <License>MIT</License>
@@ -49,8 +49,11 @@ you've backed up the whole app.
   <Category>Productivity: Tools:Utilities</Category>
   <ExtraSearchTerms>documentation how-to guide sop standard operating procedure process screenshot tutorial knowledge base wiki ai</ExtraSearchTerms>
   <Requires>Internet access is optional -- only needed if you point it at a cloud AI provider. Everything else, including local AI via your own Ollama instance, works fully offline/on-LAN.</Requires>
-  <Date>2026-12-21</Date>
+  <Date>2026-12-29</Date>
   <Changes>
+### 1.3.1
+Security update of the packages the server uses. Nothing else changes.
+
 ### 1.3.0
 Sign-in on AoN Sign-In 2.1.0. New limit: 50 failed sign-ins from one address in 15 minutes block that address for every username. Behind a Cloudflare tunnel or reverse proxy, set Trusted Proxies to the proxy's own address first; otherwise all visitors count as one address and 50 failures by anyone block sign-in for everyone for up to 15 minutes. Second step, backup codes and single sign-on links from 1.2.x keep working. Back up /mnt/user/appdata/sop-hub before updating. The browser extension only has a new version number.
 

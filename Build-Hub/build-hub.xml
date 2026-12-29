@@ -5,9 +5,9 @@
   <Registry>https://hub.docker.com/r/allornothing/build-hub</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
-  <Project>https://github.com/aon082910/build-hub</Project>
+  <Project>https://github.com/AllorNothingHQ/build-hub</Project>
   <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Build-Hub/build-hub.xml</TemplateURL>
-  <ReadMe>https://raw.githubusercontent.com/aon082910/build-hub/main/UNRAID.md</ReadMe>
+  <ReadMe>https://raw.githubusercontent.com/AllorNothingHQ/build-hub/main/UNRAID.md</ReadMe>
   <License>MIT</License>
   <Overview>
 Offline parts search and AI-assisted BOM generation for electronics and 3D-printing

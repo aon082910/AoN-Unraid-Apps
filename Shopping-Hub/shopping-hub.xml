@@ -8,10 +8,10 @@
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
 
-  <Support>https://github.com/aon082910/shopping-hub/issues</Support>
-  <Project>https://github.com/aon082910/shopping-hub</Project>
+  <Support>https://github.com/AllorNothingHQ/shopping-hub/issues</Support>
+  <Project>https://github.com/AllorNothingHQ/shopping-hub</Project>
   <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Shopping-Hub/shopping-hub.xml</TemplateURL>
-  <ReadMe>https://raw.githubusercontent.com/aon082910/shopping-hub/main/README.md</ReadMe>
+  <ReadMe>https://raw.githubusercontent.com/AllorNothingHQ/shopping-hub/main/README.md</ReadMe>
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Shopping-Hub/icon.png</Icon>
   <WebUI>http://[IP]:[PORT:8000]/</WebUI>
 

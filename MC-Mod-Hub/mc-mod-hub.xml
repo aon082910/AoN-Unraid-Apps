@@ -8,10 +8,10 @@
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
 
-  <Support>https://github.com/aon082910/mc-mod-hub/issues</Support>
-  <Project>https://github.com/aon082910/mc-mod-hub</Project>
+  <Support>https://github.com/AllorNothingHQ/mc-mod-hub/issues</Support>
+  <Project>https://github.com/AllorNothingHQ/mc-mod-hub</Project>
   <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/MC-Mod-Hub/mc-mod-hub.xml</TemplateURL>
-  <ReadMe>https://raw.githubusercontent.com/aon082910/mc-mod-hub/main/README.md</ReadMe>
+  <ReadMe>https://raw.githubusercontent.com/AllorNothingHQ/mc-mod-hub/main/README.md</ReadMe>
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/MC-Mod-Hub/icon.png</Icon>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
 

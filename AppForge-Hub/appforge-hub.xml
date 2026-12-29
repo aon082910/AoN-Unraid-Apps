@@ -5,9 +5,9 @@
   <Registry>https://hub.docker.com/r/allornothing/appforge-hub</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
-  <Project>https://github.com/aon082910/appforge-hub</Project>
+  <Project>https://github.com/AllorNothingHQ/appforge-hub</Project>
   <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AppForge-Hub/appforge-hub.xml</TemplateURL>
-  <ReadMe>https://raw.githubusercontent.com/aon082910/appforge-hub/main/UNRAID.md</ReadMe>
+  <ReadMe>https://raw.githubusercontent.com/AllorNothingHQ/appforge-hub/main/UNRAID.md</ReadMe>
   <License>MIT</License>
   <Overview>
 Self-hosted AI app builder: describe an app in chat and it scaffolds a real, running

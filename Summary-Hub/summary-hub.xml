@@ -8,10 +8,10 @@
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
 
-  <Support>https://github.com/aon082910/summary-hub/issues</Support>
-  <Project>https://github.com/aon082910/summary-hub</Project>
+  <Support>https://github.com/AllorNothingHQ/summary-hub/issues</Support>
+  <Project>https://github.com/AllorNothingHQ/summary-hub</Project>
   <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Summary-Hub/summary-hub.xml</TemplateURL>
-  <ReadMe>https://raw.githubusercontent.com/aon082910/summary-hub/main/README.md</ReadMe>
+  <ReadMe>https://raw.githubusercontent.com/AllorNothingHQ/summary-hub/main/README.md</ReadMe>
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Summary-Hub/icon.png</Icon>
   <WebUI>http://[IP]:[PORT:20170]/</WebUI>
   <License>MIT</License>

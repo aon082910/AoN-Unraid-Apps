@@ -7,10 +7,10 @@
   <MyIP/>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/aon082910/backblaze-personal/issues</Support>
-  <Project>https://github.com/aon082910/backblaze-personal</Project>
+  <Support>https://github.com/AllorNothingHQ/backblaze-personal/issues</Support>
+  <Project>https://github.com/AllorNothingHQ/backblaze-personal</Project>
   <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Backblaze-Personal/backblaze-personal.xml</TemplateURL>
-  <ReadMe>https://github.com/aon082910/backblaze-personal/blob/main/docs/UNRAID.md</ReadMe>
+  <ReadMe>https://github.com/AllorNothingHQ/backblaze-personal/blob/main/docs/UNRAID.md</ReadMe>
   <Icon>https://cdn.jsdelivr.net/gh/selfhst/icons/png/backblaze.png</Icon>
   <WebUI>http://[IP]:[PORT:5800]/</WebUI>
   <Overview>

@@ -5,8 +5,8 @@
   <Registry>https://hub.docker.com/r/allornothing/household-hub</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
-  <Support>https://github.com/aon082910/household-hub/issues</Support>
-  <Project>https://github.com/aon082910/household-hub</Project>
+  <Support>https://github.com/AllorNothingHQ/household-hub/issues</Support>
+  <Project>https://github.com/AllorNothingHQ/household-hub</Project>
   <Overview>Shared household finances and calendar. Bills with due dates and reminders, accounts, transactions, monthly budgets, and a family calendar for appointments and due dates. Every person in the house gets their own login, private items stay private, and reminders go out by in-app alerts, Windows notifications, phone push (ntfy), email, text message or Discord/webhook. A Windows app is available.</Overview>
   <Category>Productivity: Tools:</Category>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
