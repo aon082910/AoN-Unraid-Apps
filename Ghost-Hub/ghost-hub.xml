@@ -35,6 +35,10 @@ Pre-release: tried with real Yahoo and Gmail mailboxes. Outlook has only been te
   <ExtraSearchTerms>privacy digital footprint gmail outlook yahoo imap accounts breach haveibeenpwned unsubscribe newsletters delete account cleanup</ExtraSearchTerms>
   <Requires>Requires a PostgreSQL container (any current version). Set Database URL to point at it.</Requires>
   <Changes>
+### 2026-12-29 (0.2.1)
+- New main color, marks and soft fills.
+- Updated dependencies.
+
 ### 2026-12-21 (0.2.0)
 - New look: near-black pages, navy lines and a blue accent.
 - Runs on Node 26, with updated dependencies.
@@ -49,7 +53,7 @@ First pre-release.
 - Step-by-step account deletion guides, and a flag if a company keeps emailing after you delete.
 - Public profile finder for your own usernames and Gravatar-linked accounts.
   </Changes>
-  <Date>2026-12-21</Date>
+  <Date>2026-12-29</Date>
   <License>MIT</License>
   <Beta>true</Beta>
   <MinVer>6.9</MinVer>
