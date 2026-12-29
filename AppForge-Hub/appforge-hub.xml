@@ -31,6 +31,9 @@ extra needs to be exposed.
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AppForge-Hub/icon.png</Icon>
   <Date>2026-12-29</Date>
   <Changes>
+### 0.5.5 (2026-12-29)
+Security update. In apps you make from now on, ten wrong current passwords in 15 minutes block the password change. Apps you already made keep their own sign-in page and do not get this limit.
+
 ### 0.5.4 (2026-12-29)
 Package updates. Generated apps get newer packages with known security problems fixed. Your account, apps and settings are unchanged.
 
