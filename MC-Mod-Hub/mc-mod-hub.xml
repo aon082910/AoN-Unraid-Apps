@@ -65,6 +65,8 @@ installed and re-checking that source directly.
   <Requires>Optional but recommended: a free CurseForge API key (console.curseforge.com) and YouTube Data API v3 key (Google Cloud Console) — both entered from the admin portal after first boot, not required to install or run the container.</Requires>
   <Date>2026-12-29</Date>
   <Changes>
+### 2.1.3 (2026-12-29)
+Stopping the container now works properly: the app finishes open requests, closes its database and exits. Before, Docker had to kill it. Nothing to do when you update.
 ### 2.1.2 (2026-12-29)
 New purple main color in light and dark mode. Rebuilt on the current base image. Nothing to do when you update.
 ### 2.1.1 (2026-12-21)
