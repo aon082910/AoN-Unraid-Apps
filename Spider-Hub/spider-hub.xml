@@ -8,10 +8,10 @@
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
 
-  <Support>https://github.com/AllorNothingHQ/AoN-Unraid-Apps/issues</Support>
-  <Project>https://github.com/AllorNothingHQ/AoN-Unraid-Apps/tree/main/Spider-Hub</Project>
-  <TemplateURL>https://raw.githubusercontent.com/AllorNothingHQ/AoN-Unraid-Apps/main/Spider-Hub/spider-hub.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/AllorNothingHQ/AoN-Unraid-Apps/main/Spider-Hub/icon.png</Icon>
+  <Support>https://github.com/aon082910/AoN-Unraid-Apps/issues</Support>
+  <Project>https://github.com/aon082910/AoN-Unraid-Apps/tree/main/Spider-Hub</Project>
+  <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Spider-Hub/spider-hub.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Spider-Hub/icon.png</Icon>
   <WebUI>http://[IP]:[PORT:8787]/</WebUI>
 
   <Overview>

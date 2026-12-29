@@ -9,7 +9,7 @@ Unraid Community Applications templates for my self-hosted apps, one folder per 
 | **MC-Mod-Hub** | [mc-mod-hub](https://github.com/aon082910/mc-mod-hub) | [`allornothing/mc-mod-hub`](https://hub.docker.com/r/allornothing/mc-mod-hub) |
 | **Build-Hub** | [build-hub](https://github.com/aon082910/build-hub) | [`allornothing/build-hub`](https://hub.docker.com/r/allornothing/build-hub) |
 | **AppForge Hub** | [appforge-hub](https://github.com/aon082910/appforge-hub) | [`allornothing/appforge-hub`](https://hub.docker.com/r/allornothing/appforge-hub) |
-| **Model Hub** | [model-hub](https://github.com/aon082910/model-hub) | [`allornothing/model-hub`](https://hub.docker.com/r/allornothing/model-hub) |
+| **Model Hub** | [model-hub](https://github.com/AllorNothingHQ/model-hub) | [`allornothing/model-hub`](https://hub.docker.com/r/allornothing/model-hub) |
 | **Repair-Hub** | [repair-hub](https://github.com/aon082910/repair-hub) | [`allornothing/repair-hub`](https://hub.docker.com/r/allornothing/repair-hub) |
 | **SOP-Hub** | [sop-hub](https://github.com/aon082910/sop-hub) | [`allornothing/sop-hub`](https://hub.docker.com/r/allornothing/sop-hub) |
 | **Channel Hub** | [channel-hub](https://github.com/aon082910/channel-hub) | [`allornothing/channel-hub`](https://hub.docker.com/r/allornothing/channel-hub) |
