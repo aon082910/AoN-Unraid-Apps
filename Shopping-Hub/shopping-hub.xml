@@ -62,6 +62,8 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 2.1.5
+Close models such as a K2 and a K2 Pro no longer share a product. The weekly rematch separates those joined before; to do it at once, run in the console: python -m sourcehub.cli split-models. Products you merged by hand stay merged. A crawl stops opening product pages after 5 blocked ones in a row and still saves the listings. No setting changes.
 ### 2.1.4
 Fix: different Geekbuying items, such as 3D printers and rolls of filament, could end up on one product because the shop's "loading" picture was saved as their photo. The weekly rematch separates them; to do it at once, run in the console: python -m sourcehub.cli split-placeholders. Products you merged by hand stay merged. No setting changes.
 ### 2.1.3
