@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Fast-Anything-GUI</Name>
+  <Repository>allornothing/fast-anything-gui:latest</Repository>
+  <Registry>https://hub.docker.com/r/allornothing/fast-anything-gui</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/aon082910/AoN-Unraid-Apps/issues</Support>
+  <Project>https://github.com/AllorNothingHQ/Fast-Anything-GUI</Project>
+  <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Fast-Anything-GUI/fast-anything-gui.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Fast-Anything-GUI/icon.png</Icon>
+  <WebUI>http://[IP]:[PORT:8177]/</WebUI>
+  <Overview>
+Web interface for Fast Anything: find what is slow in a command, test a fix in a private copy and see the time saved before you apply it.
+
+First start: the log (Docker tab, Logs) prints a one-time setup code. Open the web page from your LAN, enter the code and choose a password of 12 characters or more. Forgot the password: run docker exec -u 99:100 Fast-Anything-GUI fast-anything-web reset-password.
+
+Anyone who can sign in can run programs inside this container. Keep it on your local network. The image has Node, Git, Python and Rust; other languages are not included.
+  </Overview>
+  <Category>Tools:</Category>
+  <Date>2026-12-30</Date>
+  <Changes>
+### 2026-12-30 (0.1.0)
+- First release.
+  </Changes>
+  <MinVer>6.9</MinVer>
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+
+  <Config Name="WebUI Port" Target="8177" Default="8177" Mode="tcp" Description="Port for the web page." Type="Port" Display="always" Required="true" Mask="false">8177</Config>
+  <Config Name="App data" Target="/data" Default="/mnt/user/appdata/fast-anything-gui" Mode="rw" Description="Password hash and saved results." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/fast-anything-gui</Config>
+  <Config Name="Projects" Target="/projects" Default="/mnt/user/appdata/fast-anything-gui-projects" Mode="rw" Description="Folder with the projects to measure. apply changes files here." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/fast-anything-gui-projects</Config>
+  <Config Name="User name" Target="AUTH_USERNAME" Default="aon0829" Mode="" Description="Sign-in name." Type="Variable" Display="advanced" Required="false" Mask="false">aon0829</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User the app runs as." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group the app runs as." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <Config Name="Trusted proxies" Target="TRUSTED_PROXIES" Default="" Mode="" Description="Only when a reverse proxy is in front." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>

@@ -24,6 +24,7 @@ Unraid Community Applications templates for my self-hosted apps, one folder per 
 | **Summary-Hub** | [summary-hub](https://github.com/AllorNothingHQ/summary-hub) | [`allornothing/summary-hub`](https://hub.docker.com/r/allornothing/summary-hub) |
 | **Spider-Hub** | (private source, template only) | [`allornothing/spider-hub`](https://hub.docker.com/r/allornothing/spider-hub) |
 | **List-Hub** | (private source, template only) | [`allornothing/list-hub`](https://hub.docker.com/r/allornothing/list-hub) |
+| **Fast-Anything-GUI** | [Fast-Anything-GUI](https://github.com/AllorNothingHQ/Fast-Anything-GUI) | [`allornothing/fast-anything-gui`](https://hub.docker.com/r/allornothing/fast-anything-gui) |
 | **My-Usage-Monitor** | (private source, template only) | [`allornothing/my-usage-monitor`](https://hub.docker.com/r/allornothing/my-usage-monitor) |
 | **Model-Vault** | (private source, template only) | [`allornothing/model-vault`](https://hub.docker.com/r/allornothing/model-vault) |
 | **Backblaze-Personal** | [backblaze-personal](https://github.com/AllorNothingHQ/backblaze-personal) (fork of iamfoz's) | [`allornothing/backblaze-personal`](https://hub.docker.com/r/allornothing/backblaze-personal) |
