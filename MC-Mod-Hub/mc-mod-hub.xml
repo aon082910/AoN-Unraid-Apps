@@ -65,6 +65,8 @@ installed and re-checking that source directly.
   <Requires>Optional but recommended: a free CurseForge API key (console.curseforge.com) and YouTube Data API v3 key (Google Cloud Console) — both entered from the admin portal after first boot, not required to install or run the container.</Requires>
   <Date>2026-12-30</Date>
   <Changes>
+### 2.1.6 (2026-12-30)
+Security update of two packages that read web pages (parse5 8.1.1, css-what 8.1.0). No change in how the app works.
 ### 2.1.5 (2026-12-30)
 Security update of the sign-in (AoN Sign-In 2.2.0): wrong passwords or codes sent at the same moment now all count, so at most 10 are checked in 15 minutes.
 ### 2.1.4 (2026-12-29)
