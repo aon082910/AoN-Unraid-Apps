@@ -11,6 +11,12 @@
   <Project>https://github.com/aon082910/AoN-Unraid-Apps</Project>
   <Overview>Finds Claude skills (catalog plus the same creators' other GitHub repos), saves each whole skill folder, keeps the copies current, and scans them. Runs the service and its web window headless; open the WebUI and sign in as aon0829 (AoN Sign-In). First start: the container log shows a one-time setup code; open the WebUI from your LAN and set the password with it. Optional second login step (authenticator app, backup codes) and single sign-on are set in Settings. Forgot the password: docker exec skill-harvester /app/harvestd reset-password, then read the new code in the log. Optional: an MCP endpoint (port 18766, token) lets Claude on another PC search the live library.</Overview>
   <Changes>
+### 2026-12-30 (0.6.0)
+- New: block a repo. It is removed and no job adds it again.
+- New: names and summaries run next to the security scan, and summaries or corrected names made by Claude can be imported.
+- The quality step works in smaller pieces and finishes.
+- Security update of the sign-in (AoN Sign-In 2.2.0): wrong passwords or codes sent at the same moment now all count, so at most 10 are checked in 15 minutes.
+
 ### 2026-12-22 (0.5.0)
 - "Use in Claude" now writes a short list. Claude opens one stack with get_stack, which shows security grades, what to check first and the gaps.
 - list_stacks finds words in any order, and a stack number always opens that stack.

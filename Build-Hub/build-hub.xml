@@ -30,8 +30,9 @@ in a real Chromium, and Docker's default 64MB /dev/shm makes that crash silently
   <WebUI>http://[IP]:[PORT:8000]/</WebUI>
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Build-Hub/icon.png</Icon>
   <ExtraParams>--shm-size=1g</ExtraParams>
-  <Date>2026-12-29</Date>
-  <Changes>v1.4.1: Fix: a pasted parts list with a very long run of spaces kept the server busy for seconds.
+  <Date>2026-12-30</Date>
+  <Changes>v1.4.2: Security update of the sign-in (AoN Sign-In 2.2.0): wrong passwords or codes sent at the same moment now all count, so at most 10 are checked in 15 minutes.
+v1.4.1: Fix: a pasted parts list with a very long run of spaces kept the server busy for seconds.
 v1.4.0: AoN Sign-In 2.1.0. New: Account &gt; API tokens. Make read-only or full-access tokens for scripts (bh_..., shown once, revocable, last use shown). The old Admin Token variable (BUILDHUB_ADMIN_TOKEN) still works, but stops working on 2027-04-01 (the log and the token page say so); use "Make a new token" there and change your scripts before then. If you reach the app through the Cloudflare tunnel or a reverse proxy, set Trusted proxies: since AoN Sign-In 2.1, 50 failed sign-ins in 15 minutes from one address block that address for every user, so with it empty 50 wrong tries by anyone lock everyone out for up to 15 minutes. Back up /config/db/signin.key with the database.
 v1.3.0: AoN Sign-In 2.0.1. Optional second step: on Account &gt; Sign-in security, turn on a code from an authenticator app and get 10 backup codes; the secret is encrypted with /config/db/signin.key (back it up with the database). Optional single sign-on, off until OIDC Issuer, Client ID and Redirect URL are set; the admin links it by hand. New variables OIDC_ISSUER, OIDC_CLIENT_ID, OIDC_CLIENT_SECRET, OIDC_REDIRECT_URL, OIDC_PROVIDER_2FA (all optional). reset-password also removes the second step and the single sign-on link. Back up appdata before updating.
 v1.2.1: AoN Sign-In 1.0.2: a request from a trusted proxy that carries a forwarding header but no usable X-Forwarded-For is no longer treated as local. This only matters if Trusted proxies is set. No setting changes. (The 1.2.0 image tag was re-pushed with this code on 2026-12-20; 1.2.1 is the same code under its own number.)

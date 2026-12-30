@@ -30,8 +30,11 @@ Links to your server by its .local name: .local names do not resolve inside Dock
   <Category>Tools: Productivity:</Category>
   <ExtraSearchTerms>bookmarks links bookmark manager read later link checker dead links website monitor mcp claude</ExtraSearchTerms>
   <Requires>Optional: an Ollama server on your network for better summaries.</Requires>
-  <Date>2026-12-21</Date>
+  <Date>2026-12-30</Date>
   <Changes>
+### 2026-12-30 (0.3.1)
+- Security update of the sign-in (AoN Sign-In 2.2.0): wrong passwords or codes sent at the same moment now all count, so at most 10 are checked in 15 minutes.
+
 ### 2026-12-21 (0.3.0)
 - AoN Sign-In 2.1.0. Your account, second step, backup codes and single sign-on link keep working. Turning off the second step now asks you to remove the single sign-on link first.
 - If you reach the app through the Cloudflare tunnel or a reverse proxy, set Trusted proxies: since AoN Sign-In 2.1, 50 failed sign-ins in 15 minutes from one address block that address for every user, so with it empty 50 wrong tries by anyone lock everyone out for up to 15 minutes. Back up signin.key with the database.

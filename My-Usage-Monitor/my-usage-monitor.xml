@@ -26,8 +26,11 @@ Password: the dashboard and the read-only API need no login. Saving settings doe
 
   <Category>Tools:Utilities Network:Management</Category>
   <ExtraSearchTerms>ai usage monitor claude claude-code limits tokens dashboard omniroute ai-hub quota</ExtraSearchTerms>
-  <Date>2026-12-21</Date>
+  <Date>2026-12-30</Date>
   <Changes>
+### 2026-12-30 (0.16.2)
+- Security update of the sign-in (AoN Sign-In 2.2.0): wrong passwords or codes sent at the same moment now all count, so at most 10 are checked in 15 minutes.
+
 ### 2026-12-21 (0.16.1)
 - A limit whose reset time has passed is no longer shown as current. The card says "No current reading" and the daily summary leaves the limit out.
 - /api/limits marks such a limit with window_over and stale.
