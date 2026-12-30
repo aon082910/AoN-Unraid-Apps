@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>SiteCrawler</Name>
+  <Repository>allornothing/sitecrawler:latest</Repository>
+  <Registry>https://hub.docker.com/r/allornothing/sitecrawler</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+
+  <Support>https://github.com/AllorNothingHQ/sitecrawler/issues</Support>
+  <Project>https://github.com/AllorNothingHQ/sitecrawler</Project>
+  <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/SiteCrawler/sitecrawler.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/SiteCrawler/icon.png</Icon>
+  <WebUI>http://[IP]:[PORT:8790]/</WebUI>
+
+  <Overview>
+Click-to-pick site crawler. Open a listing in the live browser, press Auto-pick common fields, and SiteCrawler proposes the repeated item's fields (name, price, link, image and extras). It then crawls page to page, saves a checkpoint after every page, resumes where it stopped, and heals its selectors when the site changes. One database per site.
+
+Works with a sticky proxy per site and a geo-matched browser profile (timezone, language, geolocation follow the proxy country), a Sign in / Register window that keeps the session, and a free solver for Alibaba x5sec sliders (human-shaped drag, retries, then a person in the live window).
+
+Data API on port 8791 with one key per app: full catalog JSON, JSONL or CSV (streamed), delta since a time, cursor paging, a zip snapshot (CSV + JSONL + meta), items, changes and runs. OpenAPI docs at /docs.
+
+First start: the log (Docker tab, Logs) prints a one-time setup code. Open the web page from your LAN, enter the code and choose the password. Forgot the password? Run docker exec SiteCrawler python -m sitecrawler reset-password --data /data, open the page, and take the new code from the log.
+
+Keep the admin port 8790 inside your network. Back up the whole appdata folder: proxy passwords cannot be read without its file secret.key.
+  </Overview>
+  <Category>Tools: Productivity: Status:Beta</Category>
+  <ExtraSearchTerms>scraper scraping crawler web data extract price monitor api proxy taobao catalog csv</ExtraSearchTerms>
+  <Date>2026-12-30</Date>
+  <Changes>
+### 2026-12-30 (0.1.0)
+- First release: auto-pick common fields, crawler with per-page resume and self-healing selectors, geo-matched browser profile, sticky proxy per site, free x5sec slider solver, per-site database, data API and full catalog download (JSON, JSONL, CSV, delta, zip snapshot).
+  </Changes>
+  <License>Proprietary (private source)</License>
+  <MinVer>6.9</MinVer>
+
+  <ExtraParams>--restart=unless-stopped --security-opt=no-new-privileges --cap-drop=ALL --cap-add=CHOWN --cap-add=DAC_OVERRIDE --cap-add=KILL --cap-add=SETGID --cap-add=SETUID</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+
+  <Config Name="WebUI Port" Target="8790" Default="8790" Mode="tcp"
+          Description="Sign-in, sites, picker, collect, data, API page. Keep this one inside your network."
+          Type="Port" Display="always" Required="true" Mask="false">8790</Config>
+  <Config Name="Data API Port" Target="8791" Default="8792" Mode="tcp"
+          Description="The data API: catalog download, items, changes, runs, OpenAPI docs. One key per app. Default 8792 because List-Hub uses 8791 on AON-SERVER."
+          Type="Port" Display="always" Required="true" Mask="false">8792</Config>
+  <Config Name="App data" Target="/data" Default="/mnt/user/appdata/sitecrawler" Mode="rw"
+          Description="Databases, browser profiles, snapshots and secret.key. Back up the whole folder and keep it private."
+          Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/sitecrawler</Config>
+  <Config Name="User name" Target="AUTH_USERNAME" Default="aon0829" Mode=""
+          Description="Login name, used only at the first start."
+          Type="Variable" Display="always" Required="false" Mask="false">aon0829</Config>
+  <Config Name="Secret key" Target="SITECRAWLER_SECRET_KEY" Default="" Mode=""
+          Description="Optional text that encrypts proxy passwords. Empty: the file secret.key in appdata is used. If you change it, enter the proxy passwords again."
+          Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode=""
+          Description="User that owns the files."
+          Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode=""
+          Description="Group that owns the files."
+          Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+</Container>

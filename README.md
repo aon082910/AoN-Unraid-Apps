@@ -23,6 +23,7 @@ Unraid Community Applications templates for my self-hosted apps, one folder per 
 | **Tracking-Hub** | (private source, template only) | [`allornothing/tracking-hub`](https://hub.docker.com/r/allornothing/tracking-hub) |
 | **Summary-Hub** | [summary-hub](https://github.com/AllorNothingHQ/summary-hub) | [`allornothing/summary-hub`](https://hub.docker.com/r/allornothing/summary-hub) |
 | **Spider-Hub** | (private source, template only) | [`allornothing/spider-hub`](https://hub.docker.com/r/allornothing/spider-hub) |
+| **SiteCrawler** | (private source, template only) | [`allornothing/sitecrawler`](https://hub.docker.com/r/allornothing/sitecrawler) |
 | **List-Hub** | (private source, template only) | [`allornothing/list-hub`](https://hub.docker.com/r/allornothing/list-hub) |
 | **Fast-Anything-GUI** | [Fast-Anything-GUI](https://github.com/AllorNothingHQ/Fast-Anything-GUI) | [`allornothing/fast-anything-gui`](https://hub.docker.com/r/allornothing/fast-anything-gui) |
 | **My-Usage-Monitor** | (private source, template only) | [`allornothing/my-usage-monitor`](https://hub.docker.com/r/allornothing/my-usage-monitor) |
