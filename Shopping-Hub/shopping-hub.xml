@@ -62,6 +62,8 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 2.1.0
+Shops from Spider-Hub: set Spider-Hub Address and Spider-Hub App Key, and each shop that Spider-Hub collects becomes a site here, compared with all the others. New runs are read every hour, or with Import now on the Admin page. Both fields are empty by default; without them nothing changes. Also AoN Sign-In 2.2.0: many wrong sign-in tries sent at the same moment can no longer get past the limit of 10.
 ### 2.0.2
 Fix: a pasted parts list with a very long run of spaces kept the server busy for seconds.
 ### 2.0.1
@@ -170,7 +172,7 @@ Initial release. Adapters for AliExpress, Alibaba, DHgate, Banggood, Made-in-Chi
 Geekbuying, Chinavasion and eBay. Landed-cost comparison, break-even analysis,
 reverse image search, BOM costing, price/restock watches, full-text search.
   </Changes>
-  <Date>2026-12-29</Date>
+  <Date>2026-12-30</Date>
   <License>MIT</License>
   <MinVer>6.9</MinVer>
 
@@ -281,5 +283,13 @@ reverse image search, BOM costing, price/restock watches, full-text search.
 
   <Config Name="Apify Token" Target="APIFY_TOKEN" Default="" Mode=""
           Description="Optional. Turns Temu into a hosted, no-login scrape (public pages, logged out, maintained parser). Make one at console.apify.com/settings/integrations; paid per product, free tier covers a trial."
+          Type="Variable" Display="advanced" Required="false" Mask="true"/>
+
+  <Config Name="Spider-Hub Address" Target="SPIDERHUB_URL" Default="" Mode=""
+          Description="Optional. Address of Spider-Hub's data API, normally http://IP:8788. Use the server's IP address: names ending in .local do not work inside the container. Needs the app key too. Empty = off."
+          Type="Variable" Display="advanced" Required="false" Mask="false"/>
+
+  <Config Name="Spider-Hub App Key" Target="SPIDERHUB_APP_KEY" Default="" Mode=""
+          Description="Optional. Make it in Spider-Hub under Keys for apps and tick the shops this app may read. Enter it yourself. It is never shown in the app or written to its log."
           Type="Variable" Display="advanced" Required="false" Mask="true"/>
 </Container>
