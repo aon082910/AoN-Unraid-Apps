@@ -29,6 +29,11 @@ Keep the admin port 8790 inside your network. Back up the whole appdata folder: 
   <ExtraSearchTerms>scraper scraping crawler web data extract price monitor api proxy taobao catalog csv</ExtraSearchTerms>
   <Date>2026-12-31</Date>
   <Changes>
+### 2026-12-31 (0.5.0)
+- Detail pages skip unchanged items (open again only new or changed items; list merge keeps item-page values).
+- Changed-items data webhook (kind changed, with field old/new per item), Data tab filter changed since last run.
+- Export all (zip): CSV, JSONL, XLSX and a readme in one download.
+
 ### 2026-12-31 (0.4.0)
 - Item (detail) pages with item-page fields; sitemap and load-more paging; proxy list per site; alerts (ntfy/webhook); tags and site filter; stop and retry.
 - Clean columns (price, currency, sales, stock, free shipping) beside raw values in API, CSV, JSONL and new XLSX export; item history; search, price range and sort; per-site API keys with rate limit; snapshot refresh.
