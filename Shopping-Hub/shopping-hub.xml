@@ -62,6 +62,8 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 2.2.4
+Fix: crawls failed with "database is locked" when a second crawl, a live search or the price refresh saved at the same time. A listing that cannot be saved no longer takes the rest of its search along. Searches that failed or found nothing are tried again first, and a shop that gives nothing waits until the others are done. No setting changes.
 ### 2.2.3
 Fix: a crawl could erase the price, brand, part number and seller of a known listing when the search results did not show them, as on Banggood. Update before the next nightly crawl if you run 2.2.2. No setting changes.
 ### 2.2.2
