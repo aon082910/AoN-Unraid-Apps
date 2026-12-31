@@ -19,8 +19,8 @@ monitor, status and settings dashboard beside it. This is a fork of iamfoz/backb
 Container tab that changes every setting below from the browser, update notices for the image, Wine and the
 Backblaze client, and a template that exposes every option.
 
-Not affiliated with or supported by Backblaze. The container needs read-write access to what it backs up: Backblaze writes
-a .bzvol folder into the root of every drive. Map each folder you want protected to /drive_d, /drive_e and so on.
+Not affiliated with or supported by Backblaze. Backblaze has to be able to write to the .bzvol folder it keeps in the root of
+every drive; the rest of a drive can be read-only. Map each folder you want protected to /drive_d, /drive_e and so on.
 
 Image tags (edit the Repository field to switch): latest = WineHQ stable on Ubuntu 26.04, pins client 10.0.1.1069; latest-patched = the
 fork's patched Wine, fixes on, follows the newest client; beta = patched Wine with the performance patches on, weekly;
@@ -35,6 +35,12 @@ over. Do not run two containers on one folder.
   <Category>Backup: Tools:</Category>
   <ExtraSearchTerms>backblaze backup wine cloud offsite personal b2 vnc novnc</ExtraSearchTerms>
   <Changes>
+### Fork 10.2.2-aon.4 (2026-12-31)
+- Brings in 58 changes from the upstream project: read-only drives, a pause until a chosen time, uploads for each of the
+  last seven days, a warning when nothing has been uploaded for three hours, and a preview of a settings import.
+- Base image updated to jlesage/baseimage-gui v4.15.4.
+- The last drive letter is /drive_y/: Wine uses Z: for itself.
+
 ### Fork 10.2.2-aon.3 (2026-12-21)
 - New look: the pages follow Unraid's own web interface. Unraid is a new color theme and the default; the older themes stay.
 - :latest and the plain version tag are the Ubuntu 26.04 build on purpose. The Ubuntu 24.04 build is :ubuntu24 and
@@ -67,10 +73,10 @@ over. Do not run two containers on one folder.
 
   <!-- Paths -->
   <Config Name="Config" Target="/config" Default="/mnt/user/appdata/backblaze-personal" Mode="rw" Description="Persistent storage for the Wine prefix, your Backblaze identity and every setting saved on the Container tab. Must survive restarts. Back this folder up." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/backblaze-personal</Config>
-  <Config Name="Backup Source (Drive D)" Target="/drive_d/" Default="" Mode="rw" Description="Optional: a host folder to back up as drive D:. Must be read-write: Backblaze creates a .bzvol folder in the drive's root. For more drives add another Path with Container Path /drive_h/ and so on up to /drive_z/." Type="Path" Display="always" Required="false" Mask="false"></Config>
-  <Config Name="Backup Source (Drive E)" Target="/drive_e/" Default="" Mode="rw" Description="Optional: a host folder to back up as drive E:. Must be read-write: Backblaze creates a .bzvol folder in the drive's root. For more drives add another Path with Container Path /drive_h/ and so on up to /drive_z/." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
-  <Config Name="Backup Source (Drive F)" Target="/drive_f/" Default="" Mode="rw" Description="Optional: a host folder to back up as drive F:. Must be read-write: Backblaze creates a .bzvol folder in the drive's root. For more drives add another Path with Container Path /drive_h/ and so on up to /drive_z/." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
-  <Config Name="Backup Source (Drive G)" Target="/drive_g/" Default="" Mode="rw" Description="Optional: a host folder to back up as drive G:. Must be read-write: Backblaze creates a .bzvol folder in the drive's root. For more drives add another Path with Container Path /drive_h/ and so on up to /drive_z/." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Backup Source (Drive D)" Target="/drive_d/" Default="" Mode="rw" Description="Optional: a host folder to back up as drive D:. Backblaze has to be able to write to the .bzvol folder it keeps in the drive's root. To protect your files, make this path Read Only and add a second, Read/Write path for that .bzvol folder. For more drives add another Path with Container Path /drive_h/ and so on up to /drive_y/." Type="Path" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Backup Source (Drive E)" Target="/drive_e/" Default="" Mode="rw" Description="Optional: a host folder to back up as drive E:. Backblaze has to be able to write to the .bzvol folder it keeps in the drive's root. To protect your files, make this path Read Only and add a second, Read/Write path for that .bzvol folder. For more drives add another Path with Container Path /drive_h/ and so on up to /drive_y/." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Backup Source (Drive F)" Target="/drive_f/" Default="" Mode="rw" Description="Optional: a host folder to back up as drive F:. Backblaze has to be able to write to the .bzvol folder it keeps in the drive's root. To protect your files, make this path Read Only and add a second, Read/Write path for that .bzvol folder. For more drives add another Path with Container Path /drive_h/ and so on up to /drive_y/." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Backup Source (Drive G)" Target="/drive_g/" Default="" Mode="rw" Description="Optional: a host folder to back up as drive G:. Backblaze has to be able to write to the .bzvol folder it keeps in the drive's root. To protect your files, make this path Read Only and add a second, Read/Write path for that .bzvol folder. For more drives add another Path with Container Path /drive_h/ and so on up to /drive_y/." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
 
   <!-- Identity and files -->
   <Config Name="User ID" Target="USER_ID" Default="99" Mode="" Description="The user ID the app runs as. It must own the files it backs up, because Backblaze writes a .bzvol folder into the root of every drive. Find yours with: id -u Not 0. Files already in /config keep their old owner until the container takes ownership at start. (1 to 65534)" Type="Variable" Display="always" Required="false" Mask="false">99</Config>
