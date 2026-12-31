@@ -29,6 +29,9 @@ Keep the admin port 8790 inside your network. Back up the whole appdata folder: 
   <ExtraSearchTerms>scraper scraping crawler web data extract price monitor api proxy taobao catalog csv</ExtraSearchTerms>
   <Date>2026-12-31</Date>
   <Changes>
+### 2026-12-31 (0.6.0)
+- Run history in Collect with a saved log per run; rename a field or change its meaning; only sites that need a look; proxy list rotation for plain HTTP pages.
+
 ### 2026-12-31 (0.5.0)
 - Detail pages skip unchanged items (open again only new or changed items; list merge keeps item-page values).
 - Changed-items data webhook (kind changed, with field old/new per item), Data tab filter changed since last run.
