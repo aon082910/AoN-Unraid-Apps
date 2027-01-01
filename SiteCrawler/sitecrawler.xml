@@ -27,8 +27,14 @@ Keep the admin port 8790 inside your network. Back up the whole appdata folder: 
   </Overview>
   <Category>Tools: Productivity: Status:Beta</Category>
   <ExtraSearchTerms>scraper scraping crawler web data extract price monitor api proxy taobao catalog csv</ExtraSearchTerms>
-  <Date>2026-12-31</Date>
+  <Date>2027-01-01</Date>
   <Changes>
+### 2027-01-01 (0.6.2)
+- Proxy rotation works during a run, and a proxy user name or password with special characters is accepted.
+- Security: links on scraped pages that lead into the local network are not followed.
+- Scraped text can no longer run as a formula in CSV and Excel exports.
+- The timer and the Run button at the same moment start one run.
+
 ### 2026-12-31 (0.6.1)
 - Fix: existing site databases get the new runs.log column (run history log).
 
