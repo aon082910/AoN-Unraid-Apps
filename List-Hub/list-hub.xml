@@ -32,6 +32,9 @@ Links to your server by its .local name: .local names do not resolve inside Dock
   <Requires>Optional: an Ollama server on your network for better summaries.</Requires>
   <Date>2027-01-01</Date>
   <Changes>
+### 2027-01-01 (0.3.3)
+- List-Hub now stops within seconds while an MCP client is connected or a page fetch is running. Before, Docker had to kill the container.
+
 ### 2027-01-01 (0.3.2)
 - A page fetch stops after 120 seconds in total, so a very slow site cannot hold a worker.
 - A large import no longer blocks the web pages and MCP while it runs.
