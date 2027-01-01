@@ -60,8 +60,15 @@ raw file copy while the container is running.
   <Category>Productivity: Tools:Utilities</Category>
   <ExtraSearchTerms>car auto vehicle repair shop management work order estimate invoice inventory mechanic garage automotive diagnostic OBD DTC</ExtraSearchTerms>
   <Requires>Internet access is optional -- only needed for the VIN decode, recalls, specs, and free-guide-search features. Everything else works fully offline.</Requires>
-  <Date>2026-12-30</Date>
+  <Date>2026-12-31</Date>
   <Changes>
+### 1.4.5
+- An invoice keeps the totals it was issued with, and line totals and tax round to whole cents.
+- Labor, part and estimate lines can be edited and deleted and are checked before saving. An approved estimate is locked.
+- Evening appointments show on the right day.
+- Uploaded files open only for staff and technicians.
+- Parts from stock need whole numbers.
+
 ### 1.4.4
 Security update of the sign-in (AoN Sign-In 2.2.0): wrong passwords or codes sent at the same moment now all count, so at most 10 are checked in 15 minutes.
 

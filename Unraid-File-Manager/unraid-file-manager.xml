@@ -20,8 +20,8 @@
   <DonateText/>
   <DonateLink/>
   <Requires/>
-  <Date>2026-11-25</Date>
-  <Changes>1.0.0: first container release of the agent (same agent that ran from the flash drive).</Changes>
+  <Date>2026-12-31</Date>
+  <Changes>1.1.1: Copy, move and Replace never remove a file that was not copied, and every replaced file goes to the Recycle Bin. Move with Replace merges into an existing folder. The Recycle Bin keeps a deleted share folder on its own disk. The editor leaves the old file alone when the disk is full. Duplicates in /mnt leaves the user shares out.</Changes>
   <Config Name="Agent port" Target="18767" Default="18767" Mode="tcp" Description="Port the Windows window connects to. LAN only. If the old flash-drive agent still runs on 18767, pick another host port here (for example 18768) or stop the old one first." Type="Port" Display="always" Required="true" Mask="false">18767</Config>
   <Config Name="Array and pools" Target="/mnt" Default="/mnt" Mode="rw,slave" Description="All disks, pools, user shares and the Recycle Bin. Leave as /mnt." Type="Path" Display="always" Required="true" Mask="false">/mnt</Config>
   <Config Name="Flash drive" Target="/boot" Default="/boot" Mode="rw" Description="The flash drive. Holds the access token, the PIN and file-edit backups (/boot/config/plugins/ufm) and lets you edit /boot/config files." Type="Path" Display="always" Required="true" Mask="false">/boot</Config>

@@ -29,8 +29,14 @@ extra needs to be exposed.
   <Category>Tools:Utilities Network:Web Development:AI</Category>
   <WebUI>http://[IP]:[PORT:8000]/</WebUI>
   <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/AppForge-Hub/icon.png</Icon>
-  <Date>2026-12-30</Date>
+  <Date>2026-12-31</Date>
   <Changes>
+### 0.5.8 (2026-12-31)
+- Generated apps are never started without the sandbox.
+- AI answers that were cut off are refused instead of saved.
+- Every AI request carries the project's current files.
+- Two starts of an app at the same moment start one process.
+
 ### 0.5.7 (2026-12-30)
 Security update of a package the server uses (minimatch 11.0.31). No change in how the app works.
 

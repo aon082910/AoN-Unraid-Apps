@@ -37,6 +37,11 @@ PDF export, a browser extension for one-click import, and optional webhook notif
   <Requires>Optional: an Ollama container (install the official "ollama" template from
 Community Applications first) if you want local AI instead of an API key.</Requires>
   <Changes>
+### 3.3.8
+- Security: typed names and unchecked numbers are escaped before they enter the page.
+- Order import reads every sheet that has no order numbers.
+- Large uploads are copied to disk piece by piece and no longer fill the memory.
+
 ### 3.3.7
 Security update of the sign-in (AoN Sign-In 2.2.0): wrong passwords or codes sent at the same moment now all count, so at most 10 are checked in 15 minutes. A wrong current password in a password change now counts too. A sign-in header from a proxy (AUTH_PROXY_HEADER) that arrives twice is refused.
 
@@ -581,7 +586,7 @@ volumetric/slicer-based estimates, session auth, webhook notifications, a
 Printables/MakerWorld browser extension, and PUID/PGID support so files under
 /config are owned by a real host user instead of root.
   </Changes>
-  <Date>2026-12-30</Date>
+  <Date>2026-12-31</Date>
   <License>MIT</License>
   <MinVer>6.9</MinVer>
 

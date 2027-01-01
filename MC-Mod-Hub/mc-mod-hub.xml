@@ -63,8 +63,14 @@ installed and re-checking that source directly.
   <Category>Tools:Utilities</Category>
   <ExtraSearchTerms>minecraft mod addon search modrinth curseforge planetminecraft 9minecraft betterbedrock bedrock java edition modpack resourcepack shader</ExtraSearchTerms>
   <Requires>Optional but recommended: a free CurseForge API key (console.curseforge.com) and YouTube Data API v3 key (Google Cloud Console) — both entered from the admin portal after first boot, not required to install or run the container.</Requires>
-  <Date>2026-12-30</Date>
+  <Date>2026-12-31</Date>
   <Changes>
+### 2.1.7 (2026-12-31)
+- Updating a mod keeps the old jar, and an install asks before it picks a loader or replaces a jar.
+- Only updates for the installed loader and Minecraft version are offered.
+- A repeated query parameter no longer stops the server.
+- Security updates: domutils 4.1.2, and only real Modrinth names reach the version request.
+
 ### 2.1.6 (2026-12-30)
 Security update of two packages that read web pages (parse5 8.1.1, css-what 8.1.0). No change in how the app works.
 ### 2.1.5 (2026-12-30)

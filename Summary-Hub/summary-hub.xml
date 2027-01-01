@@ -33,8 +33,14 @@ First login: user aon0829. Open the web UI from your local network (not through 
   <Category>Productivity: Tools:Utilities MediaApp:Video</Category>
   <ExtraSearchTerms>summary summarize notes markdown video youtube facebook reels course book epub pdf transcript ai skill obsidian</ExtraSearchTerms>
   <Requires>An OpenAI-compatible AI endpoint (OmniRoute and/or AI-Hub) with an API key. Internet access to download videos.</Requires>
-  <Date>2026-12-30</Date>
+  <Date>2026-12-31</Date>
   <Changes>
+### 0.8.2
+- The cost of an item counts every attempt, so a retry can no longer pass the daily limit unseen.
+- Resume during a pause starts the queue again when the current items end.
+- A stopped queue no longer keeps a CPU core busy.
+- Link lists in the inbox take only links, never file paths on the server.
+
 ### 0.8.1
 Security update of the sign-in (AoN Sign-In 2.2.0): wrong passwords or codes sent at the same moment now all count, so at most 10 are checked in 15 minutes. A wrong current password in a password change now counts too. The pages use our own main colors.
 
