@@ -62,6 +62,8 @@ change the Repository field above to use it.
   <ExtraSearchTerms>shopping price comparison aliexpress alibaba dhgate banggood ebay scraper dropshipping sourcing importing</ExtraSearchTerms>
   <Requires>Internet access. A residential proxy is recommended for sustained crawling.</Requires>
   <Changes>
+### 2.2.7
+Fix: the weekly matching stopped with an error and saved nothing when a review question or a watch belonged to a merged product. Price watches are also checked after each price refresh, and an alert that your webhook did not accept is sent again. CSV exports: text from shops can no longer run as a formula. No setting changes.
 ### 2.2.6
 Fix: products of one shop from Spider-Hub were joined on one page when only a value in the name differed, such as a 270K and a 560K resistor. They stay apart now by their shop number, and what was joined already is separated before the next weekly matching. No setting changes.
 ### 2.2.5
