@@ -35,6 +35,11 @@ over. Do not run two containers on one folder.
   <Category>Backup: Tools:</Category>
   <ExtraSearchTerms>backblaze backup wine cloud offsite personal b2 vnc novnc</ExtraSearchTerms>
   <Changes>
+### Fork 10.2.2-aon.5 (2027-01-01)
+- Security: while no web login is running, the Container tab no longer changes the web login or the VNC password, or turns
+  on the terminal or the file manager. Set them in this template. With the login running, nothing changes.
+- The :beta image gets update notices again.
+
 ### Fork 10.2.2-aon.4 (2026-12-31)
 - Brings in 58 changes from the upstream project: read-only drives, a pause until a chosen time, uploads for each of the
   last seven days, a warning when nothing has been uploaded for three hours, and a preview of a settings import.

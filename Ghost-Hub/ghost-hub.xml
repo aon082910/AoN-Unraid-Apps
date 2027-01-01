@@ -35,6 +35,12 @@ Pre-release: tried with real Yahoo and Gmail mailboxes. Outlook has only been te
   <ExtraSearchTerms>privacy digital footprint gmail outlook yahoo imap accounts breach haveibeenpwned unsubscribe newsletters delete account cleanup</ExtraSearchTerms>
   <Requires>Requires a PostgreSQL container (any current version). Set Database URL to point at it.</Requires>
   <Changes>
+### 2027-01-01 (0.2.2)
+- Everyone has to sign in once after this update. From now on, changing ADMIN_PASSWORD ends every session.
+- Disconnecting a mailbox stops its running scan first, so nothing is left behind.
+- A sender marked Keep is never unsubscribed, even if it was already waiting for review.
+- Too many wrong passwords from others no longer keep the owner out. Use a strong password.
+
 ### 2026-12-29 (0.2.1)
 - New main color, marks and soft fills.
 - Updated dependencies.
@@ -53,7 +59,7 @@ First pre-release.
 - Step-by-step account deletion guides, and a flag if a company keeps emailing after you delete.
 - Public profile finder for your own usernames and Gravatar-linked accounts.
   </Changes>
-  <Date>2026-12-29</Date>
+  <Date>2027-01-01</Date>
   <License>MIT</License>
   <Beta>true</Beta>
   <MinVer>6.9</MinVer>
