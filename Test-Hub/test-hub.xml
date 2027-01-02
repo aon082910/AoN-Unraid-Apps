@@ -22,7 +22,7 @@ languages, purposes (web app, container, MCP server) and features (sign-in, back
 exact pass rule, plus known issues with their fixes, and the results of each app.
 
 Pick what an app is made of and get its checklist. Paste an error message and find the fix. Claude can use it
-through MCP, and CI can send results through a small REST API. Starter data for 31 languages is included.
+through MCP, and CI can send results through a small REST API. Starter data for 60 languages is included.
 
 First login: open the web page from your home network and enter the one-time setup code from the container
 log (Docker > the Test-Hub icon > Logs), then choose a password. No password ships with it.
@@ -38,6 +38,9 @@ Everything is in the one appdata folder. Back it up with the container stopped.
   <ExtraParams>--read-only --cap-drop=ALL --cap-add=CHOWN --cap-add=DAC_READ_SEARCH --cap-add=SETUID --cap-add=SETGID --security-opt=no-new-privileges:true</ExtraParams>
   <Date>2027-01-02</Date>
   <Changes>
+### 0.2.0
+Starter data for 60 languages, among them the 50 most used. 199 of 202 test commands are verified on samples, and there are 357 known issues with fixes.
+
 ### 0.1.1
 Adds the language Blood. 67 of 119 test commands are now verified on samples.
 
