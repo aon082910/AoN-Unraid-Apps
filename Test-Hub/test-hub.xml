@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Test-Hub</Name>
+  <Repository>allornothing/test-hub:latest</Repository>
+  <Registry>https://hub.docker.com/r/allornothing/test-hub</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+
+  <Support>https://github.com/AllorNothingHQ/test-hub/issues</Support>
+  <Project>https://github.com/AllorNothingHQ/test-hub</Project>
+  <TemplateURL>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Test-Hub/test-hub.xml</TemplateURL>
+  <ReadMe>https://raw.githubusercontent.com/AllorNothingHQ/test-hub/main/README.md</ReadMe>
+  <Icon>https://raw.githubusercontent.com/aon082910/AoN-Unraid-Apps/main/Test-Hub/icon.png</Icon>
+  <WebUI>http://[IP]:[PORT:8798]/</WebUI>
+  <License>MIT</License>
+
+  <Overview>
+One place for the tests your apps need and the problems you already solved. It holds tests for programming
+languages, purposes (web app, container, MCP server) and features (sign-in, backup, scheduler), each with an
+exact pass rule, plus known issues with their fixes, and the results of each app.
+
+Pick what an app is made of and get its checklist. Paste an error message and find the fix. Claude can use it
+through MCP, and CI can send results through a small REST API. Starter data for 30 languages is included.
+
+First login: open the web page from your home network and enter the one-time setup code from the container
+log (Docker > the Test-Hub icon > Logs), then choose a password. No password ships with it.
+Forgot it: docker exec Test-Hub test-hub reset-password.
+
+Meant for your home network: the server speaks plain HTTP. Put HTTPS in front of it for anything else.
+Everything is in the one appdata folder. Back it up with the container stopped.
+  </Overview>
+
+  <Category>Tools: Productivity:</Category>
+  <ExtraSearchTerms>test tests testing checklist issue bug fix knowledge base developer ci mcp claude</ExtraSearchTerms>
+  <Requires>Nothing else.</Requires>
+  <ExtraParams>--read-only --cap-drop=ALL --cap-add=CHOWN --cap-add=DAC_READ_SEARCH --cap-add=SETUID --cap-add=SETGID --security-opt=no-new-privileges:true</ExtraParams>
+  <Date>2027-01-02</Date>
+  <Changes>
+### 0.1.0
+First release.
+  </Changes>
+  <MinVer>6.1</MinVer>
+  <Description>
+Self-hosted database of tests, known issues with fixes, and results per app, with an MCP server for Claude.
+  </Description>
+
+  <Config Name="WebUI Port" Target="8798" Default="8798" Mode="tcp" Description="Web page, MCP and REST API" Type="Port" Display="always" Required="true" Mask="false">8798</Config>
+  <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/test-hub" Mode="rw" Description="The database. The only folder to back up." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/test-hub</Config>
+
+  <Config Name="Username" Target="AUTH_USERNAME" Default="admin" Mode="" Description="Name of your account. The password is chosen at first login with the setup code from the log." Type="Variable" Display="always" Required="false" Mask="false">admin</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="Owner of the appdata folder (Unraid's nobody user). Not 0." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group of the appdata folder (Unraid's users group). Not 0." Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+  <Config Name="Trusted Proxies" Target="TRUSTED_PROXIES" Default="" Mode="" Description="Optional. Addresses or networks of your reverse proxy. Set it when one is in front; otherwise everyone shares the proxy's address and failed sign-ins by anyone can block everyone for 15 minutes." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>
